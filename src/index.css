@@ -27,3 +27,13 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #272b34 #0f1115;
 }
+
+/* iPhones zoom the page in, and leave it there, when you tap a text box with lettering under 16px.
+   Only iOS matches this, whichever browser is used. */
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
