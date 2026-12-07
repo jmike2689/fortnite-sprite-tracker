@@ -44,7 +44,7 @@ const RARITY_WEIGHT = { Mythic: 4, Legendary: 3, Epic: 2, Rare: 1 };
 
 const VARIANT_LABELS = {
   base: 'Base', gold: 'Gold', gummy: 'Gummy', galaxy: 'Galaxy', holofoil: 'Holo', cube: 'Cube', gem: 'Gem',
-  quack: 'Quack', cheatmaster: 'Cheat', loothacker: 'Hacker', bountyhunter: 'Bounty', trickortreat: 'Treat',
+  quack: 'Quack', cheatmaster: 'Cheat', loothacker: 'Hacker', bountyhunter: 'Bounty', trickortreat: 'Treat', outoftime: 'Out of Time',
 };
 const variantLabel = (v) => VARIANT_LABELS[v] || (v ? v.charAt(0).toUpperCase() + v.slice(1) : '');
 
@@ -67,10 +67,10 @@ function NeedBar({ need, info }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <span className={`flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest ${meta.text}`}>
+        <span className={`flex items-center gap-1.5 text-[11px] font-semibold ${meta.text}`}>
           <meta.Icon className="w-3.5 h-3.5" /> {meta.label}
         </span>
-        <span className={`text-[10px] font-black uppercase tracking-widest ${low ? 'text-red-400' : 'text-slate-400'}`}>{word}</span>
+        <span className={`text-[11px] font-semibold ${low ? 'text-red-400' : 'text-slate-400'}`}>{word}</span>
       </div>
       <div aria-hidden="true" className="flex gap-1.5">
         {Array.from({ length: PIPS }, (_, i) => (
@@ -98,11 +98,11 @@ function ActionButton({ action, plan, busy, onClick, compact = false }) {
       type="button"
       onClick={onClick}
       disabled={!enabled}
-      className={`w-full flex flex-col items-center justify-center rounded-2xl border-2 transition-all active:scale-95 ${compact ? 'gap-0.5 px-1 py-2' : 'gap-1 px-2 py-3'} ${enabled ? style.on : ACTION_OFF}`}
+      className={`w-full flex flex-col items-center justify-center rounded-2xl border transition-all active:scale-95 ${compact ? 'gap-0.5 px-1 py-2' : 'gap-1 px-2 py-3'} ${enabled ? style.on : ACTION_OFF}`}
     >
       <style.Icon className={compact ? 'w-5 h-5' : 'w-6 h-6'} />
-      <span className={`text-center font-black uppercase leading-tight ${compact ? 'text-[9px] tracking-wide' : 'text-[10px] tracking-wider'}`}>{style.label}</span>
-      <span className="text-[9px] font-mono leading-tight min-h-[12px]">{hint}</span>
+      <span className={`text-center font-semibold leading-tight ${compact ? 'text-[11px]' : 'text-[11px]'}`}>{style.label}</span>
+      <span className="text-[11px] tabular-nums leading-tight min-h-[12px]">{hint}</span>
     </button>
   );
 }
@@ -123,7 +123,7 @@ function CareGuide() {
   ];
   return (
     <div className="rounded-2xl border border-slate-700 bg-slate-900/70 p-4">
-      <h3 className="text-xs font-black uppercase tracking-widest text-slate-300 mb-2">Care guide</h3>
+      <h3 className="text-xs font-semibold text-slate-300 mb-2">Care guide</h3>
       <ul className="flex flex-col gap-1.5">
         {lines.map((line) => (
           <li key={line} className="text-xs text-slate-400 leading-relaxed flex gap-2">
@@ -144,7 +144,7 @@ function PastSprites({ history, spritesDatabase }) {
     .slice(0, 10);
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-      <h3 className="text-xs font-black uppercase tracking-widest text-slate-300 mb-3">Past Sprites</h3>
+      <h3 className="text-xs font-semibold text-slate-300 mb-3">Past Sprites</h3>
       <div className="flex flex-col gap-2">
         {rows.map((row, index) => {
           const sprite = spritesDatabase?.find((s) => s.id === row.spriteId);
@@ -156,13 +156,13 @@ function PastSprites({ history, spritesDatabase }) {
                 {image ? <img src={image} alt="" className="w-8 h-8 object-contain grayscale opacity-70" /> : <PawPrint className="w-5 h-5 text-slate-600" />}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-black text-white truncate">
+                <p className="text-sm font-semibold text-white truncate">
                   {nickname || sprite?.name || 'Sprite'}{' '}
-                  <span className="text-[10px] text-slate-500 font-bold uppercase">{nickname ? `${sprite?.name || 'Sprite'} - ` : ''}{variantLabel(row.variant)}</span>
+                  <span className="text-[11px] text-slate-500 font-medium">{nickname ? `${sprite?.name || 'Sprite'} - ` : ''}{variantLabel(row.variant)}</span>
                 </p>
-                <p className="text-[10px] font-mono text-slate-500">Lived {formatDuration(row.lifeMs)} - {describeCause(row.cause)}</p>
+                <p className="text-[11px] tabular-nums text-slate-500">Lived {formatDuration(row.lifeMs)} - {describeCause(row.cause)}</p>
               </div>
-              {index === 0 && <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300">Longest</span>}
+              {index === 0 && <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300">Longest</span>}
             </div>
           );
         })}
@@ -196,15 +196,15 @@ function AdoptPicker({ spritesDatabase, collection, busy, onAdopt, onOverlayChan
 
   return (
     <div className={`flex flex-col gap-4 ${selected ? 'pb-28' : ''}`}>
-      <div className="rounded-2xl border-2 border-pink-500/30 bg-pink-950/10 p-4">
-        <h3 className="text-lg font-black uppercase italic text-pink-300 flex items-center gap-2"><Sparkles className="w-5 h-5" /> {title}</h3>
+      <div className="rounded-2xl border border-pink-500/30 bg-pink-950/10 p-4">
+        <h3 className="text-lg font-semibold text-pink-300 flex items-center gap-2"><Sparkles className="w-5 h-5" /> {title}</h3>
         <p className="text-sm text-slate-400 mt-1 leading-relaxed">{blurb}</p>
       </div>
 
       {rows.length === 0 ? (
         <div className="text-center p-8 bg-[#12141f] rounded-2xl border border-slate-800">
           <PawPrint className="w-10 h-10 text-slate-700 mx-auto mb-3" />
-          <p className="text-sm text-slate-400 font-bold uppercase tracking-widest">No collected Sprites yet</p>
+          <p className="text-sm text-slate-400 font-medium">No collected Sprites yet</p>
           <p className="text-xs text-slate-500 mt-2">Mark a Sprite as collected on the Sprites tab, then come back to adopt it.</p>
         </div>
       ) : (
@@ -212,8 +212,8 @@ function AdoptPicker({ spritesDatabase, collection, busy, onAdopt, onOverlayChan
           {rows.map(({ sprite, variants }) => (
             <div key={sprite.id} className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-black uppercase italic text-white">{sprite.name}</span>
-                <span className="text-[9px] font-black uppercase tracking-wider text-slate-500">{sprite.rarity}</span>
+                <span className="text-sm font-semibold text-white">{sprite.name}</span>
+                <span className="text-[11px] font-semibold text-slate-500">{sprite.rarity}</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {variants.map((v) => {
@@ -225,10 +225,10 @@ function AdoptPicker({ spritesDatabase, collection, busy, onAdopt, onOverlayChan
                       onClick={() => select(sprite.id, v)}
                       aria-label={`${sprite.name} ${variantLabel(v)}`}
                       aria-pressed={active}
-                      className={`flex flex-col items-center w-14 p-1.5 rounded-lg border-2 transition-colors ${active ? 'border-pink-400 bg-pink-500/15' : 'border-slate-700 bg-black/40 hover:bg-slate-800'}`}
+                      className={`flex flex-col items-center w-14 p-1.5 rounded-lg border transition-colors ${active ? 'border-pink-400 bg-pink-500/15' : 'border-slate-700 bg-black/40 hover:bg-slate-800'}`}
                     >
                       <img src={sprite.images[v]} alt="" loading="lazy" className="w-9 h-9 object-contain" />
-                      <span className="mt-0.5 w-full text-center truncate text-[7px] font-black uppercase tracking-wider text-slate-400">{variantLabel(v)}</span>
+                      <span className="mt-0.5 w-full text-center truncate text-[10px] font-semibold text-slate-400">{variantLabel(v)}</span>
                     </button>
                   );
                 })}
@@ -240,17 +240,17 @@ function AdoptPicker({ spritesDatabase, collection, busy, onAdopt, onOverlayChan
 
       {selected && chosen && (
         <div className="fixed bottom-24 left-0 right-0 z-40 px-4 flex justify-center">
-          <div className="w-full max-w-md flex items-center gap-3 rounded-2xl border-2 border-pink-400/60 bg-[#12141f]/95 backdrop-blur-md p-3 shadow-2xl">
+          <div className="w-full max-w-md flex items-center gap-3 rounded-2xl border border-pink-400/60 bg-[#12141f]/95 backdrop-blur-md p-3 shadow-2xl">
             <img src={spriteImage(chosen, selected.variant)} alt="" className="w-14 h-14 object-contain shrink-0" />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-black uppercase italic text-white truncate">{chosen.name}</p>
-              <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">{variantLabel(selected.variant)}</p>
+              <p className="text-sm font-semibold text-white truncate">{chosen.name}</p>
+              <p className="text-[11px] tabular-nums text-slate-400">{variantLabel(selected.variant)}</p>
             </div>
             <button
               type="button"
               disabled={busy}
               onClick={() => setDialogOpen(true)}
-              className="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider transition-colors"
+              className="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
             >
               Adopt
             </button>
@@ -290,7 +290,7 @@ function RemindersCard({ reminders, onToggle }) {
         <Icon className="w-5 h-5" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-black uppercase tracking-widest text-slate-200">Reminders</p>
+        <p className="text-xs font-semibold text-slate-200">Reminders</p>
         <p className="text-[11px] text-slate-500 leading-snug mt-0.5">{hint}</p>
       </div>
       <button
@@ -309,17 +309,17 @@ function RemindersCard({ reminders, onToggle }) {
 }
 
 function PreviewToolsCard({ tools, ev }) {
-  const button = 'flex-1 py-2 rounded-xl border border-dashed border-slate-600 bg-black/30 text-[10px] font-black uppercase tracking-wider text-slate-300 hover:bg-slate-800 transition-colors';
+  const button = 'flex-1 py-2 rounded-xl border border-dashed border-slate-600 bg-black/30 text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition-colors';
   return (
     <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-3.5">
-      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Preview tools</p>
+      <p className="text-[11px] font-semibold text-slate-400">Preview tools</p>
       <p className="text-[11px] text-slate-500 leading-snug mt-0.5 mb-2.5">Only your account sees these. Skipping ahead makes the pet behave as if that much time passed with nobody around.</p>
       <div className="flex gap-2">
         <button type="button" className={button} onClick={tools.onTestReminder}>Test reminder</button>
         <button type="button" className={button} onClick={() => tools.onSkip(6)}>Skip 6h</button>
         <button type="button" className={button} onClick={() => tools.onSkip(24)}>Skip 24h</button>
       </div>
-      <p className="mt-3 mb-1.5 text-[10px] font-black uppercase tracking-widest text-slate-400">Room time</p>
+      <p className="mt-3 mb-1.5 text-[11px] font-semibold text-slate-400">Room time</p>
       <div className="flex gap-1.5" role="group" aria-label="Room time of day">
         {[[null, 'Auto'], ...PHASES.map((p) => [p, p.charAt(0).toUpperCase() + p.slice(1)])].map(([value, label]) => {
           const on = (tools.roomPhase || null) === value;
@@ -329,7 +329,7 @@ function PreviewToolsCard({ tools, ev }) {
               type="button"
               aria-pressed={on}
               onClick={() => tools.onRoomPhase(value)}
-              className={`flex-1 py-1.5 rounded-lg border text-[9px] font-black uppercase tracking-wider transition-colors ${on ? 'border-pink-400/70 bg-pink-500/15 text-pink-200' : 'border-dashed border-slate-600 bg-black/30 text-slate-400 hover:bg-slate-800'}`}
+              className={`flex-1 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors ${on ? 'border-pink-400/70 bg-pink-500/15 text-pink-200' : 'border-dashed border-slate-600 bg-black/30 text-slate-400 hover:bg-slate-800'}`}
             >
               {label}
             </button>
@@ -337,7 +337,7 @@ function PreviewToolsCard({ tools, ev }) {
         })}
       </div>
       {ev && (
-        <dl className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[10px] text-slate-400">
+        <dl className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 tabular-nums text-[11px] text-slate-400">
           <div className="flex justify-between gap-2"><dt>Health</dt><dd>{Math.round(ev.health)}%</dd></div>
           {NEEDS.map((need) => (
             <div key={need} className="flex justify-between gap-2">
@@ -390,7 +390,7 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
   };
 
   const noticeBanner = notice && (
-    <div className={`rounded-xl border px-3 py-2 text-xs font-bold ${notice.kind === 'error' ? 'bg-red-950/50 border-red-500/50 text-red-300' : 'bg-slate-900 border-slate-700 text-slate-300'}`}>
+    <div className={`rounded-xl border px-3 py-2 text-xs font-medium ${notice.kind === 'error' ? 'bg-red-950/50 border-red-500/50 text-red-300' : 'bg-slate-900 border-slate-700 text-slate-300'}`}>
       {notice.text}
     </div>
   );
@@ -424,11 +424,11 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
         {noticeBanner}
         <PetStage sprite={sprite} image={image} moodKey="dead" nickname={pet.nickname} phase={phase} room={room} />
         <div className="text-center">
-          <h2 className="text-xl font-black uppercase italic text-slate-200">Rest in peace, {petName(pet, sprite)}</h2>
-          <p className="text-xs font-mono text-slate-500 mt-1">Lived {formatDuration(ev.ageMs)} - {describeCause(ev.cause)}</p>
+          <h2 className="text-xl font-semibold text-slate-200">Rest in peace, {petName(pet, sprite)}</h2>
+          <p className="text-xs tabular-nums text-slate-500 mt-1">Lived {formatDuration(ev.ageMs)} - {describeCause(ev.cause)}</p>
         </div>
         {deathFailed && !deathSaved && (
-          <div className="flex items-start gap-2 rounded-xl border border-amber-500/50 bg-amber-950/40 px-3 py-2.5 text-xs font-bold text-amber-300">
+          <div className="flex items-start gap-2 rounded-xl border border-amber-500/50 bg-amber-950/40 px-3 py-2.5 text-xs font-medium text-amber-300">
             <TriangleAlert className="w-4 h-4 shrink-0 mt-0.5" />
             Could not confirm this on the server. Check that your phone's date and time are correct, then reopen the app.
           </div>
@@ -448,7 +448,7 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
             type="button"
             disabled={!deathSaved}
             onClick={() => setShowPicker(true)}
-            className="w-full py-3.5 rounded-2xl bg-pink-600 hover:bg-pink-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-sm font-black uppercase tracking-wider transition-colors"
+            className="w-full py-3.5 rounded-2xl bg-pink-600 hover:bg-pink-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-sm font-semibold transition-colors"
           >
             {deathSaved ? 'Adopt a new Sprite' : deathFailed ? 'Could not confirm' : 'Saving...'}
           </button>
@@ -482,8 +482,8 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
 
       <div className="flex items-center justify-between">
         <div className="min-w-0">
-          <h2 className="text-xl font-black uppercase italic tracking-tight text-pink-300 flex items-center gap-2"><PawPrint className="w-5 h-5" /> Sprite Pet</h2>
-          <p className="text-[10px] font-mono uppercase tracking-widest text-slate-500 truncate">
+          <h2 className="text-xl font-semibold text-pink-300 flex items-center gap-2"><PawPrint className="w-5 h-5" /> Sprite Pet</h2>
+          <p className="text-[11px] tabular-nums text-slate-500 truncate">
             {sprite?.name || 'Sprite'} - {variantLabel(pet.variant)} - Age {formatDuration(ev.ageMs)}
           </p>
         </div>
@@ -493,7 +493,7 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
             onClick={() => setShowWardrobe((v) => !v)}
             aria-label="Wardrobe"
             aria-pressed={showWardrobe}
-            className="p-2 rounded-xl bg-slate-900 border-2 border-slate-700/60 hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-xl bg-slate-900 border border-slate-700/60 hover:bg-slate-800 transition-colors"
           >
             <Shirt className="w-5 h-5 text-slate-300" />
           </button>
@@ -502,7 +502,7 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
             onClick={() => setShowGuide((v) => !v)}
             aria-label="Care guide"
             aria-pressed={showGuide}
-            className="p-2 rounded-xl bg-slate-900 border-2 border-slate-700/60 hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-xl bg-slate-900 border border-slate-700/60 hover:bg-slate-800 transition-colors"
           >
             <Info className="w-5 h-5 text-slate-300" />
           </button>
@@ -516,18 +516,18 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
         <PetStage sprite={sprite} image={image} moodKey={ev.mood} reaction={reaction} nickname={pet.nickname} phase={phase} accessory={accessory} room={room} interactive onTap={(moodKey) => beep(TAP_BEEP[moodKey])} />
 
         <div className="text-center -mt-1">
-          <p className={`text-sm font-black uppercase tracking-widest ${mood.text}`}>{mood.label}</p>
+          <p className={`text-sm font-semibold ${mood.text}`}>{mood.label}</p>
           <p className="text-[11px] text-slate-500 mt-0.5">{hint}</p>
         </div>
       </div>
 
       {ev.lastChance ? (
-        <div className="flex items-start gap-2 rounded-xl border border-red-500/60 bg-red-950/50 px-3 py-2.5 text-xs font-bold text-red-300">
+        <div className="flex items-start gap-2 rounded-xl border border-red-500/60 bg-red-950/50 px-3 py-2.5 text-xs font-medium text-red-300">
           <TriangleAlert className="w-4 h-4 shrink-0 mt-0.5" />
           Last chance! Without care, your Sprite may not survive another {formatDuration(ev.projectedDeathAtMs - now)}.
         </div>
       ) : ev.critical ? (
-        <div className="flex items-start gap-2 rounded-xl border border-amber-500/50 bg-amber-950/40 px-3 py-2.5 text-xs font-bold text-amber-300">
+        <div className="flex items-start gap-2 rounded-xl border border-amber-500/50 bg-amber-950/40 px-3 py-2.5 text-xs font-medium text-amber-300">
           <TriangleAlert className="w-4 h-4 shrink-0 mt-0.5" />
           Health is critical. Look after your Sprite now.
         </div>
@@ -535,7 +535,7 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
       {/* Medicine is the one urgent button, so it stays with the warning and the Sprite instead of waiting under the stats. */}
       {ev.sick && (
         <div className="flex flex-col gap-2">
-          <div className="flex items-start gap-2 rounded-xl border border-lime-500/50 bg-lime-950/30 px-3 py-2.5 text-xs font-bold text-lime-300">
+          <div className="flex items-start gap-2 rounded-xl border border-lime-500/50 bg-lime-950/30 px-3 py-2.5 text-xs font-medium text-lime-300">
             <Pill className="w-4 h-4 shrink-0 mt-0.5" />
             Your Sprite is sick. Give medicine within {formatDuration(ev.sickDeadlineMs - now)}.
           </div>
@@ -548,8 +548,8 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
         <section className="rounded-2xl border border-white/5 bg-black/30 p-4 flex flex-col gap-3.5">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <span className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-300"><HeartPulse className="w-3.5 h-3.5" /> Health</span>
-              <span className={`text-[10px] font-black uppercase tracking-widest ${HEALTH_TEXT[healthLevel]}`}>{HEALTH_WORD[healthLevel]}</span>
+              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300"><HeartPulse className="w-3.5 h-3.5" /> Health</span>
+              <span className={`text-[11px] font-semibold ${HEALTH_TEXT[healthLevel]}`}>{HEALTH_WORD[healthLevel]}</span>
             </div>
             <div
               role="progressbar"
@@ -583,7 +583,7 @@ export function PetScreen({ pet, now, spritesDatabase, collection, busy, notice,
         type="button"
         onClick={onRelease}
         disabled={busy}
-        className="self-center text-[10px] font-black uppercase tracking-widest text-slate-600 hover:text-red-400 transition-colors py-2"
+        className="self-center text-[11px] font-semibold text-slate-600 hover:text-red-400 transition-colors py-2"
       >
         Release this Sprite
       </button>
@@ -747,14 +747,14 @@ export default function PetView({ uid, spritesDatabase, collection, playBeep, pe
   }, [pet, uid]);
 
   if (loading) {
-    return <div className="text-center p-10 text-xs font-mono uppercase tracking-widest text-slate-500">Loading your Sprite...</div>;
+    return <div className="text-center p-10 text-xs tabular-nums text-slate-500">Loading your Sprite...</div>;
   }
 
   if (error) {
     return (
       <div className="rounded-2xl border border-red-500/40 bg-red-950/30 p-5 text-center">
         <TriangleAlert className="w-8 h-8 text-red-400 mx-auto mb-2" />
-        <p className="text-sm font-black text-red-300">Could not load your Sprite pet</p>
+        <p className="text-sm font-semibold text-red-300">Could not load your Sprite pet</p>
         <p className="text-xs text-red-300/70 mt-1">{error.code || error.message}</p>
         {error.code === 'permission-denied' && <p className="text-xs text-slate-400 mt-2">The Firestore rules for the pets collection may not be published yet.</p>}
       </div>
@@ -803,7 +803,7 @@ export function PetAttentionDot({ uid }) {
   }, [pet, now]);
 
   if (!needsAttention) return null;
-  return <div className="absolute top-1 right-[25%] sm:right-[35%] w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-[#0e1017] animate-pulse"></div>;
+  return <div className="absolute top-1 right-[25%] sm:right-[35%] w-2.5 h-2.5 bg-red-500 rounded-full border border-[#0e1017] animate-pulse"></div>;
 }
 
 // Renders nothing. Keeps the phone's scheduled reminders matching the pet's real state.

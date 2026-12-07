@@ -1,7 +1,19 @@
 @import "tailwindcss";
 
+/* The app's grays. Redefined here so every slate class across the app uses the same calm, neutral set. */
+@theme {
+  --color-slate-300: #cdd2da;
+  --color-slate-400: #9ba3b0;
+  --color-slate-500: #707887;
+  --color-slate-600: #555c69;
+  --color-slate-700: #353a45;
+  --color-slate-800: #272b34;
+  --color-slate-900: #191c23;
+  --color-slate-950: #0f1115;
+}
+
 body {
-  background-color: #0b0c10;
+  background-color: #0f1115;
   color: #ffffff;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
@@ -13,5 +25,5 @@ body {
   touch-action: manipulation;
 
   scrollbar-width: thin;
-  scrollbar-color: #1f2937 #0b0c10;
+  scrollbar-color: #272b34 #0f1115;
 }

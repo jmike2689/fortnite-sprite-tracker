@@ -23,7 +23,88 @@ service cloud.firestore {
         let added = after.toSet().difference(before.toSet());
         return added.hasAny(['spectral_haunt']) ||
           (added.hasAny(['harvest_feast']) &&
-           !(request.time >= timestamp.date(2026, 11, 1) && request.time < timestamp.date(2026, 12, 1)));
+           !(request.time >= timestamp.date(2026, 11, 1) && request.time < timestamp.date(2026, 12, 1))) ||
+          (added.hasAny(['frostfall']) &&
+           !(request.time >= timestamp.date(2026, 12, 1) && request.time < timestamp.date(2027, 1, 1)));
+      }
+
+      // BLACK MARKET: anything newly owned (an aura, a title, a pet item, an extra slot or a Streak Shield) must be paid
+      // for in the same write, one purchase per write, the way the app buys. Prices mirror src/App.jsx, src/shop.js and
+      // src/pet/petItems.js, so a new item or a price change has to be made here too, otherwise the purchase is refused.
+      function itemPrice(id) {
+        return {
+          'neon_mint': 1000, 'crimson_glow': 1000, 'plasma_pink': 1000,
+          'gummy_swirl': 2500, 'slurp_splash': 2500, 'cube_corruption': 2500,
+          'zero_point_pulse': 5000, 'holofoil': 5000, 'golden_glitch': 5000,
+          'frostfall': 2500, 'harvest_feast': 1250,
+          'title_rookie': 500, 'title_hunter': 750, 'title_trader': 1000, 'title_chaser': 1000,
+          'title_whisperer': 1500, 'title_keeper': 2000, 'title_legend': 3500, 'title_master': 5000,
+          'acc_party_hat': 500, 'acc_flower_crown': 750, 'acc_cowboy_hat': 900, 'acc_wizard_hat': 1200,
+          'acc_halo': 1500, 'acc_royal_crown': 2000, 'acc_sparkle_orbit': 2500,
+          'room_meadow': 1000, 'room_beach': 1000, 'room_candy': 1500, 'room_cabin': 1500,
+          'room_starlit': 2000, 'room_arcade': 2500,
+          'trophy_slot': 2500, 'target_slot': 4000, 'streak_shield': 750
+        }.get(id, 1000000);
+      }
+
+      // [name] if this write switches an extra slot on, otherwise [].
+      function newSlot(field, name) {
+        let was = resource.data.get('profile', {}).get(field, false);
+        let now = request.resource.data.get('profile', {}).get(field, false);
+        return now != false && now != was ? [name] : [];
+      }
+
+      // The names of the things in profile.<field> that this write adds.
+      function addedToProfile(field) {
+        return request.resource.data.get('profile', {}).get(field, [])
+          .removeAll(resource.data.get('profile', {}).get(field, []));
+      }
+
+      function purchasesPaid() {
+        let shields = request.resource.data.get('streakShields', 0);
+        let shieldsBefore = resource.data.get('streakShields', 0);
+        let bought = addedToProfile('purchasedAuras')
+          .concat(addedToProfile('purchasedTitles'))
+          .concat(request.resource.data.get('petItems', []).removeAll(resource.data.get('petItems', [])))
+          .concat(newSlot('unlockedTrophySlot', 'trophy_slot'))
+          .concat(newSlot('unlockedTargetSlot', 'target_slot'))
+          .concat(shields > shieldsBefore ? ['streak_shield'] : []);
+        let left = request.resource.data.get('fragments', 0);
+        let spent = resource.data.get('fragments', 0) - left;
+        // Shields: one at a time, two at most. Using them up is always fine.
+        return (shields <= shieldsBefore || (shields == shieldsBefore + 1 && shields <= 2))
+          && (bought.size() == 0 || (bought.size() == 1 && left >= 0 && spent >= itemPrice(bought[0])));
+      }
+
+      // Only an aura you own can be switched on (checked when it changes, so older profiles keep saving).
+      function activeAuraOwned() {
+        let before = resource.data.get('profile', {});
+        let after = request.resource.data.get('profile', {});
+        let now = after.get('activeAura', null);
+        return now == null
+          || now == before.get('activeAura', null)
+          || now in after.get('purchasedAuras', []);
+      }
+
+      // Only a title you own can be switched on.
+      function activeTitleOwned() {
+        let before = resource.data.get('profile', {});
+        let after = request.resource.data.get('profile', {});
+        let now = after.get('activeTitle', null);
+        return now == null
+          || now == before.get('activeTitle', null)
+          || now in after.get('purchasedTitles', []);
+      }
+
+      // A brand-new account starts with nothing bought and no fragments.
+      function startsEmpty() {
+        let n = request.resource.data;
+        let p = n.get('profile', {});
+        return !n.keys().hasAny(['fragments', 'petItems', 'lastRadarSweep', 'streakShields'])
+          && p.get('purchasedAuras', []).size() == 0
+          && p.get('purchasedTitles', []).size() == 0
+          && p.get('unlockedTrophySlot', false) == false
+          && p.get('unlockedTargetSlot', false) == false;
       }
 
       // SPRITE PET CLOSET: the shop's accessories and room themes (ids mirror src/pet/petItems.js). Only real item ids can be
@@ -40,7 +121,11 @@ service cloud.firestore {
           && (look.get('room', null) == null || look.room in items);
       }
 
-      allow create: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && (startsEmpty() || request.auth.uid == 'G7MQ2w1jijYhXEqXk6DiwMAo2AB3');
+
+      // Lets "Delete Account" remove your own profile.
+      allow delete: if request.auth != null && request.auth.uid == userId;
 
       allow update: if request.auth != null && (
         // CASE A: User modifying their own profile
@@ -66,6 +151,11 @@ service cloud.firestore {
 
           // SPRITE PET CLOSET
           petCosmeticsOk()
+
+          &&
+
+          // BLACK MARKET (the owner's own account is exempt for the admin panel).
+          ((purchasesPaid() && activeAuraOwned() && activeTitleOwned()) || request.auth.uid == 'G7MQ2w1jijYhXEqXk6DiwMAo2AB3')
 
           &&
 

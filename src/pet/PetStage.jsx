@@ -132,7 +132,7 @@ export default function PetStage({ sprite, image, moodKey, reaction, nickname, p
   );
 
   return (
-    <div className={`relative overflow-hidden rounded-3xl border-2 bg-slate-950 ${RARITY_EDGE[rarity] || FALLBACK_EDGE}`}>
+    <div className={`relative overflow-hidden rounded-3xl border bg-slate-950 ${RARITY_EDGE[rarity] || FALLBACK_EDGE}`}>
       <PetRoom phase={gone ? 'night' : phase} rarity={rarity} dim={gone || moodKey === 'sleeping'} theme={room} />
       <div className="relative flex items-end justify-center h-64 pb-10">
         <div
@@ -158,7 +158,7 @@ export default function PetStage({ sprite, image, moodKey, reaction, nickname, p
         </div>
 
         {name && (
-          <div className="absolute bottom-2 left-1/2 z-20 max-w-[70%] -translate-x-1/2 truncate rounded-full bg-black/45 px-3 py-0.5 text-[11px] font-black tracking-wide text-white/90 pointer-events-none">
+          <div className="absolute bottom-2 left-1/2 z-20 max-w-[70%] -translate-x-1/2 truncate rounded-full bg-black/45 px-3 py-0.5 text-[11px] font-semibold text-white/90 pointer-events-none">
             {name}
           </div>
         )}
@@ -169,7 +169,7 @@ export default function PetStage({ sprite, image, moodKey, reaction, nickname, p
           </div>
         )}
         {moodKey === 'sleeping' && (
-          <div className="absolute top-8 right-[30%] z-20 text-indigo-200 font-black pointer-events-none">
+          <div className="absolute top-8 right-[30%] z-20 text-indigo-200 font-semibold pointer-events-none">
             {[0, 1, 2].map((i) => (
               <span key={i} className="absolute text-xl opacity-0 animate-[petzzz_2.4s_ease-in-out_infinite] motion-reduce:animate-none" style={{ animationDelay: `${i * 0.8}s` }}>Z</span>
             ))}

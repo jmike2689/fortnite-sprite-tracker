@@ -58,7 +58,7 @@ export default function MemoryMatch({ spritesDatabase, collection, pet, tier, on
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-widest">
+      <div className="flex items-center justify-between text-[11px] font-semibold">
         <span className="text-emerald-300">Pairs {matched.length} of {pairs}</span>
         <span className="text-slate-400">Mistakes {mistakes}</span>
       </div>
@@ -81,13 +81,13 @@ export default function MemoryMatch({ spritesDatabase, collection, pet, tier, on
                 style={{ transformStyle: 'preserve-3d', transform: shown ? 'rotateY(180deg)' : 'none' }}
               >
                 <div
-                  className="absolute inset-0 flex items-center justify-center rounded-xl border-2 border-pink-400/60 bg-gradient-to-br from-pink-700 to-indigo-800"
+                  className="absolute inset-0 flex items-center justify-center rounded-xl border border-pink-400/60 bg-gradient-to-br from-pink-700 to-indigo-800"
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                 >
                   <PawPrint className="w-6 h-6 text-pink-200/80" />
                 </div>
                 <div
-                  className={`absolute inset-0 flex items-center justify-center rounded-xl border-2 bg-slate-900 p-1 ${isMatched ? 'border-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.5)]' : 'border-slate-600'}`}
+                  className={`absolute inset-0 flex items-center justify-center rounded-xl border bg-slate-900 p-1 ${isMatched ? 'border-emerald-400' : 'border-slate-600'}`}
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                 >
                   <img src={card.image} alt="" draggable={false} className="w-full h-full object-contain select-none" />

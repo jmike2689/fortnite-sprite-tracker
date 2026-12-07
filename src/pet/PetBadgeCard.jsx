@@ -19,8 +19,8 @@ export function PetBadgeCardView({ info, sprite, image }) {
       </div>
 
       <div className="min-w-0 flex-1">
-        <span className="block text-[9px] font-black uppercase tracking-widest text-pink-300/80">Sprite Pet</span>
-        <p className="text-sm font-black uppercase italic text-white truncate">{info.alive ? name : 'No pet right now'}</p>
+        <span className="block text-[11px] font-semibold text-pink-300/80">Sprite Pet</span>
+        <p className="text-sm font-semibold text-white truncate">{info.alive ? name : 'No pet right now'}</p>
         <p className="text-[11px] text-slate-400 truncate">
           {info.alive ? `Age ${formatDuration(info.currentMs)}` : `${name} lasted longest`}
         </p>
@@ -28,9 +28,9 @@ export function PetBadgeCardView({ info, sprite, image }) {
 
       <div className="shrink-0 text-right">
         <Trophy className="w-4 h-4 text-amber-400 ml-auto" />
-        <span className="block text-[8px] font-black uppercase tracking-widest text-amber-300/80">Best life</span>
-        <span className="block text-sm font-black text-amber-300 leading-tight">{formatDuration(info.bestMs)}</span>
-        {info.bestIsCurrent && <span className="block text-[8px] font-black uppercase tracking-wider text-emerald-300">Still going</span>}
+        <span className="block text-[10px] font-semibold text-amber-300/80">Best life</span>
+        <span className="block text-sm font-semibold text-amber-300 leading-tight">{formatDuration(info.bestMs)}</span>
+        {info.bestIsCurrent && <span className="block text-[10px] font-semibold text-emerald-300">Still going</span>}
       </div>
     </div>
   );

@@ -11,7 +11,7 @@ function Window({ phase, dim }) {
   const [sunX, sunY] = SUN[phase];
   const [moonX, moonY] = MOON[phase];
   return (
-    <div className="absolute left-4 top-4 h-[72px] w-14 overflow-hidden rounded-t-full border-[3px] border-slate-300/35 bg-slate-950 shadow-[0_0_18px_rgba(0,0,0,0.35)]">
+    <div className="absolute left-4 top-4 h-[72px] w-14 overflow-hidden rounded-t-full border-[3px] border-slate-300/35 bg-slate-950">
       {PHASES.map((p) => (
         <div key={p} className={`absolute inset-0 bg-gradient-to-b ${SKY[p]} ${FADE} ${p === phase ? 'opacity-100' : 'opacity-0'}`} />
       ))}
@@ -23,7 +23,7 @@ function Window({ phase, dim }) {
         />
       ))}
       <span
-        className={`absolute left-0 top-0 h-5 w-5 rounded-full bg-yellow-200 shadow-[0_0_12px_5px_rgba(253,224,71,0.55)] ${SLIDE}`}
+        className={`absolute left-0 top-0 h-5 w-5 rounded-full bg-yellow-200 ${SLIDE}`}
         style={{ transform: `translate(${sunX}px, ${sunY}px)` }}
       />
       <span
@@ -42,7 +42,7 @@ function Lamp({ lit }) {
     <div className="absolute bottom-14 right-4 w-10">
       <div className={`absolute -left-14 -top-16 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(253,224,71,0.22),transparent_65%)] ${FADE} ${lit ? 'opacity-100' : 'opacity-0'}`} />
       <div className="relative mx-auto h-5 w-9 rounded-b-sm rounded-t-xl bg-amber-100/30">
-        <div className={`absolute inset-0 rounded-b-sm rounded-t-xl bg-amber-200 shadow-[0_0_22px_8px_rgba(251,191,36,0.5)] ${FADE} ${lit ? 'opacity-100' : 'opacity-0'}`} />
+        <div className={`absolute inset-0 rounded-b-sm rounded-t-xl bg-amber-200 ${FADE} ${lit ? 'opacity-100' : 'opacity-0'}`} />
       </div>
       <div className="mx-auto h-9 w-[3px] bg-slate-400/45" />
       <div className="mx-auto h-1.5 w-8 rounded-[50%] bg-slate-500/40" />
@@ -91,7 +91,7 @@ function ThemeDeco({ deco }) {
       return (
         <>
           <div className="absolute inset-x-0 bottom-0 h-[28%] bg-[linear-gradient(rgba(217,70,239,0.55)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.45)_1px,transparent_1px)] bg-[size:24px_24px]" />
-          <div className="absolute inset-x-0 bottom-[27%] h-[3px] bg-fuchsia-400/80 shadow-[0_0_12px_3px_rgba(217,70,239,0.6)]" />
+          <div className="absolute inset-x-0 bottom-[27%] h-[3px] bg-fuchsia-400/80" />
         </>
       );
     default:

@@ -11,11 +11,11 @@ function Chest({ open, showPet, image, name, ring, disabled, label, onClick }) {
           ? <img src={image} alt={name} draggable={false} className="absolute left-1/2 -translate-x-1/2 bottom-10 w-16 h-16 object-contain select-none animate-[pg-pop_0.3s_ease-out]" />
           : <PawPrint className="absolute left-1/2 -translate-x-1/2 bottom-10 w-12 h-12 text-slate-300" />
       )}
-      <div className={`absolute inset-x-1 bottom-0 h-16 rounded-b-xl border-2 bg-gradient-to-b from-amber-700 to-amber-900 ${ring}`}>
+      <div className={`absolute inset-x-1 bottom-0 h-16 rounded-b-xl border bg-gradient-to-b from-amber-700 to-amber-900 ${ring}`}>
         <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-3 bg-yellow-400/80" />
         <div className="absolute left-1/2 -translate-x-1/2 top-2 w-5 h-5 rounded border border-yellow-600 bg-yellow-300" />
       </div>
-      <div className={`absolute inset-x-1 bottom-14 h-9 rounded-t-3xl border-2 border-amber-950 bg-gradient-to-b from-amber-500 to-amber-700 origin-bottom-left transition-transform duration-300 ${open ? '-rotate-[38deg] -translate-y-1' : ''}`}>
+      <div className={`absolute inset-x-1 bottom-14 h-9 rounded-t-3xl border border-amber-950 bg-gradient-to-b from-amber-500 to-amber-700 origin-bottom-left transition-transform duration-300 ${open ? '-rotate-[38deg] -translate-y-1' : ''}`}>
         <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-3 bg-yellow-400/80" />
       </div>
     </button>
@@ -94,12 +94,12 @@ export default function WhichChest({ image, name, tier, onDone, rng = Math.rando
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-widest">
+      <div className="flex items-center justify-between text-[11px] font-semibold">
         <span className="text-slate-400">Round {round + 1} of {CHEST.rounds}</span>
         <span className="text-emerald-300">Found {wins}</span>
       </div>
 
-      <div className="rounded-3xl border-2 border-white/10 bg-gradient-to-b from-slate-800/60 to-slate-950 px-2 pt-8 pb-4">
+      <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-slate-800/60 to-slate-950 px-2 pt-8 pb-4">
         <div className="relative h-36">
           {[0, 1, 2].map((id) => {
             const slot = slots.indexOf(id);
@@ -135,7 +135,7 @@ export default function WhichChest({ image, name, tier, onDone, rng = Math.rando
         </div>
       </div>
 
-      <p className={`text-center text-sm font-black uppercase tracking-widest min-h-[20px] ${tone}`}>{headline}</p>
+      <p className={`text-center text-sm font-semibold min-h-[20px] ${tone}`}>{headline}</p>
     </div>
   );
 }

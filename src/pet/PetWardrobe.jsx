@@ -1,14 +1,14 @@
 import { PET_ACCESSORIES, PET_ROOMS } from './petItems';
 
-const CHIP = 'px-2.5 py-1.5 text-[10px] font-bold rounded-lg border transition-colors';
-const CHIP_ON = 'bg-pink-600 text-white border-pink-400 shadow-[0_0_10px_rgba(236,72,153,0.4)]';
+const CHIP = 'px-2.5 py-1.5 text-[11px] font-medium rounded-lg border transition-colors';
+const CHIP_ON = 'bg-pink-600 text-white border-pink-400';
 const CHIP_OFF = 'bg-black text-slate-400 border-slate-700 hover:border-slate-500';
 
 function Row({ title, noneLabel, items, owned, current, onPick }) {
   const mine = items.filter((item) => owned.includes(item.id));
   return (
     <div>
-      <span className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5">{title}</span>
+      <span className="block text-[11px] font-semibold text-slate-400 mb-1.5">{title}</span>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={() => onPick(null)} className={`${CHIP} ${current ? CHIP_OFF : CHIP_ON}`}>{noneLabel}</button>
         {mine.map((item) => (
@@ -27,7 +27,7 @@ export default function PetWardrobe({ petItems, equippedAccessory, equippedRoom,
   const owned = Array.isArray(petItems) ? petItems : [];
   return (
     <div className="rounded-2xl border border-slate-700 bg-slate-900/70 p-4 flex flex-col gap-3.5">
-      <h3 className="text-xs font-black uppercase tracking-widest text-slate-300">Wardrobe</h3>
+      <h3 className="text-xs font-semibold text-slate-300">Wardrobe</h3>
       <Row title="Accessory" noneLabel="None" items={PET_ACCESSORIES} owned={owned} current={equippedAccessory?.id || null} onPick={(id) => onEquip('accessory', id)} />
       <Row title="Room" noneLabel="Cozy Room" items={PET_ROOMS} owned={owned} current={equippedRoom?.id || null} onPick={(id) => onEquip('room', id)} />
     </div>

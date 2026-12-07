@@ -23,6 +23,7 @@ import { isPetEnabledFor } from './pet/petLogic';
 import PetClosetShop from './pet/PetClosetShop';
 import PetBadgeCard from './pet/PetBadgeCard';
 import { statusChips, statusForTab, showDot, cardVariant, emptyListMessage } from './spriteList';
+import { TITLES, titleById, STREAK_SHIELD, nextStreak } from './shop';
 
 // --- CHAPTER 7 SEASON 4 IMPORTS ---
 import jackrabbitBase from './assets/Jackrabbit Base.webp';
@@ -405,12 +406,38 @@ import miniMikuCursed from "./assets/Mini Miku Cursed.webp";
 import miniMikuGold from "./assets/Mini Miku Gold.webp";
 import zeeBase from "./assets/Zee Base.webp";
 
-const variantsList = ['base', 'gold', 'gummy', 'galaxy', 'holofoil', 'cube', 'gem', 'quack', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat', 'fortune', 'cursed'];
+// --- CHAPTER 8 : SEASON 1 SPRITES ---
+import noxBase from "./assets/Nox Base.webp";
+import noxInfinite from "./assets/Nox Infinite.webp";
+import specksBase from "./assets/Specks Base.webp";
+import specksInfinite from "./assets/Specks Infinite.webp";
+import stitchupBase from "./assets/Stitchhup Base.webp";
+import stitchupInfinite from "./assets/Stitchhup Infinite.webp";
+import fixemBase from "./assets/Fixem Base.webp";
+import fixemInfinite from "./assets/Fixem Infinite.webp";
+import burdieBase from "./assets/Burdie Base.webp";
+import burdieInfinite from "./assets/Burdee Infinite.webp";
+import durrryBase from "./assets/Durrry Base.webp";
+import durrryInfinite from "./assets/Durrry Infinite.webp";
+import maddivalBase from "./assets/Maddival Base.webp";
+import maddivalInfinite from "./assets/Maddival Infinite.webp";
+import cammoBase from "./assets/Cammo Base.webp";
+import cammoInfinite from "./assets/Camo Infinite.webp";
+import dirkBase from "./assets/Dirk Base.webp";
+import dirkInfinite from "./assets/Dirk Infinite.webp";
+import finBase from "./assets/Fin Base.webp";
+import finInfinite from "./assets/Fin Infinite.webp";
+import noxOutOfTime from "./assets/Nox Out of Time.webp";
+
+const variantsList = ['base', 'gold', 'gummy', 'galaxy', 'holofoil', 'cube', 'gem', 'quack', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat', 'fortune', 'cursed', 'infinite', 'outoftime'];
 const LOCKED_VARIANTS = {};
 
 const isVariantLocked = (spriteId, variant) => {
   return LOCKED_VARIANTS[spriteId]?.includes(variant) || false;
 };
+
+// The owner's account (same id as in firestore.rules). Only it gets the profile's "Admin Override" aura panel.
+const ADMIN_UID = 'G7MQ2w1jijYhXEqXk6DiwMAo2AB3';
 
 // --- AURA DICTIONARY CONFIGURATION ---
 const AURA_DICTIONARY = {
@@ -480,6 +507,14 @@ const AURA_DICTIONARY = {
     profileGlow: 'shadow-[0_0_30px_rgba(250,204,21,0.3)] border-yellow-400/50',
     profileBg: 'bg-[#151722]'
   },
+  'frostfall': {
+    name: 'Frostfall', tier: 4, isAnimated: true, price: 2500,
+    spinnerClass: 'bg-[conic-gradient(from_0deg,transparent_0%,#e0f2fe_15%,#38bdf8_30%,#ef4444_50%,#f8fafc_65%,#22c55e_80%,transparent_100%)] opacity-80',
+    text: 'text-transparent bg-clip-text bg-gradient-to-r from-sky-200 via-white to-red-300 drop-shadow-[0_0_8px_rgba(186,230,253,0.8)]',
+    ring: 'border-2 border-sky-200 shadow-[0_0_15px_rgba(56,189,248,0.8)] text-sky-200',
+    profileGlow: 'shadow-[0_0_30px_rgba(125,211,252,0.5)] border-sky-200/50',
+    profileBg: "bg-[#07111c] bg-[url('data:image/svg+xml,%3Csvg%20width=%2270%22%20height=%2270%22%20viewBox=%220%200%2070%2070%22%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath%20d=%22M20%2012V28M12%2020H28M14.4%2014.4L25.6%2025.6M25.6%2014.4L14.4%2025.6%22%20stroke=%22%23e0f2fe%22%20stroke-opacity=%220.18%22%20stroke-width=%221.2%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M52%2043V53M47%2048H57M48.5%2044.5L55.5%2051.5M55.5%2044.5L48.5%2051.5%22%20stroke=%22%23e0f2fe%22%20stroke-opacity=%220.14%22%20stroke-width=%221.2%22%20stroke-linecap=%22round%22/%3E%3Ccircle%20cx=%2256%22%20cy=%2214%22%20r=%222%22%20fill=%22%23ef4444%22%20fill-opacity=%220.25%22/%3E%3Ccircle%20cx=%2214%22%20cy=%2256%22%20r=%222%22%20fill=%22%2322c55e%22%20fill-opacity=%220.25%22/%3E%3C/svg%3E')]"
+  },
   'harvest_feast': {
     name: 'Harvest Feast', tier: 4, isAnimated: true,
     spinnerClass: 'bg-[conic-gradient(from_0deg,transparent_0%,#f59e0b_20%,#b91c1c_40%,#f59e0b_60%,#b45309_80%,transparent_100%)] opacity-80',
@@ -505,8 +540,9 @@ const AURA_DICTIONARY = {
 const AURA_SALE_WINDOWS = {
   spectral_haunt: { from: '2026-10-01T00:00:00Z', until: '2026-11-01T00:00:00Z' },
   harvest_feast: { from: '2026-11-01T00:00:00Z', until: '2026-12-01T00:00:00Z' },
+  frostfall: { from: '2026-12-01T00:00:00Z', until: '2027-01-01T00:00:00Z' },
 };
-const LIMITED_SHOP_LABEL = '🦃 Limited Edition (November)';
+const LIMITED_SHOP_LABEL = '❄️ Limited Edition (December)';
 const isAuraOnSale = (key, now = Date.now()) => {
   const w = AURA_SALE_WINDOWS[key];
   return !w || (now >= Date.parse(w.from) && now < Date.parse(w.until));
@@ -593,10 +629,38 @@ const SPRITES_DATABASE = [
   { id: "squiplash", name: "Squiplash", rarity: "Epic", season: 'C7MS', images: { base: squiplashBase, gold: squiplashGold, fortune: squiplashFortune, cursed: squiplashCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Deploys a Healing Smoke Bomb at low health. Decreased cooldown and increased duration and healing with each Level Up!" },
   { id: "sir-oscar-the-second", name: "Sir Oscar the Second", rarity: "Legendary", season: 'C7MS', images: { base: sirOscarBase, gold: sirOscarGold, fortune: sirOscarFortune, cursed: sirOscarCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!" },
   { id: "mini-miku", name: "Mini Miku", rarity: "Mythic", season: 'C7MS', images: { base: miniMikuBase, gold: miniMikuGold, fortune: miniMikuFortune, cursed: miniMikuCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!" },
-  { id: "zee", name: "Zee", rarity: "Mythic", season: 'C7MS', images: { base: zeeBase }, variants: ['base'], baseAbility: "Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!" }
+  { id: "zee", name: "Zee", rarity: "Mythic", season: 'C7MS', images: { base: zeeBase }, variants: ['base'], baseAbility: "Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!" },
+
+  // --- CHAPTER 8 : SEASON 1 SPRITES ---
+  { id: "nox", name: "Nox", rarity: "Legendary", season: 'C8S1', images: { base: noxBase, infinite: noxInfinite, outoftime: noxOutOfTime }, variants: ['base', 'infinite', 'outoftime'], baseAbility: "All cooldown and recharge times are reduced! Reduction increases with each Level Up!" },
+  { id: "specks", name: "Specks", rarity: "Rare", season: 'C8S1', images: { base: specksBase, infinite: specksInfinite }, variants: ['base', 'infinite'], baseAbility: "Sprites in your inventory gain a percentage of the Sprite XP you gain. Percentage increases with each Level Up!" },
+  { id: "stitchup", name: "Stitchup", rarity: "Rare", season: 'C8S1', images: { base: stitchupBase, infinite: stitchupInfinite }, variants: ['base', 'infinite'], baseAbility: "All healing effects now heal for more! Bonus increases with each Level Up!" },
+  { id: "fixem", name: "Fixem", rarity: "Rare", season: 'C8S1', images: { base: fixemBase, infinite: fixemInfinite }, variants: ['base', 'infinite'], baseAbility: "Vehicles you ride have extra health and consume fuel more slowly. Extra health increases with each Level Up!" },
+  { id: "burdie", name: "Burdie", rarity: "Epic", season: 'C8S1', images: { base: burdieBase, infinite: burdieInfinite }, variants: ['base', 'infinite'], baseAbility: "Allies near you get a portion of any healing consumable you use. Shared amount increases with each Level Up!" },
+  { id: "durrry", name: "Durrry", rarity: "Epic", season: 'C8S1', images: { base: durrryBase, infinite: durrryInfinite }, variants: ['base', 'infinite'], baseAbility: "Chance to find food when looting containers and food grants bonus healing! Chance increases with each Level Up!" },
+  { id: "maddival", name: "Maddival", rarity: "Epic", season: 'C8S1', images: { base: maddivalBase, infinite: maddivalInfinite }, variants: ['base', 'infinite'], baseAbility: "When your shield breaks, a shield bubble jr. spawns on top of you! Bubble duration increases with each Level Up!" },
+  { id: "cammo", name: "Cammo", rarity: "Legendary", season: 'C8S1', images: { base: cammoBase, infinite: cammoInfinite }, variants: ['base', 'infinite'], baseAbility: "Gain ammo with each Level Up! At max level, each elimination grants ammo!" },
+  { id: "dirk", name: "Dirk", rarity: "Legendary", season: 'C8S1', images: { base: dirkBase, infinite: dirkInfinite }, variants: ['base', 'infinite'], baseAbility: "Remaining crouched for a few seconds grants cloak for a duration. Duration increases with each Level Up!" },
+  { id: "fin", name: "Fin", rarity: "Mythic", season: 'C8S1', images: { base: finBase, infinite: finInfinite }, variants: ['base', 'infinite'], baseAbility: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max." }
 ];
 
 const PATCH_NOTES = [
+  {
+    version: "v3.2.0",
+    date: "12/06/2026",
+    title: "Chapter 8: Season 1 and a Fresh New Look",
+    changes: [
+      "10 NEW SPRITES! Nox, Specks, Stitchup, Fixem, Burdie, Durrry, Maddival, Cammo, Dirk and Fin kick off Ch 8: S1.",
+      "New Infinite Variant: Every new Sprite has one. While in Infinite POIs, you passively gain Sprite Dust every few seconds.",
+      "Nox also comes in a bonus Out of Time variant.",
+      "Ch 8: S1 Everywhere: Filter by the new season and see it on your Collector Card. Ch 7: MS Sprites can still be traded and marked as extraction targets.",
+      "A fresh new look: cleaner screens, easier-to-read text and a simpler top bar. News, Support and Settings are now under the ··· button, and Reset collection moved into Settings.",
+      "Titles: Buy one in the Black Market to show under your name and next to your Comms posts.",
+      "🛡️ Streak Shield: Miss a Daily Radar day and keep your streak. Hold up to 2.",
+      "❄️ Frostfall: A new limited aura in the Black Market for December only. 2,500 Fragments.",
+      "Fixed a bug with profile editing and Black Market auras."
+    ]
+  },
   {
     version: "v3.1.0",
     date: "11/12/2026",
@@ -914,21 +978,30 @@ const VARIANT_INFO = {
   bountyhunter: { name: "Bounty Hunter", color: "text-red-500", bgColor: "bg-red-500", borderColor: "border-red-500/70" },
   trickortreat: { name: "Trick or Treat", color: "text-orange-500", bgColor: "bg-orange-500", borderColor: "border-orange-500/70" },
   fortune: { name: "Fortune", color: "text-rose-500", bgColor: "bg-rose-600", borderColor: "border-rose-500/70" },
-  cursed: { name: "Cursed", color: "text-yellow-400", bgColor: "bg-yellow-400", borderColor: "border-yellow-500/70" }
+  cursed: { name: "Cursed", color: "text-yellow-400", bgColor: "bg-yellow-400", borderColor: "border-yellow-500/70" },
+  infinite: { name: "Infinite", color: "text-white", bgColor: "bg-white", borderColor: "border-white/70" },
+  outoftime: { name: "Out of Time", color: "text-teal-400", bgColor: "bg-teal-400", borderColor: "border-teal-500/70" }
 };
 
-const SEASON_LABELS = { C7S3: 'Ch 7: S3', C7S4: 'Ch 7: S4', C7MS: 'Ch 7: MS' };
+const SEASON_LABELS = { C7S3: 'Ch 7: S3', C7S4: 'Ch 7: S4', C7MS: 'Ch 7: MS', C8S1: 'Ch 8: S1' };
+// Seasons whose Sprites can still be traded and marked as extraction targets. Any other season shows as Vaulted.
+const ACTIVE_SEASONS = ['C7MS', 'C8S1'];
 
 // Display names for the filter chips and badges that are looked up by key. Anything not listed shows as the key itself.
 const LABELS = {
   all: "All", mythic: "Mythic", legendary: "Legendary", epic: "Epic", rare: "Rare", unknown: "Unknown",
-  base: "Base", gold: "Gold", gummy: "Gummy", galaxy: "Galaxy", holofoil: "Holofoil", cube: "Cube", gem: "Gem", quack: "Quack", fortune: "Fortune", cursed: "Cursed",
+  base: "Base", gold: "Gold", gummy: "Gummy", galaxy: "Galaxy", holofoil: "Holofoil", cube: "Cube", gem: "Gem", quack: "Quack", fortune: "Fortune", cursed: "Cursed", infinite: "Infinite", outoftime: "Out of Time",
+  cheatmaster: "Cheat Master", loothacker: "Loot Hacker", bountyhunter: "Bounty Hunter", trickortreat: "Trick or Treat",
+  "loot hacker": "Loot Hacker", "bounty hunter": "Bounty Hunter", "trick or treat": "Trick or Treat", "out of time": "Out of Time",
   collected: "Collected", missing: "Missing", i_need: "I Need", they_need: "They Need", mastered: "Mastered", unmastered: "Unmastered"
 };
 const label = (key) => LABELS[key] || key;
 
 const RARITY_COLORS = { Mythic: "bg-yellow-400 text-black border-yellow-300 font-extrabold", Legendary: "bg-orange-500 text-white border-orange-400", Epic: "bg-purple-600 text-white border-purple-400", Rare: "bg-blue-600 text-white border-blue-400", Unknown: "bg-slate-500 text-white border-slate-400" };
 const RARITY_BG_GRADIENTS = { Mythic: "from-yellow-400 via-yellow-600 to-amber-950", Legendary: "from-orange-500 via-orange-700 to-amber-950", Epic: "from-purple-600 via-purple-800 to-slate-950", Rare: "from-blue-500 via-blue-700 to-slate-950", Unknown: "from-slate-600 via-slate-800 to-slate-950" };
+const RARITY_TEXT = { Mythic: "text-yellow-400", Legendary: "text-orange-400", Epic: "text-purple-400", Rare: "text-blue-400", Unknown: "text-slate-400" };
+// Filter chips: one look everywhere, filled when picked.
+const chipClass = (on) => `px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ${on ? 'bg-cyan-400 border-cyan-400 text-slate-950' : 'border-slate-700 text-slate-300 hover:border-slate-500'}`;
 const RARITY_WEIGHT = { Mythic: 4, Legendary: 3, Epic: 2, Rare: 1, Unknown: 0 };
 
 const timeAgo = (timestamp) => {
@@ -947,6 +1020,11 @@ const timeAgo = (timestamp) => {
   interval = seconds / 60;
   if (interval > 1) return Math.floor(interval) + 'm';
   return Math.max(0, Math.floor(seconds)) + 's';
+};
+
+const TitleTag = ({ id }) => {
+  const title = titleById(id);
+  return title ? <span className={`text-xs font-medium ${title.color}`}>{title.name}</span> : null;
 };
 
 const NewsCard = ({ news }) => {
@@ -976,10 +1054,10 @@ const NewsCard = ({ news }) => {
       )}
       <div className={`relative z-10 w-full flex flex-col justify-end p-4 ${hasValidImage ? 'min-h-[160px] sm:min-h-[180px] bg-gradient-to-t from-black/95 via-black/80 to-transparent pt-28' : 'bg-slate-900/50'}`}>
         <div className="flex justify-between items-center mb-1.5">
-          <span className="text-[9px] font-black text-cyan-400 uppercase tracking-widest drop-shadow-md">{news.author}</span>
-          {news.timestamp && <span className="text-[9px] font-mono text-slate-400 drop-shadow-md">{new Date(news.timestamp.toDate()).toLocaleDateString()}</span>}
+          <span className="text-[11px] font-semibold text-cyan-400 drop-shadow-md">{news.author}</span>
+          {news.timestamp && <span className="text-[11px] tabular-nums text-slate-400 drop-shadow-md">{new Date(news.timestamp.toDate()).toLocaleDateString()}</span>}
         </div>
-        <h3 className="text-base sm:text-lg font-black text-white uppercase italic tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] leading-tight">{news.title}</h3>
+        <h3 className="text-base sm:text-lg font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] leading-tight">{news.title}</h3>
         {news.text && <p className="text-xs text-slate-300 leading-relaxed mt-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">{news.text}</p>}
       </div>
     </div>
@@ -997,6 +1075,7 @@ function MainApp() {
   const [isAuthLoading, setIsAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
   const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [showBlockedUsersModal, setShowBlockedUsersModal] = useState(false);
   const [showAboutModal, setShowAboutModal] = useState(false);
   const [showNewsModal, setShowNewsModal] = useState(false);
@@ -1083,6 +1162,7 @@ function MainApp() {
   const [petLook, setPetLook] = useState({}); // which of them the pet wears / lives in: { accessory, room }
   const [lastRadarSweep, setLastRadarSweep] = useState(null);
   const [sweepStreak, setSweepStreak] = useState(0);
+  const [streakShields, setStreakShields] = useState(0);
   const [dailyIntel, setDailyIntel] = useState("");
   const [newsFeed, setNewsFeed] = useState([]);
 
@@ -1239,6 +1319,7 @@ function MainApp() {
   useEffect(() => {
     const handleBackButton = ({ canGoBack }) => {
       if (petOverlay) { window.dispatchEvent(new Event('spritedex-pet-back')); return; }
+      if (showMoreMenu) return setShowMoreMenu(false);
       if (showSettingsModal) return setShowSettingsModal(false);
       if (showBlockedUsersModal) return setShowBlockedUsersModal(false);
       if (showAboutModal) return setShowAboutModal(false);
@@ -1256,10 +1337,11 @@ function MainApp() {
       if (activeViewingFriend) return setActiveViewingFriend(null);
       if (currentView !== 'sprites') return setCurrentView('sprites');
       if (canGoBack) window.history.back();
+      else CapApp.minimizeApp(); // listening for Back turns off Android's own "leave the app", so do it here
     };
     const listener = CapApp.addListener('backButton', handleBackButton);
     return () => { listener.then(handle => handle.remove()); };
-  }, [petOverlay, showSettingsModal, showAboutModal, showNewsModal, showShopModal, selectedSprite, showPatchNotes, showTransmission, showSpriteSelector, showUnfriendConfirm, showResetConfirm, showAddFriendInput, showRadarModal, showCreatePost, activeViewingFriend, currentView]);
+  }, [petOverlay, showMoreMenu, showSettingsModal, showBlockedUsersModal, showAboutModal, showNewsModal, showShopModal, selectedSprite, showPatchNotes, showTransmission, showSpriteSelector, showUnfriendConfirm, showResetConfirm, showAddFriendInput, showRadarModal, showCreatePost, activeViewingFriend, currentView]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, () => { setIsInitializing(false); });
@@ -1272,7 +1354,7 @@ function MainApp() {
       setProfileData({ bio: '', epicName: '', twitchName: '', tiktokName: '', youtubeName: '', kickName: '', trophies: [null, null, null, null, null], activeAura: null });
       setSpriteId(null); setDesiredSpriteId(''); setFriendsList([]); setPendingRequests([]);
       setSentRequests([]); setRichFriends([]); setActiveViewingFriend(null); setHasCheckedVersion(false);
-      setFragments(0); setPetItems([]); setPetLook({}); setLastRadarSweep(null); setSweepStreak(0); setDailyIntel(""); setNewsFeed([]);
+      setFragments(0); setPetItems([]); setPetLook({}); setLastRadarSweep(null); setSweepStreak(0); setStreakShields(0); setDailyIntel(""); setNewsFeed([]);
       setUnlockedMilestones([]); setReputationVouches([]); setBlockedUsers([]);
       return;
     }
@@ -1303,7 +1385,7 @@ function MainApp() {
         setFriendsList(data.friends || []); setFragments(data.fragments || 0);
         setPetItems(Array.isArray(data.petItems) ? data.petItems : []); setPetLook(data.petLook || {});
         setLastRadarSweep(data.lastRadarSweep && typeof data.lastRadarSweep.toDate === 'function' ? data.lastRadarSweep.toDate() : null);
-        setSweepStreak(data.sweepStreak || 0); setDailyIntel(data.dailyIntel || "");
+        setSweepStreak(data.sweepStreak || 0); setStreakShields(data.streakShields || 0); setDailyIntel(data.dailyIntel || "");
         setUnlockedMilestones(data.unlockedMilestones || []);
         setReputationVouches(data.reputationVouches || []);
         setBlockedUsers(data.blockedUsers || []);
@@ -1463,7 +1545,7 @@ function MainApp() {
     if (isVariantLocked(spriteId, variant)) return;
     const currentVal = collection[spriteId]?.[variant]; const newVal = !currentVal;
     if (newVal) {
-      if (variant === 'holofoil' || variant === 'cube' || variant === 'gem' || variant === 'quack' || variant === 'cheatmaster' || variant === 'trickortreat' || variant === 'fortune' || variant === 'cursed') playBeep(1200, 'square', 0.15);
+      if (variant === 'holofoil' || variant === 'cube' || variant === 'gem' || variant === 'quack' || variant === 'cheatmaster' || variant === 'trickortreat' || variant === 'fortune' || variant === 'cursed' || variant === 'infinite' || variant === 'outoftime') playBeep(1200, 'square', 0.15);
       else if (variant === 'galaxy') playBeep(880, 'triangle', 0.15);
       else if (variant === 'gold') playBeep(659, 'sine', 0.1);
       else if (variant === 'gummy') playBeep(587, 'sine', 0.1);
@@ -1570,6 +1652,36 @@ function MainApp() {
   };
 
   // Sprite Pet Closet: buy an accessory or room theme with fragments, and choose what the pet wears (id null = take it off).
+  // Black Market: titles and Streak Shields. The database checks the price too (firestore.rules).
+  const handleTitle = async (title) => {
+    const owned = profileData.purchasedTitles || [];
+    try {
+      if (owned.includes(title.id)) {
+        const newProf = { ...profileData, activeTitle: profileData.activeTitle === title.id ? null : title.id };
+        await updateDoc(doc(db, "users", user.uid), { profile: newProf });
+        setProfileData(newProf); playBeep(880, 'sine', 0.1);
+        return;
+      }
+      if (fragments < title.price) return alert("Not enough fragments!");
+      if (!window.confirm(`Purchase the title "${title.name}" for ${title.price.toLocaleString()} Fragments?`)) return;
+      const newFrags = fragments - title.price;
+      const newProf = { ...profileData, purchasedTitles: [...owned, title.id], activeTitle: title.id };
+      await updateDoc(doc(db, "users", user.uid), { fragments: newFrags, profile: newProf });
+      setFragments(newFrags); setProfileData(newProf); playBeep(1046.50, 'sine', 0.2);
+    } catch { alert("That didn't go through. Please try again."); }
+  };
+
+  const handleBuyShield = async () => {
+    if (streakShields >= STREAK_SHIELD.max) return;
+    if (fragments < STREAK_SHIELD.price) return alert("Not enough fragments!");
+    if (!window.confirm(`Purchase a Streak Shield for ${STREAK_SHIELD.price.toLocaleString()} Fragments?`)) return;
+    try {
+      const newFrags = fragments - STREAK_SHIELD.price;
+      await updateDoc(doc(db, "users", user.uid), { fragments: newFrags, streakShields: streakShields + 1 });
+      setFragments(newFrags); setStreakShields(streakShields + 1); playBeep(1046.50, 'sine', 0.2);
+    } catch { alert("Purchase didn't go through. Please try again."); }
+  };
+
   const handleBuyPetItem = async (item) => {
     if (petItems.includes(item.id)) return;
     if (fragments < item.price) return alert("Not enough fragments!");
@@ -1721,7 +1833,8 @@ function MainApp() {
           lookingFor: postLookingFor,
           offering: postOffering,
           authorAvatar: profileData.trophies?.[0] || null,
-          authorAura: profileData.activeAura || null
+          authorAura: profileData.activeAura || null,
+          authorTitle: profileData.activeTitle || null
         });
       } else {
         await addDoc(firestoreCollection(db, 'comms_posts'), {
@@ -1736,7 +1849,8 @@ function MainApp() {
           reports: 0,
           likes: [],
           authorAvatar: profileData.trophies?.[0] || null,
-          authorAura: profileData.activeAura || null
+          authorAura: profileData.activeAura || null,
+          authorTitle: profileData.activeTitle || null
         });
       }
 
@@ -1825,7 +1939,8 @@ function MainApp() {
         text: replyText.trim(),
         timestamp: serverTimestamp(),
         authorAvatar: profileData.trophies?.[0] || null,
-        authorAura: profileData.activeAura || null
+        authorAura: profileData.activeAura || null,
+          authorTitle: profileData.activeTitle || null
       });
 
       await updateDoc(doc(db, 'comms_posts', postId), {
@@ -1983,11 +2098,8 @@ function MainApp() {
         const now = new Date();
         if (lastSweep && (now.getTime() - lastSweep.getTime() < 24 * 60 * 60 * 1000)) throw "Sweep already on 24h cooldown.";
 
-        let currentStreak = data.sweepStreak || 0;
-        if (lastSweep) {
-          const hoursSince = (now.getTime() - lastSweep.getTime()) / (1000 * 60 * 60);
-          if (hoursSince < 48) currentStreak += 1; else currentStreak = 1;
-        } else { currentStreak = 1; }
+        const shields = data.streakShields || 0;
+        const { streak: currentStreak, shieldsUsed } = nextStreak({ lastSweep, now, streak: data.sweepStreak || 0, shields });
 
         const roll = Math.random() * 100;
         let payout = 125; let sweepMessage = "Sweep Complete. Recovered 125 Fragments.";
@@ -1995,7 +2107,8 @@ function MainApp() {
         else if (roll > 95) { payout = 600; sweepMessage = "Anomaly Detected! Recovered 600 Fragments."; }
 
         const currentFragments = data.fragments || 0;
-        transaction.update(userRef, { fragments: currentFragments + payout, lastRadarSweep: serverTimestamp(), sweepStreak: currentStreak, dailyIntel: newFact });
+        if (shieldsUsed) sweepMessage += ` ${shieldsUsed === 1 ? 'A Streak Shield' : 'Two Streak Shields'} saved your streak.`;
+        transaction.update(userRef, { fragments: currentFragments + payout, lastRadarSweep: serverTimestamp(), sweepStreak: currentStreak, dailyIntel: newFact, ...(shieldsUsed ? { streakShields: shields - shieldsUsed } : {}) });
         return { currentStreak, sweepMessage };
       });
       setSweepResult(txResult.sweepMessage); playBeep(880, 'square', 0.2); scheduleStreakReminder(txResult.currentStreak);
@@ -2011,33 +2124,33 @@ function MainApp() {
   };
 
   const renderTargetSlot = (targetKey, index) => {
-    if (!targetKey) return (<button key={index} onClick={() => { setSelectorContext('extraction'); setTargetSlotIndex(index); setShowSpriteSelector(true); }} className="flex-1 h-12 border-2 border-dashed border-slate-700 rounded-xl flex items-center justify-center bg-black/40 hover:bg-black/60 transition-colors"><Plus className="w-5 h-5 text-slate-600" /></button>);
+    if (!targetKey) return (<button key={index} onClick={() => { setSelectorContext('extraction'); setTargetSlotIndex(index); setShowSpriteSelector(true); }} className="flex-1 h-12 border border-dashed border-slate-700 rounded-xl flex items-center justify-center bg-black/40 hover:bg-black/60 transition-colors"><Plus className="w-5 h-5 text-slate-600" /></button>);
     const sprite = SPRITES_DATABASE.find(s => s.id === targetKey.split('_')[0]);
     const v = targetKey.split('_')[1];
     return (
-      <div key={index} className="flex-1 h-12 border-2 border-cyan-500/50 rounded-xl bg-cyan-950/30 relative flex flex-col items-center justify-center overflow-hidden">
+      <div key={index} className="flex-1 h-12 border border-cyan-500/50 rounded-xl bg-cyan-950/30 relative flex flex-col items-center justify-center overflow-hidden">
         <button onClick={(e) => handleRemoveTarget(index, e)} className="absolute top-0.5 right-0.5 bg-black/80 rounded-full p-0.5 text-slate-400 hover:text-white z-20"><X className="w-2.5 h-2.5" /></button>
         <img src={sprite?.images[v]} className="w-6 h-6 object-contain z-10" alt="" />
-        <span className={`text-[7px] sm:text-[8px] font-black uppercase mt-0.5 z-10 ${VARIANT_INFO[v]?.color}`}>{label(v)}</span>
+        <span className={`text-[10px] sm:text-[10px] font-semibold mt-0.5 z-10 ${VARIANT_INFO[v]?.color}`}>{label(v)}</span>
       </div>
     );
   };
 
   const renderTrophySlot = (targetKey, index, isSelf, isEditing, userMasteryData) => {
     if (!targetKey) {
-      if (isEditing) return (<button key={index} onClick={() => { setSelectorContext('trophy'); setTrophySlotIndex(index); setShowSpriteSelector(true); }} className="flex-1 aspect-square border-2 border-dashed border-slate-700 rounded-xl flex items-center justify-center bg-black/40 hover:bg-black/60 transition-colors"><Plus className="w-5 h-5 text-slate-600" /></button>);
-      return (<div key={index} className="flex-1 aspect-square border-2 border-dashed border-slate-800/50 rounded-xl flex items-center justify-center bg-black/20 opacity-50"><Eye className="w-4 h-4 text-slate-700" /></div>);
+      if (isEditing) return (<button key={index} onClick={() => { setSelectorContext('trophy'); setTrophySlotIndex(index); setShowSpriteSelector(true); }} className="flex-1 aspect-square border border-dashed border-slate-700 rounded-xl flex items-center justify-center bg-black/40 hover:bg-black/60 transition-colors"><Plus className="w-5 h-5 text-slate-600" /></button>);
+      return (<div key={index} className="flex-1 aspect-square border border-dashed border-slate-800/50 rounded-xl flex items-center justify-center bg-black/20 opacity-50"><Eye className="w-4 h-4 text-slate-700" /></div>);
     }
     const spriteId = targetKey.split('_')[0]; const v = targetKey.split('_')[1];
     const sprite = SPRITES_DATABASE.find(s => s.id === spriteId);
     const isMastered = userMasteryData[spriteId]?.[v];
 
     return (
-      <div key={index} className={`flex-1 aspect-square border-2 ${isMastered ? 'border-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.3)] bg-yellow-950/20' : 'border-slate-700 bg-slate-900/50'} rounded-xl relative flex flex-col items-center justify-center overflow-hidden`}>
+      <div key={index} className={`flex-1 aspect-square border ${isMastered ? 'border-yellow-500 bg-yellow-950/20' : 'border-slate-700 bg-slate-900/50'} rounded-xl relative flex flex-col items-center justify-center overflow-hidden`}>
         {isEditing && <button onClick={(e) => handleRemoveTrophy(index, e)} className="absolute top-1 right-1 bg-black/80 rounded-full p-0.5 text-slate-400 hover:text-white z-20"><X className="w-3 h-3" /></button>}
-        {isMastered && <Crown className="absolute top-1 left-1 w-3.5 h-3.5 text-yellow-400 drop-shadow-[0_0_2px_rgba(255,215,0,0.8)] z-20" />}
+        {isMastered && <Crown className="absolute top-1 left-1 w-3.5 h-3.5 text-yellow-400 z-20" />}
         <img src={sprite?.images[v]} className="w-10 h-10 sm:w-12 sm:h-12 object-contain z-10" alt="" />
-        <span className={`text-[8px] sm:text-[9px] font-black uppercase mt-1 z-10 ${VARIANT_INFO[v]?.color}`}>{label(v)}</span>
+        <span className={`text-[10px] sm:text-[11px] font-semibold mt-1 z-10 ${VARIANT_INFO[v]?.color}`}>{label(v)}</span>
       </div>
     );
   };
@@ -2156,6 +2269,8 @@ function MainApp() {
       case 'trickortreat': return "Chance to find candy when opening containers.";
       case 'fortune': return "Reveals nearby Chests.";
       case 'cursed': return "Gives you a special bonus!";
+      case 'infinite':
+      case 'outoftime': return "While in Infinite POIs, passively gain Sprite Dust every few seconds.";
       default: return null;
     }
   };
@@ -2164,6 +2279,10 @@ function MainApp() {
     // 1. Determine active filter state (Self vs Friend)
     const currentFilter = isSelf ? profileSeasonFilter : fProfileSeasonFilter;
     const setCurrentFilter = isSelf ? setProfileSeasonFilter : setFProfileSeasonFilter;
+
+    // Edit mode only ever applies to your own card. The edit controls write to YOUR profile, so they must never
+    // appear while you are looking at someone else's.
+    const isEditing = isSelf && isEditingProfile;
 
     // 2. Dynamically calculate stats based on the selected Profile Filter
     const activeSprites = currentFilter === 'All' ? SPRITES_DATABASE : SPRITES_DATABASE.filter(s => s.season === currentFilter);
@@ -2189,9 +2308,9 @@ function MainApp() {
 
     return (
       <div id={isSelf ? "export-collector-card" : undefined} className="relative mt-2 mb-6">
-        {(unlockedBg || auraDef) && !auraDef?.isAnimated && (<div className={`absolute inset-0 rounded-3xl border-2 ${glowClass} animate-pulse pointer-events-none opacity-90`}></div>)}
+        {(unlockedBg || auraDef) && !auraDef?.isAnimated && (<div className={`absolute inset-0 rounded-3xl border ${glowClass} animate-pulse pointer-events-none opacity-90`}></div>)}
 
-        <div className={`rounded-3xl border-2 p-5 relative overflow-hidden transition-all shadow-xl ${auraDef?.isAnimated ? `p-[2px] ${glowClass}` : bgClass}`}>
+        <div className={`rounded-3xl border p-5 relative overflow-hidden transition-all shadow-xl ${auraDef?.isAnimated ? `p-[2px] ${glowClass}` : bgClass}`}>
           {auraDef?.isAnimated && (
             <div data-html2canvas-ignore="true" className={`absolute inset-[-150%] animate-[spin_4s_linear_infinite] ${auraDef.spinnerClass} pointer-events-none z-0`} />
           )}
@@ -2205,19 +2324,19 @@ function MainApp() {
                   {avatarImg ? <img src={avatarImg} className="w-full h-full object-contain relative z-10" alt="" /> : <UserIcon className="w-6 h-6 text-slate-500 relative z-10" />}
                 </div>
                 <div>
-                  <h2 className={`text-xl sm:text-2xl font-black uppercase italic tracking-tight mb-1 ${auraDef ? auraDef.text : 'text-white'}`}>@{id}</h2>
+                  <h2 className={`text-xl sm:text-2xl font-semibold mb-1 ${auraDef ? auraDef.text : 'text-white'}`}>@{id}</h2>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    {unlockedBg && !auraDef && <span className="text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-white backdrop-blur-sm border border-white/20">{unlockedBg.name}</span>}
-                    {auraDef && <span className={`text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-black/60 ${auraDef.text} border-current opacity-80`}>{auraDef.name}</span>}
-                    <span className="text-[9px] font-black text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-500/30">⭐ {repVouches?.length || 0} Rep</span>
-                    <span className="text-[9px] font-mono text-slate-400 bg-black/30 px-1.5 py-0.5 rounded ml-1">Joined {formatJoinDate(joinTime)}</span>
+                    {unlockedBg && !auraDef && <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-white/10 text-white backdrop-blur-sm border border-white/20">{unlockedBg.name}</span>}
+                    {auraDef && <span className={`text-[10px] font-semibold px-2 py-0.5 rounded bg-black/60 ${auraDef.text} border-current opacity-80`}>{auraDef.name}</span>}
+                    <span className="text-[11px] font-semibold text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-500/30">⭐ {repVouches?.length || 0} Rep</span>
+                    <span className="text-[11px] tabular-nums text-slate-400 bg-black/30 px-1.5 py-0.5 rounded ml-1">Joined {formatJoinDate(joinTime)}</span>
                   </div>
                 </div>
               </div>
               {isSelf && (
                 <div className="flex items-center gap-2 relative z-20" data-html2canvas-ignore="true">
-                  <button onClick={handleShareProfile} disabled={isExporting} className="p-2.5 bg-indigo-600/80 hover:bg-indigo-500 rounded-xl border border-indigo-400/50 text-white transition-colors shadow-[0_0_10px_rgba(79,70,229,0.3)]">
-                    {isExporting ? <span className="animate-pulse font-bold text-[10px]">...</span> : <Share2 className="w-4 h-4" />}
+                  <button onClick={handleShareProfile} disabled={isExporting} className="p-2.5 bg-indigo-600/80 hover:bg-indigo-500 rounded-xl border border-indigo-400/50 text-white transition-colors">
+                    {isExporting ? <span className="animate-pulse font-medium text-[11px]">...</span> : <Share2 className="w-4 h-4" />}
                   </button>
                   <button onClick={() => isEditingProfile ? handleSaveProfile() : setIsEditingProfile(true)} className="p-2.5 bg-black/40 hover:bg-black/60 rounded-xl border border-white/10 text-white transition-colors">
                     {isEditingProfile ? <Save className="w-4 h-4 text-emerald-400" /> : <Edit3 className="w-4 h-4" />}
@@ -2226,12 +2345,14 @@ function MainApp() {
               )}
             </div>
 
+            {profData.activeTitle && <div className="-mt-3 mb-4"><TitleTag id={profData.activeTitle} /></div>}
+
             {/* --- REAL-TIME STATS TOGGLE & PROGRESS BARS --- */}
-            {!isEditingProfile && (
+            {!isEditing && (
               <>
                 <div className="bg-black/40 p-1 rounded-xl mb-4 flex border border-white/5 shadow-inner" data-html2canvas-ignore="true">
-                  {['All', 'C7S3', 'C7S4', 'C7MS'].map(s => (
-                    <button key={s} onClick={() => setCurrentFilter(s)} className={`flex-1 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-lg transition-all duration-300 ${currentFilter === s ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-300 hover:bg-white/5'}`}>
+                  {['All', 'C7S3', 'C7S4', 'C7MS', 'C8S1'].map(s => (
+                    <button key={s} onClick={() => setCurrentFilter(s)} className={`flex-1 py-1.5 text-[11px] font-semibold rounded-lg transition-all duration-300 ${currentFilter === s ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-300 hover:bg-white/5'}`}>
                       {s === 'All' ? 'All Seasons' : s}
                     </button>
                   ))}
@@ -2240,8 +2361,8 @@ function MainApp() {
                 <div className="bg-black/30 border border-white/5 rounded-2xl p-4 mb-5 flex flex-col gap-4 shadow-sm">
                   <div>
                     <div className="flex justify-between items-end mb-1.5">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Collection</span>
-                      <span className="text-sm leading-none font-black text-cyan-400">{colRate}%</span>
+                      <span className="text-[11px] font-semibold text-slate-400">Collection</span>
+                      <span className="text-sm leading-none font-semibold text-cyan-400">{colRate}%</span>
                     </div>
                     <div className="h-2 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-800/80">
                       <div className="h-full bg-gradient-to-r from-cyan-600 to-cyan-400 rounded-full transition-all duration-500" style={{ width: `${colRate}%` }}></div>
@@ -2249,8 +2370,8 @@ function MainApp() {
                   </div>
                   <div>
                     <div className="flex justify-between items-end mb-1.5">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Mastery</span>
-                      <span className="text-sm leading-none font-black text-yellow-400">{mastRate}%</span>
+                      <span className="text-[11px] font-semibold text-slate-400">Mastery</span>
+                      <span className="text-sm leading-none font-semibold text-yellow-400">{mastRate}%</span>
                     </div>
                     <div className="h-2 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-800/80">
                       <div className="h-full bg-gradient-to-r from-yellow-600 to-yellow-400 rounded-full transition-all duration-500" style={{ width: `${mastRate}%` }}></div>
@@ -2263,33 +2384,33 @@ function MainApp() {
             )}
 
             {/* --- BIO & SOCIALS (DISPLAY MODE) --- */}
-            {!isEditingProfile && (profData.bio || profData.epicName || profData.twitchName || profData.tiktokName || profData.youtubeName || profData.kickName) && (
+            {!isEditing && (profData.bio || profData.epicName || profData.twitchName || profData.tiktokName || profData.youtubeName || profData.kickName) && (
               <div className="mb-5 flex flex-col gap-3">
-                {profData.bio && <p className="text-sm text-slate-300 italic px-3 py-2.5 border-l-2 border-indigo-500 bg-indigo-500/10 rounded-r-xl">"{profData.bio}"</p>}
+                {profData.bio && <p className="text-sm text-slate-300 px-3 py-2.5 border-l-2 border-indigo-500 bg-indigo-500/10 rounded-r-xl">"{profData.bio}"</p>}
 
                 <div className="flex flex-col gap-3 mt-1">
                   {profData.epicName && (
-                    <div className="flex items-center gap-2 text-xs font-black uppercase text-slate-400 tracking-wider bg-black/40 px-3 py-1.5 rounded-lg border border-white/5 w-fit">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 bg-black/40 px-3 py-1.5 rounded-lg border border-white/5 w-fit">
                       <Gamepad2 className="w-4 h-4 text-blue-400" />
-                      <span className="text-[10px] text-slate-500 mr-1">EPIC ID</span>
+                      <span className="text-[11px] text-slate-500 mr-1">Epic ID</span>
                       <span className="text-white">{profData.epicName}</span>
                     </div>
                   )}
 
                   <div className="flex flex-wrap gap-1 sm:gap-1.5">
-                    {profData.twitchName && <a href={`https://twitch.tv/${profData.twitchName}`} target="_blank" rel="noopener noreferrer" className="px-1.5 sm:px-2.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center gap-1 sm:gap-1.5 text-purple-400 hover:bg-purple-500/20 hover:border-purple-500/40 transition-all"><Tv className="w-3 h-3 sm:w-3.5 sm:h-3.5" /><span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">Twitch</span></a>}
-                    {profData.tiktokName && <a href={`https://tiktok.com/@${profData.tiktokName}`} target="_blank" rel="noopener noreferrer" className="px-1.5 sm:px-2.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 flex items-center justify-center gap-1 sm:gap-1.5 text-pink-400 hover:bg-pink-500/20 hover:border-pink-500/40 transition-all"><Music className="w-3 h-3 sm:w-3.5 sm:h-3.5" /><span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">TikTok</span></a>}
-                    {profData.youtubeName && <a href={`https://youtube.com/@${profData.youtubeName}`} target="_blank" rel="noopener noreferrer" className="px-1.5 sm:px-2.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center gap-1 sm:gap-1.5 text-red-400 hover:bg-red-500/20 hover:border-red-500/40 transition-all"><Video className="w-3 h-3 sm:w-3.5 sm:h-3.5" /><span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">YouTube</span></a>}
-                    {profData.kickName && <a href={`https://kick.com/${profData.kickName}`} target="_blank" rel="noopener noreferrer" className="px-1.5 sm:px-2.5 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center gap-1 sm:gap-1.5 text-green-400 hover:bg-green-500/20 hover:border-green-500/40 transition-all"><Play className="w-3 h-3 sm:w-3.5 sm:h-3.5" /><span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">Kick</span></a>}
+                    {profData.twitchName && <a href={`https://twitch.tv/${profData.twitchName}`} target="_blank" rel="noopener noreferrer" className="px-1.5 sm:px-2.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center gap-1 sm:gap-1.5 text-purple-400 hover:bg-purple-500/20 hover:border-purple-500/40 transition-all"><Tv className="w-3 h-3 sm:w-3.5 sm:h-3.5" /><span className="text-[10px] sm:text-[11px] font-semibold">Twitch</span></a>}
+                    {profData.tiktokName && <a href={`https://tiktok.com/@${profData.tiktokName}`} target="_blank" rel="noopener noreferrer" className="px-1.5 sm:px-2.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 flex items-center justify-center gap-1 sm:gap-1.5 text-pink-400 hover:bg-pink-500/20 hover:border-pink-500/40 transition-all"><Music className="w-3 h-3 sm:w-3.5 sm:h-3.5" /><span className="text-[10px] sm:text-[11px] font-semibold">TikTok</span></a>}
+                    {profData.youtubeName && <a href={`https://youtube.com/@${profData.youtubeName}`} target="_blank" rel="noopener noreferrer" className="px-1.5 sm:px-2.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center gap-1 sm:gap-1.5 text-red-400 hover:bg-red-500/20 hover:border-red-500/40 transition-all"><Video className="w-3 h-3 sm:w-3.5 sm:h-3.5" /><span className="text-[10px] sm:text-[11px] font-semibold">YouTube</span></a>}
+                    {profData.kickName && <a href={`https://kick.com/${profData.kickName}`} target="_blank" rel="noopener noreferrer" className="px-1.5 sm:px-2.5 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center gap-1 sm:gap-1.5 text-green-400 hover:bg-green-500/20 hover:border-green-500/40 transition-all"><Play className="w-3 h-3 sm:w-3.5 sm:h-3.5" /><span className="text-[10px] sm:text-[11px] font-semibold">Kick</span></a>}
                   </div>
                 </div>
               </div>
             )}
 
             {/* --- EDIT MODE INPUTS --- */}
-            {isEditingProfile && (
+            {isEditing && (
               <div className="space-y-3 mb-6 bg-black/20 p-3 rounded-2xl border border-white/5">
-                <span className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2">Edit Bio & Links</span>
+                <span className="block text-[11px] font-semibold text-slate-500 mb-2">Edit Bio & Links</span>
                 <textarea value={profileData.bio} onChange={(e) => setProfileData({ ...profileData, bio: e.target.value.substring(0, 100) })} placeholder="Enter bio (max 100 chars)..." className={`w-full bg-black/40 border border-white/10 rounded-xl p-3 ${inputSizeClass} text-white focus:outline-none focus:border-cyan-500 resize-none h-20`} />
                 <div className="grid grid-cols-2 gap-2">
                   <div className="relative col-span-2">
@@ -2313,16 +2434,28 @@ function MainApp() {
                     <input type="text" value={profileData.kickName} onChange={(e) => setProfileData({ ...profileData, kickName: e.target.value })} placeholder="Kick Channel" className={`w-full bg-black/40 border border-white/10 rounded-xl pl-9 pr-3 py-2 ${inputSizeClass} text-white focus:outline-none focus:border-green-500`} />
                   </div>
 
+                  {profileData.purchasedTitles?.length > 0 && (
+                    <div className="col-span-2 mt-4 p-3 bg-black/40 rounded-xl border border-slate-700 flex flex-col gap-3">
+                      <span className="block text-[11px] font-semibold text-amber-300"><Award className="w-3 h-3 inline mr-1" /> Title</span>
+                      <div className="flex flex-wrap gap-2">
+                        <button onClick={() => setProfileData({ ...profileData, activeTitle: null })} className={chipClass(!profileData.activeTitle)}>None</button>
+                        {TITLES.filter((t) => profileData.purchasedTitles.includes(t.id)).map((t) => (
+                          <button key={t.id} onClick={() => setProfileData({ ...profileData, activeTitle: t.id })} className={chipClass(profileData.activeTitle === t.id)}>{t.name}</button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {profileData.purchasedAuras?.length > 0 && (
                     <div className="col-span-2 mt-4 p-3 bg-black/40 rounded-xl border border-slate-700 flex flex-col gap-3">
-                      <span className="block text-[10px] font-black text-emerald-400 uppercase tracking-widest"><Eye className="w-3 h-3 inline mr-1" /> Equip Aura</span>
+                      <span className="block text-[11px] font-semibold text-emerald-400"><Eye className="w-3 h-3 inline mr-1" /> Equip Aura</span>
                       <div className="flex flex-wrap gap-2">
-                        <button onClick={() => setProfileData({ ...profileData, activeAura: null })} className={`px-3 py-1.5 text-[10px] font-bold rounded-lg border transition-colors ${!profileData.activeAura ? 'bg-slate-700 text-white border-slate-500' : 'bg-black text-slate-500 border-slate-700 hover:text-slate-300'}`}>None</button>
+                        <button onClick={() => setProfileData({ ...profileData, activeAura: null })} className={`px-3 py-1.5 text-[11px] font-medium rounded-lg border transition-colors ${!profileData.activeAura ? 'bg-slate-700 text-white border-slate-500' : 'bg-black text-slate-500 border-slate-700 hover:text-slate-300'}`}>None</button>
                         {profileData.purchasedAuras.map(auraKey => {
                           const aDef = AURA_DICTIONARY[auraKey];
                           if (!aDef) return null;
                           return (
-                            <button key={auraKey} onClick={() => setProfileData({ ...profileData, activeAura: auraKey })} className={`px-2 py-1.5 text-[10px] font-bold rounded-lg border transition-colors ${profileData.activeAura === auraKey ? 'bg-indigo-600 text-white border-indigo-400 shadow-[0_0_10px_rgba(79,70,229,0.4)]' : 'bg-black text-slate-400 border-slate-700 hover:border-slate-500'}`}>
+                            <button key={auraKey} onClick={() => setProfileData({ ...profileData, activeAura: auraKey })} className={`px-2 py-1.5 text-[11px] font-medium rounded-lg border transition-colors ${profileData.activeAura === auraKey ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-black text-slate-400 border-slate-700 hover:border-slate-500'}`}>
                               {aDef.name}
                             </button>
                           )
@@ -2331,25 +2464,25 @@ function MainApp() {
                     </div>
                   )}
 
-                  {id?.toLowerCase() === 'imbearkat' && (
-                    <div className="col-span-2 mt-4 p-3 bg-black/60 rounded-xl border border-red-900/50 flex flex-col gap-3 shadow-[inset_0_0_20px_rgba(220,38,38,0.1)]">
+                  {user?.uid === ADMIN_UID && (
+                    <div className="col-span-2 mt-4 p-3 bg-black/60 rounded-xl border border-red-900/50 flex flex-col gap-3">
                       <div className="flex justify-between items-center">
-                        <span className="block text-[10px] font-black text-red-500 uppercase tracking-widest"><Crown className="w-3 h-3 inline mr-1" /> Admin Override</span>
-                        <button onClick={(e) => { e.preventDefault(); calculateFragmentStats(); }} className="bg-red-900/50 hover:bg-red-800/50 text-red-400 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-red-500/30 transition-colors">Run Econ Check</button>
+                        <span className="block text-[11px] font-semibold text-red-500"><Crown className="w-3 h-3 inline mr-1" /> Admin Override</span>
+                        <button onClick={(e) => { e.preventDefault(); calculateFragmentStats(); }} className="bg-red-900/50 hover:bg-red-800/50 text-red-400 px-2 py-1 rounded text-[11px] font-medium border border-red-500/30 transition-colors">Run Econ Check</button>
                       </div>
                       <div className="border-b border-red-900/30 pb-3">
-                        <button onClick={() => setProfileData({ ...profileData, activeAura: null })} className={`px-3 py-1.5 text-[10px] font-bold rounded-lg border transition-colors ${!profileData.activeAura ? 'bg-slate-700 text-white border-slate-500' : 'bg-black text-slate-500 border-slate-700 hover:text-slate-300'}`}>Default (Milestones Only)</button>
+                        <button onClick={() => setProfileData({ ...profileData, activeAura: null })} className={`px-3 py-1.5 text-[11px] font-medium rounded-lg border transition-colors ${!profileData.activeAura ? 'bg-slate-700 text-white border-slate-500' : 'bg-black text-slate-500 border-slate-700 hover:text-slate-300'}`}>Default (Milestones Only)</button>
                       </div>
                       {[1, 2, 3, 4].map(tierLevel => (
                         <div key={tierLevel}>
-                          <span className={`block text-[9px] font-bold uppercase tracking-widest mb-1.5 ${tierLevel === 4 ? 'text-orange-500' : 'text-slate-500'}`}>{tierLevel === 4 ? 'Limited Auras' : `Tier ${tierLevel} Auras`}</span>
+                          <span className={`block text-[11px] font-medium mb-1.5 ${tierLevel === 4 ? 'text-orange-500' : 'text-slate-500'}`}>{tierLevel === 4 ? 'Limited Auras' : `Tier ${tierLevel} Auras`}</span>
                           <div className="flex flex-wrap gap-2">
                             {Object.entries(AURA_DICTIONARY).filter(([_, aura]) => aura.tier === tierLevel).map(([key, a]) => (
                               <button key={key} onClick={() => {
                                 const currentAuras = profileData.purchasedAuras || [];
                                 const newAuras = currentAuras.includes(key) ? currentAuras : [...currentAuras, key];
                                 setProfileData({ ...profileData, activeAura: key, purchasedAuras: newAuras });
-                              }} className={`px-2 py-1.5 text-[10px] font-bold rounded-lg border transition-colors ${profileData.activeAura === key ? 'bg-indigo-600 text-white border-indigo-400 shadow-[0_0_10px_rgba(79,70,229,0.4)]' : 'bg-black text-slate-400 border-slate-700 hover:border-slate-500'}`}>
+                              }} className={`px-2 py-1.5 text-[11px] font-medium rounded-lg border transition-colors ${profileData.activeAura === key ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-black text-slate-400 border-slate-700 hover:border-slate-500'}`}>
                                 {a.name}
                               </button>
                             ))}
@@ -2364,9 +2497,9 @@ function MainApp() {
 
             {/* --- TROPHY CASE --- */}
             <div>
-              <h3 className="text-xs font-black text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5"><Award className="w-4 h-4" /> Trophy Case</h3>
+              <h3 className="text-xs font-semibold text-slate-400 mb-2 flex items-center gap-1.5"><Award className="w-4 h-4" /> Trophy Case</h3>
               <div className="flex gap-2">
-                {[0, 1, 2, 3].concat(profData.unlockedTrophySlot ? [4] : []).map(index => renderTrophySlot(profData.trophies?.[index], index, isSelf, isEditingProfile, userMastery))}
+                {[0, 1, 2, 3].concat(profData.unlockedTrophySlot ? [4] : []).map(index => renderTrophySlot(profData.trophies?.[index], index, isSelf, isEditing, userMastery))}
               </div>
             </div>
 
@@ -2376,7 +2509,7 @@ function MainApp() {
                 <button
                   onClick={handleVouch}
                   disabled={repVouches?.includes(user.uid)}
-                  className={`w-full py-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-colors ${repVouches?.includes(user.uid) ? 'bg-amber-900/40 text-amber-500/50 border border-amber-500/20' : 'bg-amber-600 hover:bg-amber-500 text-white shadow-[0_0_10px_rgba(217,119,6,0.4)]'}`}
+                  className={`w-full py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors ${repVouches?.includes(user.uid) ? 'bg-amber-900/40 text-amber-500/50 border border-amber-500/20' : 'bg-amber-600 hover:bg-amber-500 text-white'}`}
                 >
                   <Award className="w-4 h-4" /> {repVouches?.includes(user.uid) ? 'Vouched ✓' : 'Vouch Trader (+1 Rep)'}
                 </button>
@@ -2393,7 +2526,7 @@ function MainApp() {
       <div className="min-h-screen w-full flex items-center justify-center bg-slate-950 overflow-hidden relative font-sans px-4">
         <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-600 rounded-full blur-[120px] opacity-20 pointer-events-none" />
         <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-blue-600 rounded-full blur-[120px] opacity-15 pointer-events-none" />
-        <img src="/app_icon.webp" className="w-24 h-24 drop-shadow-[0_0_15px_rgba(168,85,247,0.4)] object-contain animate-pulse duration-[2000ms] z-10" alt="Loading Spritedex..." />
+        <img src="/app_icon.webp" className="w-24 h-24 object-contain animate-pulse duration-[2000ms] z-10" alt="Loading Spritedex..." />
       </div>
     );
   }
@@ -2406,20 +2539,20 @@ function MainApp() {
 
         <div className="bg-white/[0.03] backdrop-blur-xl p-8 rounded-2xl border border-white/10 w-full max-w-md shadow-2xl z-10 transition-all duration-300 hover:border-white/15">
           <div className="flex flex-col items-center text-center mb-8">
-            <img src="/app_icon.webp" className="w-24 h-24 drop-shadow-[0_0_15px_rgba(168,85,247,0.4)] object-contain mb-4 animate-pulse duration-[4000ms]" alt="Spritedex Logo" />
-            <h1 className="text-white text-3xl font-extrabold tracking-tight mb-2 bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">Spritedex</h1>
-            <p className="text-purple-400 text-sm font-semibold uppercase tracking-wider mb-1">Master your collection</p>
+            <img src="/app_icon.webp" className="w-24 h-24 object-contain mb-4 animate-pulse duration-[4000ms]" alt="Spritedex Logo" />
+            <h1 className="text-white text-3xl font-semibold mb-2 bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">Spritedex</h1>
+            <p className="text-purple-400 text-sm font-semibold mb-1">Master your collection</p>
             <p className="text-slate-400 text-sm sm:text-base max-w-xs px-2">Spritedex is your ultimate companion for tracking Battle Royale Sprites. Sync your collection across devices, coordinate in-game drops by viewing your Sprite Squad's Extraction Targets, and keep track of your Mastery crowns all in one secure, real-time interface.</p>
           </div>
 
           <form onSubmit={handleAuth} className="space-y-5">
-            {authError && (<div className="bg-red-950/50 border border-red-500/50 text-red-400 p-3 rounded-xl text-xs font-bold text-center animate-in fade-in zoom-in-95">{authError}</div>)}
+            {authError && (<div className="bg-red-950/50 border border-red-500/50 text-red-400 p-3 rounded-xl text-xs font-medium text-center animate-in fade-in zoom-in-95">{authError}</div>)}
             <div>
-              <label className="block text-slate-300 text-xs font-medium uppercase tracking-wide mb-2">Email Address</label>
+              <label className="block text-slate-300 text-xs font-medium mb-2">Email Address</label>
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={`w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all ${inputSizeClass}`} placeholder="name@example.com" required />
             </div>
             <div>
-              <div className="flex justify-between items-center mb-2"><label className="block text-slate-300 text-xs font-medium uppercase tracking-wide">Password</label></div>
+              <div className="flex justify-between items-center mb-2"><label className="block text-slate-300 text-xs font-medium">Password</label></div>
               <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={`w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all ${inputSizeClass}`} placeholder="••••••••" required />
             </div>
 
@@ -2431,8 +2564,8 @@ function MainApp() {
                 onChange={(e) => setEulaAccepted(e.target.checked)}
                 className="mt-0.5 w-4 h-4 rounded border-slate-700 text-purple-600 focus:ring-purple-500 bg-slate-950 accent-purple-500 shrink-0 cursor-pointer"
               />
-              <label htmlFor="eula-check" className="text-[10px] sm:text-xs text-slate-400 leading-snug cursor-pointer select-none">
-                I have read and agree to the <a href="/privacy-policy" target="_blank" className="text-purple-400 font-bold hover:underline" onClick={(e) => e.stopPropagation()}>End User License Agreement (EULA)</a>. I understand that abusive behavior or inappropriate content will result in an immediate ban.
+              <label htmlFor="eula-check" className="text-[11px] sm:text-xs text-slate-400 leading-snug cursor-pointer select-none">
+                I have read and agree to the <a href="/privacy-policy" target="_blank" className="text-purple-400 font-medium hover:underline" onClick={(e) => e.stopPropagation()}>End User License Agreement (EULA)</a>. I understand that abusive behavior or inappropriate content will result in an immediate ban.
               </label>
             </div>
 
@@ -2449,7 +2582,7 @@ function MainApp() {
               </button>
             </p>
             {isLoginMode && (<button type="button" onClick={handlePasswordReset} className="text-xs text-slate-500 hover:text-slate-300 transition-colors">{resetSent ? 'Reset link sent!' : 'Forgot Password?'}</button>)}
-            <p className="text-[10px] sm:text-xs text-slate-500 mt-2 leading-relaxed max-w-xs mx-auto">Unofficial product. Not affiliated with, authorized or endorsed by Epic Games or Fortnite. All materials used are trademarks and/or copyrighted works of Epic Games, Inc.</p>
+            <p className="text-[11px] sm:text-xs text-slate-500 mt-2 leading-relaxed max-w-xs mx-auto">Unofficial product. Not affiliated with, authorized or endorsed by Epic Games or Fortnite. All materials used are trademarks and/or copyrighted works of Epic Games, Inc.</p>
           </div>
         </div>
       </div>
@@ -2459,16 +2592,16 @@ function MainApp() {
   if (user && isSettingSpriteId) {
     return (
       <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4">
-        <div className="bg-slate-900 border-2 border-cyan-500/40 rounded-2xl p-8 max-w-sm w-full text-center shadow-[0_0_30px_rgba(0,240,255,0.1)]">
+        <div className="bg-slate-900 border border-cyan-500/40 rounded-2xl p-8 max-w-sm w-full text-center">
           <div className="w-16 h-16 bg-cyan-950/50 rounded-full flex items-center justify-center mx-auto mb-4 border border-cyan-500/30"><Users className="w-8 h-8 text-cyan-400" /></div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white uppercase italic mb-2">Claim Your Sprite ID</h2>
+          <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-2">Claim Your Sprite ID</h2>
           <p className="text-sm sm:text-base text-slate-400 mb-6">We're launching new social features! Set your unique public Sprite ID so your friends can find you.</p>
           <form onSubmit={handleSaveSpriteId} className="space-y-4">
             <div>
-              <input type="text" value={desiredSpriteId} onChange={(e) => setDesiredSpriteId(e.target.value.replace(/[^a-zA-Z0-9]/g, ''))} placeholder="e.g. ImBearKat" className={`w-full bg-black border-2 border-slate-700 rounded-xl px-4 py-3 text-white text-center font-bold tracking-wider focus:border-cyan-500 focus:outline-none ${inputSizeClass}`} />
-              {spriteIdError && <p className="text-red-400 text-xs mt-2 font-bold">{spriteIdError}</p>}
+              <input type="text" value={desiredSpriteId} onChange={(e) => setDesiredSpriteId(e.target.value.replace(/[^a-zA-Z0-9]/g, ''))} placeholder="e.g. ImBearKat" className={`w-full bg-black border border-slate-700 rounded-xl px-4 py-3 text-white text-center font-medium focus:border-cyan-500 focus:outline-none ${inputSizeClass}`} />
+              {spriteIdError && <p className="text-red-400 text-xs mt-2 font-medium">{spriteIdError}</p>}
             </div>
-            <button type="submit" className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-black uppercase rounded-xl py-3 transition-colors">Lock it in</button>
+            <button type="submit" className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold rounded-xl py-3 transition-colors">Lock it in</button>
           </form>
         </div>
       </div>
@@ -2476,43 +2609,47 @@ function MainApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0c10] text-gray-100 flex flex-col font-sans select-none relative">
+    <div className="min-h-screen bg-[#0f1115] text-gray-100 flex flex-col font-sans select-none relative">
 
       {/* --- SETTINGS MODAL --- */}
       {showSettingsModal && (
         <div className="fixed inset-0 z-[80] flex flex-col justify-end sm:justify-center items-center bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#12141f] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-slate-800 p-6 shadow-2xl animate-in slide-in-from-bottom-10">
+          <div className="bg-[#171a21] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-slate-800 p-6 shadow-2xl animate-in slide-in-from-bottom-10">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-black text-white uppercase italic">Settings</h2>
+              <h2 className="text-xl font-semibold text-white">Settings</h2>
               <button onClick={() => setShowSettingsModal(false)} className="p-2 bg-black/40 rounded-full text-slate-400 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-900/50 border border-slate-800">
                 <div>
-                  <span className="block text-xs font-bold text-slate-500 uppercase tracking-wider">Logged in as</span>
-                  <span className="block text-sm font-bold text-white mt-0.5">{user.email}</span>
+                  <span className="block text-xs font-medium text-slate-500">Logged in as</span>
+                  <span className="block text-sm font-medium text-white mt-0.5">{user.email}</span>
                 </div>
                 <button onClick={() => { logOut(); setShowSettingsModal(false); }} className="p-2 bg-red-500/10 hover:bg-red-500/20 rounded-xl border border-red-500/20 text-red-400 transition-colors"><LogOut className="w-5 h-5" /></button>
               </div>
               <div className="h-px bg-slate-800/50 my-2" />
               <button onClick={() => { setShowSettingsModal(false); setShowPatchNotes(true); }} className="flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-800/50 transition-colors text-left">
-                <History className="w-6 h-6 text-slate-400" /><span className="text-base font-bold text-slate-200">What's new</span>
+                <History className="w-6 h-6 text-slate-400" /><span className="text-base font-medium text-slate-200">What's new</span>
               </button>
               <button onClick={() => { setShowSettingsModal(false); setShowAboutModal(true); }} className="flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-800/50 transition-colors text-left">
-                <Info className="w-6 h-6 text-slate-400" /><span className="text-base font-bold text-slate-200">About</span>
+                <Info className="w-6 h-6 text-slate-400" /><span className="text-base font-medium text-slate-200">About</span>
               </button>
               <div className="h-px bg-slate-800/50 my-2" />
 
               <button onClick={() => { setShowSettingsModal(false); setShowBlockedUsersModal(true); }} className="flex items-center justify-between p-4 rounded-2xl hover:bg-slate-800/50 transition-colors text-left w-full group">
                 <div className="flex items-center gap-4">
                   <UserMinus className="w-6 h-6 text-amber-500/70 group-hover:text-amber-400" />
-                  <span className="text-base font-bold text-amber-500/70 group-hover:text-amber-400">Manage Blocked Users</span>
+                  <span className="text-base font-medium text-amber-500/70 group-hover:text-amber-400">Manage Blocked Users</span>
                 </div>
-                {blockedUsers.length > 0 && <span className="text-[10px] font-black text-slate-400 bg-slate-900 border border-slate-700 px-2 py-1 rounded-md">{blockedUsers.length} Blocked</span>}
+                {blockedUsers.length > 0 && <span className="text-[11px] font-semibold text-slate-400 bg-slate-900 border border-slate-700 px-2 py-1 rounded-md">{blockedUsers.length} Blocked</span>}
+              </button>
+
+              <button onClick={() => { setShowSettingsModal(false); setShowResetConfirm(true); playBeep(330, 'sine', 0.08); }} className="flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-800/50 transition-colors text-left">
+                <RotateCcw className="w-6 h-6 text-slate-400" /><span className="text-base font-medium text-slate-200">Reset collection</span>
               </button>
 
               <button onClick={handleDeleteAccount} className="flex items-center gap-4 p-4 rounded-2xl hover:bg-red-950/30 transition-colors text-left group">
-                <Trash2 className="w-6 h-6 text-red-500/70 group-hover:text-red-400" /><span className="text-base font-bold text-red-500/70 group-hover:text-red-400">Delete Account</span>
+                <Trash2 className="w-6 h-6 text-red-500/70 group-hover:text-red-400" /><span className="text-base font-medium text-red-500/70 group-hover:text-red-400">Delete Account</span>
               </button>
             </div>
           </div>
@@ -2522,22 +2659,22 @@ function MainApp() {
       {/* --- MANAGE BLOCKED USERS MODAL --- */}
       {showBlockedUsersModal && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#12141f] border-2 border-slate-700 rounded-2xl flex flex-col max-w-sm w-full h-[60vh] relative overflow-hidden shadow-2xl">
-            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#0e1017]">
-              <h3 className="text-md sm:text-lg font-black tracking-tight text-white uppercase italic flex items-center gap-2"><UserMinus className="w-5 h-5 text-amber-500" /> Blocked Users</h3>
+          <div className="bg-[#171a21] border border-slate-700 rounded-2xl flex flex-col max-w-sm w-full h-[60vh] relative overflow-hidden shadow-2xl">
+            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#13151b]">
+              <h3 className="text-md sm:text-lg font-semibold text-white flex items-center gap-2"><UserMinus className="w-5 h-5 text-amber-500" /> Blocked Users</h3>
               <button onClick={() => setShowBlockedUsersModal(false)} className="text-slate-400 hover:text-white"><X className="w-6 h-6" /></button>
             </header>
             <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
               {blockedUsers.length === 0 ? (
                 <div className="text-center p-8">
                   <UserMinus className="w-10 h-10 text-slate-700 mx-auto mb-3" />
-                  <p className="text-sm text-slate-500 font-bold uppercase tracking-wider">No users blocked</p>
+                  <p className="text-sm text-slate-500 font-medium">No users blocked</p>
                 </div>
               ) : (
                 blockedUsers.map((blockedUser, idx) => (
                   <div key={idx} className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
-                    <span className="text-sm font-bold text-white">@{blockedUser.spriteId || 'Unknown'}</span>
-                    <button onClick={() => handleUnblockUser(blockedUser)} className="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-colors">Unblock</button>
+                    <span className="text-sm font-medium text-white">@{blockedUser.spriteId || 'Unknown'}</span>
+                    <button onClick={() => handleUnblockUser(blockedUser)} className="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors">Unblock</button>
                   </div>
                 ))
               )}
@@ -2549,14 +2686,14 @@ function MainApp() {
       {/* --- STANDALONE NEWS FEED MODAL --- */}
       {showNewsModal && (
         <div className="fixed inset-0 z-[80] flex flex-col justify-end sm:justify-center items-center bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#12141f] w-full max-w-md h-[85vh] rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-cyan-500/50 p-6 shadow-2xl animate-in slide-in-from-bottom-10 flex flex-col overflow-hidden">
+          <div className="bg-[#171a21] w-full max-w-md h-[85vh] rounded-t-3xl sm:rounded-3xl border-t sm:border border-cyan-500/50 p-6 shadow-2xl animate-in slide-in-from-bottom-10 flex flex-col overflow-hidden">
             <div className="flex justify-between items-center mb-4 shrink-0">
-              <h2 className="text-xl font-black text-white uppercase italic flex items-center gap-2"><Newspaper className="w-6 h-6 text-cyan-400" /> Live News & Intel</h2>
+              <h2 className="text-xl font-semibold text-white flex items-center gap-2"><Newspaper className="w-6 h-6 text-cyan-400" /> Live News & Intel</h2>
               <button onClick={() => setShowNewsModal(false)} className="p-2 bg-black/40 rounded-full text-slate-400 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
             <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-4">
               {newsFeed.length === 0 ? (
-                <div className="flex-1 flex flex-col items-center justify-center text-center p-8"><Newspaper className="w-12 h-12 text-slate-700 mb-3" /><p className="text-sm text-slate-400 font-bold uppercase tracking-wider">No News Broadcasts Available</p></div>
+                <div className="flex-1 flex flex-col items-center justify-center text-center p-8"><Newspaper className="w-12 h-12 text-slate-700 mb-3" /><p className="text-sm text-slate-400 font-medium">No News Broadcasts Available</p></div>
               ) : (newsFeed.map((news) => <NewsCard key={news.id} news={news} />))}
             </div>
           </div>
@@ -2566,17 +2703,17 @@ function MainApp() {
       {/* --- THE BLACK MARKET (SHOP MODAL) --- */}
       {showShopModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#12141f] border-2 border-emerald-500/60 rounded-2xl flex flex-col max-w-sm w-full h-[85vh] relative overflow-hidden shadow-[0_0_40px_rgba(16,185,129,0.15)]">
-            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#0e1017]">
-              <h3 className="text-md sm:text-lg font-black tracking-tight text-emerald-400 uppercase italic flex items-center gap-2"><ShoppingBag className="w-5 h-5" /> The Black Market</h3>
+          <div className="bg-[#171a21] border border-emerald-500/60 rounded-2xl flex flex-col max-w-sm w-full h-[85vh] relative overflow-hidden">
+            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#13151b]">
+              <h3 className="text-md sm:text-lg font-semibold text-emerald-400 flex items-center gap-2"><ShoppingBag className="w-5 h-5" /> The Black Market</h3>
               <button onClick={() => setShowShopModal(false)} className="text-slate-400 hover:text-white"><X className="w-6 h-6" /></button>
             </header>
 
             <div className="p-4 bg-emerald-950/20 border-b border-slate-800 flex justify-between items-center shrink-0">
-              <span className="text-xs font-black text-slate-400 uppercase tracking-widest">Available Balance</span>
+              <span className="text-xs font-semibold text-slate-400">Available Balance</span>
               <div className="flex items-center gap-2">
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]"><path d="M12 2L2 12l10 10 10-10L12 2zM12 5.83L18.17 12 12 18.17 5.83 12 12 5.83z" /></svg>
-                <span className="text-lg font-mono font-black text-white">{fragments.toLocaleString()}</span>
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-cyan-400"><path d="M12 2L2 12l10 10 10-10L12 2zM12 5.83L18.17 12 12 18.17 5.83 12 12 5.83z" /></svg>
+                <span className="text-lg tabular-nums font-semibold text-white">{fragments.toLocaleString()}</span>
               </div>
             </div>
 
@@ -2584,13 +2721,24 @@ function MainApp() {
 
               {/* TACTICAL UPGRADES */}
               <section>
-                <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2"><Target className="w-4 h-4" /> Tactical Upgrades</h4>
+                <h4 className="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-2"><Target className="w-4 h-4" /> Tactical Upgrades</h4>
                 <div className="flex flex-col gap-3">
+                  {/* Streak Shield */}
+                  <div className="bg-black/40 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+                    <div>
+                      <span className="block text-sm font-semibold text-white">🛡️ Streak Shield</span>
+                      <span className="block text-[11px] text-slate-400 mt-0.5">Miss a Daily Radar day and keep your streak. You have {streakShields} of {STREAK_SHIELD.max}.</span>
+                    </div>
+                    <button disabled={streakShields >= STREAK_SHIELD.max} onClick={handleBuyShield} className={`px-3 py-2 rounded-lg text-xs font-semibold shrink-0 border transition-colors ${streakShields >= STREAK_SHIELD.max ? 'text-emerald-500/60 border-emerald-500/20 cursor-not-allowed' : 'bg-black/40 border-slate-700 text-slate-300 hover:border-cyan-500/50'}`}>
+                      {streakShields >= STREAK_SHIELD.max ? 'Full' : STREAK_SHIELD.price.toLocaleString()}
+                    </button>
+                  </div>
+
                   {/* 5th Trophy Slot */}
                   <div className="bg-black/40 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
                     <div>
-                      <span className="block text-sm font-black text-white uppercase italic">5th Trophy Slot</span>
-                      <span className="block text-[10px] text-slate-400 mt-0.5">Expand your profile showcase.</span>
+                      <span className="block text-sm font-semibold text-white">5th Trophy Slot</span>
+                      <span className="block text-[11px] text-slate-400 mt-0.5">Expand your profile showcase.</span>
                     </div>
                     <button
                       disabled={profileData.unlockedTrophySlot}
@@ -2602,19 +2750,19 @@ function MainApp() {
                           const newProf = { ...profileData, unlockedTrophySlot: true };
                           await updateDoc(doc(db, "users", user.uid), { fragments: newFrags, profile: newProf });
                           setFragments(newFrags); setProfileData(newProf); playBeep(1046.50, 'sine', 0.2);
-                        } catch (e) { }
+                        } catch { alert("Purchase didn't go through. Please try again."); }
                       }}
-                      className={`px-3 py-2 rounded-lg text-xs font-black tracking-wider transition-all duration-300 ${profileData.unlockedTrophySlot ? 'bg-emerald-950/10 text-emerald-500/50 border border-emerald-500/20 cursor-not-allowed' : 'bg-black/40 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-950/30'}`}
+                      className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${profileData.unlockedTrophySlot ? 'bg-emerald-950/10 text-emerald-500/50 border border-emerald-500/20 cursor-not-allowed' : 'bg-black/40 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-950/30'}`}
                     >
-                      {profileData.unlockedTrophySlot ? 'OWNED' : '2,500'}
+                      {profileData.unlockedTrophySlot ? 'Owned' : '2,500'}
                     </button>
                   </div>
 
                   {/* 4th Extraction Target */}
                   <div className="bg-black/40 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
                     <div>
-                      <span className="block text-sm font-black text-white uppercase italic">4th Target Slot</span>
-                      <span className="block text-[10px] text-slate-400 mt-0.5">Track an extra Squad match.</span>
+                      <span className="block text-sm font-semibold text-white">4th Target Slot</span>
+                      <span className="block text-[11px] text-slate-400 mt-0.5">Track an extra Squad match.</span>
                     </div>
                     <button
                       disabled={profileData.unlockedTargetSlot}
@@ -2626,39 +2774,59 @@ function MainApp() {
                           const newProf = { ...profileData, unlockedTargetSlot: true };
                           await updateDoc(doc(db, "users", user.uid), { fragments: newFrags, profile: newProf });
                           setFragments(newFrags); setProfileData(newProf); playBeep(1046.50, 'sine', 0.2);
-                        } catch (e) { }
+                        } catch { alert("Purchase didn't go through. Please try again."); }
                       }}
-                      className={`px-3 py-2 rounded-lg text-xs font-black tracking-wider transition-all duration-300 ${profileData.unlockedTargetSlot ? 'bg-emerald-950/10 text-emerald-500/50 border border-emerald-500/20 cursor-not-allowed' : 'bg-black/40 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-950/30'}`}
+                      className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${profileData.unlockedTargetSlot ? 'bg-emerald-950/10 text-emerald-500/50 border border-emerald-500/20 cursor-not-allowed' : 'bg-black/40 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-950/30'}`}
                     >
-                      {profileData.unlockedTargetSlot ? 'OWNED' : '4,000'}
+                      {profileData.unlockedTargetSlot ? 'Owned' : '4,000'}
                     </button>
                   </div>
                 </div>
               </section>
 
+              {/* TITLES */}
+              <section>
+                <h4 className="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-2"><Award className="w-4 h-4" /> Titles</h4>
+                <p className="text-[11px] text-slate-500 mb-3">Shown under your name and next to your posts in Comms.</p>
+                <div className="flex flex-col gap-2">
+                  {TITLES.map((title) => {
+                    const isOwned = profileData.purchasedTitles?.includes(title.id);
+                    const isOn = isOwned && profileData.activeTitle === title.id;
+                    return (
+                      <div key={title.id} className="bg-black/40 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+                        <span className={`text-sm font-semibold ${title.color}`}>{title.name}</span>
+                        <button onClick={() => handleTitle(title)} className={`px-3 py-2 rounded-lg text-xs font-semibold shrink-0 border transition-colors ${isOn ? 'text-emerald-400 border-emerald-500/50' : isOwned ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-black/40 border-slate-700 text-slate-300 hover:border-cyan-500/50'}`}>
+                          {isOn ? 'Equipped ✓' : isOwned ? 'Equip' : title.price.toLocaleString()}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
               {/* COSMETIC AURAS */}
               <section>
-                <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2"><Eye className="w-4 h-4" /> Profile and Comms Auras</h4>
+                <h4 className="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-2"><Eye className="w-4 h-4" /> Profile and Comms Auras</h4>
                 <div className="flex flex-col gap-4">
-                  {[4, 1, 2, 3].map(tier => (
-                    <div key={tier} className={`rounded-xl p-3 ${tier === 4 ? 'bg-orange-950/20 border-2 border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.1)]' : 'bg-slate-900/50 border border-slate-800'}`}>
-                      <span className={`block text-[10px] font-black uppercase tracking-widest mb-3 border-b pb-2 ${tier === 4 ? 'text-orange-400 border-orange-500/30' : 'text-slate-400 border-slate-800'}`}>
+                  {[4, 1, 2, 3].filter(tier => Object.entries(AURA_DICTIONARY).some(([key, aura]) => aura.tier === tier && isAuraOnSale(key))).map(tier => (
+                    <div key={tier} className={`rounded-xl p-3 ${tier === 4 ? 'bg-orange-950/20 border border-orange-500/50' : 'bg-slate-900/50 border border-slate-800'}`}>
+                      <span className={`block text-[11px] font-semibold mb-3 border-b pb-2 ${tier === 4 ? 'text-orange-400 border-orange-500/30' : 'text-slate-400 border-slate-800'}`}>
                         {tier === 4 ? LIMITED_SHOP_LABEL : `Tier ${tier}`}
                       </span>
                       <div className="flex flex-col gap-3">
                         {Object.entries(AURA_DICTIONARY).filter(([key, aura]) => aura.tier === tier && isAuraOnSale(key)).map(([key, aura]) => {
-                          const cost = tier === 1 ? 1000 : tier === 2 ? 2500 : tier === 3 ? 5000 : 1250;
+                          const cost = aura.price ?? (tier === 1 ? 1000 : tier === 2 ? 2500 : tier === 3 ? 5000 : 1250);
                           const isOwned = profileData.purchasedAuras?.includes(key);
 
                           return (
                             <div key={key} className="flex flex-col gap-2">
                               {/* Live Aura Preview Card */}
-                              <div className={`relative rounded-xl overflow-hidden p-3 transition-all ${aura.isAnimated ? `p-[2px] ${aura.profileGlow}` : `border-2 border-slate-700/50 ${aura.profileBg}`}`}>
+                              <div className={`relative rounded-xl overflow-hidden p-3 transition-all ${aura.isAnimated ? `p-[2px] ${aura.profileGlow}` : `border border-slate-700/50 ${aura.profileBg}`}`}>
                                 {aura.isAnimated && (<div className={`absolute inset-[-150%] animate-[spin_4s_linear_infinite] ${aura.spinnerClass} pointer-events-none z-0`} />)}
                                 <div className={aura.isAnimated ? `relative rounded-[10px] p-2 h-full w-full z-10 ${aura.profileBg} flex items-center justify-between` : "relative z-10 flex items-center justify-between"}>
                                   <div className="flex items-center gap-3">
-                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-black ${aura.ring}`}><span className="font-black text-xs uppercase">A</span></div>
-                                    <span className={`text-sm font-black uppercase italic ${aura.text}`}>{aura.name}</span>
+                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-black ${aura.ring}`}><span className="font-semibold text-xs">A</span></div>
+                                    <span className={`text-sm font-semibold ${aura.text}`}>{aura.name}</span>
                                   </div>
                                 </div>
                               </div>
@@ -2687,11 +2855,11 @@ function MainApp() {
                                     const newProf = { ...profileData, purchasedAuras: [...currentAuras, key] };
                                     await updateDoc(doc(db, "users", user.uid), { fragments: newFrags, profile: newProf });
                                     setFragments(newFrags); setProfileData(newProf); playBeep(1046.50, 'sine', 0.2);
-                                  } catch (e) { }
+                                  } catch { alert("Purchase didn't go through. Please try again."); }
                                 }}
-                                className={`w-full py-2.5 rounded-lg text-xs font-black tracking-wider transition-all duration-300 ${isOwned ? (profileData.activeAura === key ? 'bg-emerald-950/30 text-emerald-500 border border-emerald-500/50 cursor-default' : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_10px_rgba(79,70,229,0.3)]') : 'bg-black/40 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-950/30'}`}
+                                className={`w-full py-2.5 rounded-lg text-xs font-semibold transition-all duration-300 ${isOwned ? (profileData.activeAura === key ? 'bg-emerald-950/30 text-emerald-500 border border-emerald-500/50 cursor-default' : 'bg-indigo-600 hover:bg-indigo-500 text-white') : 'bg-black/40 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-950/30'}`}
                               >
-                                {isOwned ? (profileData.activeAura === key ? 'EQUIPPED ✓' : 'EQUIP') : `${cost.toLocaleString()} Fragments`}
+                                {isOwned ? (profileData.activeAura === key ? 'Equipped ✓' : 'Equip') : `${cost.toLocaleString()} Fragments`}
                               </button>
                             </div>
                           );
@@ -2715,64 +2883,67 @@ function MainApp() {
       {/* --- RADAR SWEEP MODAL --- */}
       {showRadarModal && (
         <div className="fixed inset-0 z-[90] flex flex-col justify-end sm:justify-center items-center bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#12141f] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-slate-800 p-6 shadow-2xl animate-in slide-in-from-bottom-10 relative overflow-hidden">
+          <div className="bg-[#171a21] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-slate-800 p-6 shadow-2xl animate-in slide-in-from-bottom-10 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-[50px] pointer-events-none" />
             <div className="flex justify-between items-start mb-6 relative z-10">
               <div>
-                <h2 className="text-2xl font-black text-cyan-400 uppercase italic flex items-center"><Radar className="w-6 h-6 mr-2" /> Daily Radar</h2>
-                <div className="flex items-center gap-2 mt-1">
-                  <p className="text-xs text-slate-400 font-medium">{canSweepToday ? "Scanner ready. Initiate sweep." : "Radar cooling down."}</p>
+                <h2 className="text-2xl font-semibold text-cyan-400 flex items-center"><Radar className="w-6 h-6 mr-2" /> Daily Radar</h2>
+                <div className="flex flex-wrap items-center gap-2 mt-1">
+                  <p className="w-full text-xs text-slate-400 font-medium">{canSweepToday ? "Scanner ready. Initiate sweep." : "Radar cooling down."}</p>
                   {sweepStreak >= 1 && (
-                    <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-md bg-gradient-to-br from-red-900/60 to-orange-900/40 border border-red-500/50 text-red-400 flex items-center gap-1 shadow-[0_0_10px_rgba(239,68,68,0.3)]">🔥 {sweepStreak} Day Streak</span>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-gradient-to-br from-red-900/60 to-orange-900/40 border border-red-500/50 text-red-400 flex items-center gap-1">🔥 {sweepStreak} Day Streak</span>
+                  )}
+                  {streakShields > 0 && (
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md border border-sky-500/40 text-sky-300">🛡️ {streakShields}</span>
                   )}
                 </div>
               </div>
               <button onClick={() => setShowRadarModal(false)} className="p-2 bg-black/40 rounded-full text-slate-400 hover:text-white transition-colors"><X className="w-5 h-5" /></button>
             </div>
 
-            <div className="bg-black/80 border-y-2 border-slate-800 p-6 mb-6 flex flex-col items-center justify-center relative shadow-[inset_0_0_30px_rgba(0,0,0,1)] rounded-xl z-10">
-              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Vaulted Fragments</span>
+            <div className="bg-black/80 border-y border-slate-800 p-6 mb-6 flex flex-col items-center justify-center relative rounded-xl z-10">
+              <span className="text-[11px] font-semibold text-slate-500 mb-2">Vaulted Fragments</span>
               <div className="flex items-center gap-3">
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)] animate-pulse"><path d="M12 2L2 12l10 10 10-10L12 2zM12 5.83L18.17 12 12 18.17 5.83 12 12 5.83z" /></svg>
-                <span className="text-4xl font-mono font-black text-cyan-50 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">{fragments}</span>
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-cyan-400 animate-pulse"><path d="M12 2L2 12l10 10 10-10L12 2zM12 5.83L18.17 12 12 18.17 5.83 12 12 5.83z" /></svg>
+                <span className="text-4xl tabular-nums font-semibold text-cyan-50">{fragments}</span>
               </div>
             </div>
 
             {canSweepToday ? (
               <div className="relative z-10 mb-6 touch-none select-none">
-                <div className="relative w-full h-14 bg-slate-900 rounded-xl overflow-hidden border-2 border-cyan-800 shadow-[0_0_15px_rgba(34,211,238,0.15)]">
+                <div className="relative w-full h-14 bg-slate-900 rounded-xl overflow-hidden border border-cyan-800">
                   <div className="absolute top-0 left-0 h-full bg-cyan-600 transition-all duration-75" style={{ width: `${holdProgress}%` }} />
-                  <button onMouseDown={startHold} onMouseUp={endHold} onMouseLeave={endHold} onTouchStart={startHold} onTouchEnd={endHold} disabled={isSweeping} className="absolute inset-0 w-full h-full flex items-center justify-center text-white font-black text-sm uppercase tracking-widest z-10 outline-none">
-                    {isSweeping ? "SCANNING..." : holdProgress > 0 ? "HOLDING..." : "PRESS & HOLD TO SWEEP"}
+                  <button onMouseDown={startHold} onMouseUp={endHold} onMouseLeave={endHold} onTouchStart={startHold} onTouchEnd={endHold} disabled={isSweeping} className="absolute inset-0 w-full h-full flex items-center justify-center text-white font-semibold text-sm z-10 outline-none">
+                    {isSweeping ? "Scanning..." : holdProgress > 0 ? "Holding..." : "Press and hold to sweep"}
                   </button>
                 </div>
-                <p className="text-center text-[10px] text-cyan-500/70 uppercase tracking-widest font-bold mt-2">Hold for 2 seconds</p>
+                <p className="text-center text-[11px] text-cyan-500/70 font-medium mt-2">Hold for 2 seconds</p>
               </div>
             ) : (
               <div className="relative z-10 mb-6 bg-slate-900/50 border border-slate-800 rounded-xl py-4 flex flex-col items-center justify-center gap-1">
-                <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Sweep on Cooldown</span>
-                <span className="text-lg font-mono font-black text-slate-300">{timeUntilNextSweep}</span>
+                <span className="text-[11px] font-semibold text-slate-500">Sweep on Cooldown</span>
+                <span className="text-lg tabular-nums font-semibold text-slate-300">{timeUntilNextSweep}</span>
               </div>
             )}
 
             {sweepResult && (
               <div className="mb-6 p-3 bg-cyan-950/40 rounded-xl border border-cyan-500/30 text-center animate-in zoom-in-95 duration-200 relative z-10">
-                <p className="text-xs font-black text-cyan-300 uppercase tracking-wider">{sweepResult}</p>
+                <p className="text-xs font-semibold text-cyan-300">{sweepResult}</p>
               </div>
             )}
 
             {dailyIntel && (
-              <div className="mb-6 p-4 bg-indigo-950/40 rounded-xl border border-indigo-500/30 text-center animate-in zoom-in-95 duration-500 relative z-10 shadow-[0_0_15px_rgba(99,102,241,0.15)]">
-                <div className="flex items-center justify-center gap-2 mb-2"><Radar className="w-4 h-4 text-indigo-400 animate-pulse" /><span className="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Decrypted AI Intel</span></div>
-                <p className="text-xs text-slate-300 font-medium leading-relaxed italic">"{dailyIntel}"</p>
+              <div className="mb-6 p-4 bg-indigo-950/40 rounded-xl border border-indigo-500/30 text-center animate-in zoom-in-95 duration-500 relative z-10">
+                <div className="flex items-center justify-center gap-2 mb-2"><Radar className="w-4 h-4 text-indigo-400 animate-pulse" /><span className="text-[11px] font-semibold text-indigo-400">Decrypted AI Intel</span></div>
+                <p className="text-xs text-slate-300 font-medium leading-relaxed">"{dailyIntel}"</p>
               </div>
             )}
 
-            <div className="p-4 bg-slate-900/80 rounded-xl border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.1)] flex items-start relative z-10">
+            <div className="p-4 bg-slate-900/80 rounded-xl border border-emerald-500/30 flex items-start relative z-10">
               <div className="text-emerald-400 mr-3 mt-0.5 shrink-0"><ShoppingBag className="w-5 h-5" /></div>
               <div>
-                <p className="text-xs font-black text-emerald-400 mb-1 tracking-wider">THE BLACK MARKET IS LIVE!</p>
-                <p className="text-[10px] sm:text-xs text-slate-300 leading-relaxed font-medium">Tap the Shopping Bag icon in the top menu to spend your Fragments on premium Profile Auras, extra Trophy slots, and tactical upgrades.</p>
+                <p className="text-xs font-semibold text-emerald-400 mb-1">The Black Market is open</p>
+                <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed font-medium">Tap the Shopping Bag icon in the top menu to spend your Fragments on premium Profile Auras, extra Trophy slots, and tactical upgrades.</p>
               </div>
             </div>
           </div>
@@ -2782,42 +2953,42 @@ function MainApp() {
       {/* --- COMMS: CREATE / EDIT POST MODAL --- */}
       {showCreatePost && (
         <div className="fixed inset-0 z-[80] flex flex-col justify-end sm:justify-center items-center bg-black/90 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#12141f] w-full max-w-md h-[85vh] rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-indigo-500/50 p-5 shadow-2xl animate-in slide-in-from-bottom-10 flex flex-col overflow-hidden relative">
+          <div className="bg-[#171a21] w-full max-w-md h-[85vh] rounded-t-3xl sm:rounded-3xl border-t sm:border border-indigo-500/50 p-5 shadow-2xl animate-in slide-in-from-bottom-10 flex flex-col overflow-hidden relative">
             <div className="flex justify-between items-center mb-4 shrink-0">
-              <h2 className="text-lg font-black text-white uppercase italic flex items-center gap-2"><Radio className="w-5 h-5 text-indigo-400" /> {editingPostId ? 'Edit Transmission' : 'New Transmission'}</h2>
+              <h2 className="text-lg font-semibold text-white flex items-center gap-2"><Radio className="w-5 h-5 text-indigo-400" /> {editingPostId ? 'Edit Transmission' : 'New Transmission'}</h2>
               <button onClick={() => { setShowCreatePost(false); setPostText(""); setPostLookingFor(null); setPostOffering(null); setEditingPostId(null); }} className="p-2 bg-black/40 rounded-full text-slate-400 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
             <div className="flex gap-2 mb-4">
-              <button onClick={() => setPostType('general')} className={`flex-1 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-colors border ${postType === 'general' ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>General</button>
-              <button onClick={() => setPostType('trade')} className={`flex-1 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-colors border ${postType === 'trade' ? 'bg-cyan-600 text-white border-cyan-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>Trade Board</button>
+              <button onClick={() => setPostType('general')} className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-colors border ${postType === 'general' ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>General</button>
+              <button onClick={() => setPostType('trade')} className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-colors border ${postType === 'trade' ? 'bg-cyan-600 text-white border-cyan-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>Trade Board</button>
             </div>
             <div className="flex-1 overflow-y-auto flex flex-col gap-4">
               <div className="relative">
-                <textarea value={postText} onChange={(e) => setPostText(e.target.value.substring(0, 200))} placeholder={postType === 'trade' ? "Add trade details (optional)..." : "Broadcast to the network..."} className={`w-full bg-black/50 border-2 border-slate-800 rounded-xl p-4 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-indigo-500 resize-none h-32`} />
-                <span className={`absolute bottom-3 right-3 text-[10px] font-mono font-bold ${postText.length >= 200 ? 'text-red-400' : 'text-slate-500'}`}>{postText.length}/200</span>
+                <textarea value={postText} onChange={(e) => setPostText(e.target.value.substring(0, 200))} placeholder={postType === 'trade' ? "Add trade details (optional)..." : "Broadcast to the network..."} className={`w-full bg-black/50 border border-slate-800 rounded-xl p-4 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-indigo-500 resize-none h-32`} />
+                <span className={`absolute bottom-3 right-3 text-[11px] tabular-nums font-medium ${postText.length >= 200 ? 'text-red-400' : 'text-slate-500'}`}>{postText.length}/200</span>
               </div>
               {postType === 'trade' && (
                 <div className="flex gap-3">
                   <div className="flex-1 flex flex-col gap-1.5">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-cyan-400 text-center">Looking For</span>
+                    <span className="text-[11px] font-semibold text-cyan-400 text-center">Looking For</span>
                     {postLookingFor ? (
-                      <div className="h-20 border-2 border-cyan-500/50 rounded-xl bg-cyan-950/30 relative flex flex-col items-center justify-center overflow-hidden">
+                      <div className="h-20 border border-cyan-500/50 rounded-xl bg-cyan-950/30 relative flex flex-col items-center justify-center overflow-hidden">
                         <button onClick={() => setPostLookingFor(null)} className="absolute top-1 right-1 bg-black/80 rounded-full p-1 text-slate-400 hover:text-white z-20"><X className="w-3 h-3" /></button>
                         <img src={SPRITES_DATABASE.find(s => s.id === postLookingFor.split('_')[0])?.images[postLookingFor.split('_')[1]]} className="w-10 h-10 object-contain z-10" alt="" />
                       </div>
                     ) : (
-                      <button onClick={() => { setSelectorContext('commsLooking'); setShowSpriteSelector(true); }} className="h-20 border-2 border-dashed border-slate-700 rounded-xl flex items-center justify-center bg-black/40 hover:bg-black/60 transition-colors"><Plus className="w-6 h-6 text-slate-600" /></button>
+                      <button onClick={() => { setSelectorContext('commsLooking'); setShowSpriteSelector(true); }} className="h-20 border border-dashed border-slate-700 rounded-xl flex items-center justify-center bg-black/40 hover:bg-black/60 transition-colors"><Plus className="w-6 h-6 text-slate-600" /></button>
                     )}
                   </div>
                   <div className="flex-1 flex flex-col gap-1.5">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 text-center">Offering</span>
+                    <span className="text-[11px] font-semibold text-emerald-400 text-center">Offering</span>
                     {postOffering ? (
-                      <div className="h-20 border-2 border-emerald-500/50 rounded-xl bg-emerald-950/30 relative flex flex-col items-center justify-center overflow-hidden">
+                      <div className="h-20 border border-emerald-500/50 rounded-xl bg-emerald-950/30 relative flex flex-col items-center justify-center overflow-hidden">
                         <button onClick={() => setPostOffering(null)} className="absolute top-1 right-1 bg-black/80 rounded-full p-1 text-slate-400 hover:text-white z-20"><X className="w-3 h-3" /></button>
                         <img src={SPRITES_DATABASE.find(s => s.id === postOffering.split('_')[0])?.images[postOffering.split('_')[1]]} className="w-10 h-10 object-contain z-10" alt="" />
                       </div>
                     ) : (
-                      <button onClick={() => { setSelectorContext('commsOffering'); setShowSpriteSelector(true); }} className="h-20 border-2 border-dashed border-slate-700 rounded-xl flex items-center justify-center bg-black/40 hover:bg-black/60 transition-colors"><Plus className="w-6 h-6 text-slate-600" /></button>
+                      <button onClick={() => { setSelectorContext('commsOffering'); setShowSpriteSelector(true); }} className="h-20 border border-dashed border-slate-700 rounded-xl flex items-center justify-center bg-black/40 hover:bg-black/60 transition-colors"><Plus className="w-6 h-6 text-slate-600" /></button>
                     )}
                   </div>
                 </div>
@@ -2827,7 +2998,7 @@ function MainApp() {
               <button
                 onClick={handlePostSubmit}
                 disabled={isSubmittingPost || (postType === 'general' ? !postText.trim() : (!postLookingFor && !postOffering))}
-                className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:hover:bg-indigo-600 text-white font-black uppercase tracking-wider py-3.5 rounded-xl transition-colors flex items-center justify-center gap-2"
+                className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:hover:bg-indigo-600 text-white font-semibold py-3.5 rounded-xl transition-colors flex items-center justify-center gap-2"
               >
                 <Radio className="w-5 h-5" /> Broadcast
               </button>
@@ -2839,15 +3010,15 @@ function MainApp() {
       {/* --- TARGET/TROPHY/COMMS SELECTOR MODAL --- */}
       {showSpriteSelector && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#12141f] border-2 border-cyan-500/60 rounded-2xl flex flex-col max-w-sm w-full h-[75vh] relative overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#0e1017]">
-              <h3 className="text-md sm:text-lg font-black tracking-tight text-cyan-400 uppercase italic flex items-center gap-2"><Target className="w-5 h-5" /> Select Sprite</h3>
+          <div className="bg-[#171a21] border border-cyan-500/60 rounded-2xl flex flex-col max-w-sm w-full h-[75vh] relative overflow-hidden">
+            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#13151b]">
+              <h3 className="text-md sm:text-lg font-semibold text-cyan-400 flex items-center gap-2"><Target className="w-5 h-5" /> Select Sprite</h3>
               <button onClick={() => setShowSpriteSelector(false)} className="text-slate-400 hover:text-white"><X className="w-6 h-6" /></button>
             </header>
             <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
               {SPRITES_DATABASE.map(sprite => {
-                // RESTRICT TRADE BOARD AND EXTRACTIONS TO ACTIVE SEASON ONLY (earlier seasons are vaulted in game)
-                if ((selectorContext === 'commsLooking' || selectorContext === 'commsOffering' || selectorContext === 'extraction') && sprite.season !== 'C7MS') {
+                // RESTRICT TRADE BOARD AND EXTRACTIONS TO ACTIVE SEASONS ONLY (earlier seasons are vaulted in game)
+                if ((selectorContext === 'commsLooking' || selectorContext === 'commsOffering' || selectorContext === 'extraction') && !ACTIVE_SEASONS.includes(sprite.season)) {
                   return null;
                 }
 
@@ -2862,13 +3033,13 @@ function MainApp() {
 
                 return (
                   <div key={sprite.id} className="bg-slate-900 border border-slate-800 rounded-xl p-3">
-                    <span className="text-sm font-black text-white uppercase italic mb-2 block">{sprite.name}</span>
+                    <span className="text-sm font-semibold text-white mb-2 block">{sprite.name}</span>
                     <div className="grid grid-cols-6 gap-2">
                       {validVariants.map(v => (
                         <button key={v} onClick={() => handleSpriteSelect(sprite.id, v)} className="flex flex-col items-center p-2 rounded-lg border border-slate-700 bg-black/40 hover:bg-slate-800 transition-colors overflow-hidden">
                           <img src={sprite.images[v]} className="w-8 h-8 object-contain mb-1" alt="" />
-                          <span className={`text-[7px] sm:text-[8px] font-black uppercase truncate w-full text-center ${VARIANT_INFO[v]?.color}`}>
-                            {v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : label(v)}
+                          <span className={`text-[10px] sm:text-[10px] font-semibold truncate w-full text-center ${VARIANT_INFO[v]?.color}`}>
+                            {v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : v === 'outoftime' ? 'Time' : label(v)}
                           </span>
                         </button>
                       ))}
@@ -2884,21 +3055,21 @@ function MainApp() {
       {/* --- ABOUT MODAL --- */}
       {showAboutModal && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#12141f] border-2 border-slate-700 rounded-2xl flex flex-col max-w-sm w-full relative overflow-hidden shadow-2xl">
-            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#0e1017]">
-              <h3 className="text-md sm:text-lg font-black tracking-tight text-white uppercase italic flex items-center gap-2"><Info className="w-5 h-5 text-indigo-400" /> About</h3>
+          <div className="bg-[#171a21] border border-slate-700 rounded-2xl flex flex-col max-w-sm w-full relative overflow-hidden shadow-2xl">
+            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#13151b]">
+              <h3 className="text-md sm:text-lg font-semibold text-white flex items-center gap-2"><Info className="w-5 h-5 text-indigo-400" /> About</h3>
               <button onClick={() => setShowAboutModal(false)} className="text-slate-400 hover:text-white"><X className="w-6 h-6" /></button>
             </header>
             <div className="p-6 flex flex-col items-center text-center gap-4">
-              <img src="/app_icon.webp" className="w-24 h-24 drop-shadow-[0_0_15px_rgba(168,85,247,0.4)] object-contain mb-1" alt="Spritedex Logo" />
+              <img src="/app_icon.webp" className="w-24 h-24 object-contain mb-1" alt="Spritedex Logo" />
               <div>
-                <h2 className="text-2xl font-black text-white uppercase italic tracking-tight mb-0.5">Spritedex</h2>
-                <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">Version {PATCH_NOTES[0].version}</span>
+                <h2 className="text-2xl font-semibold text-white mb-0.5">Spritedex</h2>
+                <span className="text-xs tabular-nums text-cyan-400">Version {PATCH_NOTES[0].version}</span>
               </div>
               <p className="text-sm text-slate-300 leading-relaxed mt-2">Spritedex is your ultimate companion for tracking Battle Royale Sprites. Sync your collection across devices, coordinate in-game drops by viewing your Sprite Squad's Extraction Targets, and keep track of your Mastery crowns all in one secure, real-time interface.</p>
               <div className="bg-amber-950/20 border border-amber-500/20 rounded-xl p-3 flex items-start gap-2 text-left mt-2">
                 <AlertTriangle className="w-4 h-4 text-amber-500/70 shrink-0 mt-0.5" />
-                <p className="text-[10px] text-slate-400 leading-relaxed">Unofficial product. Not affiliated with, authorized or endorsed by Epic Games or Fortnite. All materials used are trademarks and/or copyrighted works of Epic Games, Inc.</p>
+                <p className="text-[11px] text-slate-400 leading-relaxed">Unofficial product. Not affiliated with, authorized or endorsed by Epic Games or Fortnite. All materials used are trademarks and/or copyrighted works of Epic Games, Inc.</p>
               </div>
             </div>
           </div>
@@ -2917,34 +3088,34 @@ function MainApp() {
             const abilityText = sprite.baseAbility;
 
             return (
-              <div className="bg-[#12141f] border border-slate-700/80 rounded-3xl w-full max-w-sm overflow-hidden relative shadow-[0_10px_40px_rgba(0,0,0,0.8)]">
+              <div className="bg-[#171a21] border border-slate-700/80 rounded-3xl w-full max-w-sm overflow-hidden relative">
                 <button onClick={() => setSelectedSprite(null)} className="absolute top-4 right-4 z-50 p-2 bg-black/60 rounded-full text-slate-400 hover:text-white transition-colors"><X className="w-5 h-5" /></button>
                 <div className={`w-full aspect-square bg-gradient-to-b ${RARITY_BG_GRADIENTS[sprite.rarity]} flex items-center justify-center relative`}>
                   {validVariants.length > 1 && <button onClick={() => setSelectedSprite({ id: sprite.id, variant: validVariants[vIndex === 0 ? validVariants.length - 1 : vIndex - 1] })} className="absolute left-4 z-40 p-2 bg-black/40 rounded-full hover:bg-black/60 transition-colors"><ChevronLeft className="w-6 h-6 text-white" /></button>}
-                  <img src={sprite.images[v]} className={`w-32 h-32 sm:w-40 sm:h-40 object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] ${isLocked ? 'grayscale opacity-75' : ''}`} alt="" />
+                  <img src={sprite.images[v]} className={`w-32 h-32 sm:w-40 sm:h-40 object-contain ${isLocked ? 'grayscale opacity-75' : ''}`} alt="" />
                   {validVariants.length > 1 && <button onClick={() => setSelectedSprite({ id: sprite.id, variant: validVariants[vIndex === validVariants.length - 1 ? 0 : vIndex + 1] })} className="absolute right-4 z-40 p-2 bg-black/40 rounded-full hover:bg-black/60 transition-colors"><ChevronRight className="w-6 h-6 text-white" /></button>}
                 </div>
                 <div className="p-5 flex flex-col gap-4">
                   <div>
-                    <h3 className="text-2xl sm:text-3xl font-black text-white uppercase italic tracking-tight">{v !== 'base' ? `${label(v)} ` : ''}{sprite.name}</h3>
+                    <h3 className="text-2xl sm:text-3xl font-semibold text-white">{v !== 'base' ? `${label(v)} ` : ''}{sprite.name}</h3>
                     <div className="flex items-center gap-2 mt-1 flex-wrap">
-                      <span className={`text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded border ${RARITY_COLORS[sprite.rarity]}`}>{label(sprite.rarity.toLowerCase())}</span>
-                      <span className={`text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded border border-slate-700 bg-slate-800 ${VARIANT_INFO[v]?.color}`}>{label(v)}</span>
-                      {sprite.season !== 'C7MS' && <span className="text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-slate-400">Vaulted</span>}
-                      {isLocked && <span className="text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded border border-amber-500/50 bg-amber-950/60 text-amber-400 flex items-center gap-1"><Lock className="w-3 h-3" /> Locked</span>}
+                      <span className={`text-[11px] sm:text-[11px] font-semibold px-2 py-0.5 rounded border ${RARITY_COLORS[sprite.rarity]}`}>{label(sprite.rarity.toLowerCase())}</span>
+                      <span className={`text-[11px] sm:text-[11px] font-semibold px-2 py-0.5 rounded border border-slate-700 bg-slate-800 ${VARIANT_INFO[v]?.color}`}>{label(v)}</span>
+                      {!ACTIVE_SEASONS.includes(sprite.season) && <span className="text-[11px] sm:text-[11px] font-semibold px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-slate-400">Vaulted</span>}
+                      {isLocked && <span className="text-[11px] sm:text-[11px] font-semibold px-2 py-0.5 rounded border border-amber-500/50 bg-amber-950/60 text-amber-400 flex items-center gap-1"><Lock className="w-3 h-3" /> Locked</span>}
                     </div>
                   </div>
                   <div className="bg-black/30 rounded-xl p-3 border border-slate-800/60">
-                    <p className="text-sm text-slate-300 leading-snug"><span className="font-mono text-[10px] font-black text-cyan-400 block tracking-wider uppercase mb-1">Base Ability:</span>{abilityText}</p>
-                    {variantModifier && <p className="text-sm text-slate-200 mt-2 pt-2 border-t border-slate-800/60"><span className="font-mono text-[10px] font-black text-yellow-400 block tracking-wider uppercase mb-1">+{label(v)} Modifier:</span>{variantModifier}</p>}
+                    <p className="text-sm text-slate-300 leading-snug"><span className="tabular-nums text-[11px] font-semibold text-cyan-400 block mb-1">Base Ability:</span>{abilityText}</p>
+                    {variantModifier && <p className="text-sm text-slate-200 mt-2 pt-2 border-t border-slate-800/60"><span className="tabular-nums text-[11px] font-semibold text-yellow-400 block mb-1">+{label(v)} Modifier:</span>{variantModifier}</p>}
                   </div>
                   <div className="flex gap-2">
                     {isLocked ? (
-                      <div className="flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border-2 bg-slate-900/60 border-amber-500/40 text-amber-400"><Lock className="w-5 h-5 mb-1" /><span className="text-[10px] font-black uppercase tracking-wider">Locked</span></div>
+                      <div className="flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border bg-slate-900/60 border-amber-500/40 text-amber-400"><Lock className="w-5 h-5 mb-1" /><span className="text-[11px] font-semibold">Locked</span></div>
                     ) : (
                       <>
-                        {!isMasteryView && <button onClick={() => handleToggleCheck(sprite.id, v)} className={`flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border-2 transition-all ${isCollected ? 'bg-cyan-900/40 border-cyan-500 text-cyan-400' : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:border-slate-500'}`}>{isCollected ? <CheckCircle className="w-5 h-5 mb-1" /> : <Circle className="w-5 h-5 mb-1 opacity-50" />}<span className="text-[10px] font-black uppercase tracking-wider">{isCollected ? "Collected" : "Collect"}</span></button>}
-                        {isMasteryView && <button onClick={() => toggleMastery(sprite.id, v)} className={`flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border-2 transition-all ${!isCollected ? 'opacity-30 cursor-not-allowed bg-slate-900 border-slate-800 text-slate-600' : isMastered ? 'bg-yellow-900/40 border-yellow-500 text-yellow-400 shadow-[0_0_15px_rgba(255,215,0,0.2)]' : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:border-yellow-500/50 hover:text-yellow-500'}`}><Crown className="w-5 h-5 mb-1" /><span className="text-[10px] font-black uppercase tracking-wider">{isMastered ? "Mastered" : "Set Lvl 5"}</span></button>}
+                        {!isMasteryView && <button onClick={() => handleToggleCheck(sprite.id, v)} className={`flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border transition-all ${isCollected ? 'bg-cyan-900/40 border-cyan-500 text-cyan-400' : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:border-slate-500'}`}>{isCollected ? <CheckCircle className="w-5 h-5 mb-1" /> : <Circle className="w-5 h-5 mb-1 opacity-50" />}<span className="text-[11px] font-semibold">{isCollected ? "Collected" : "Collect"}</span></button>}
+                        {isMasteryView && <button onClick={() => toggleMastery(sprite.id, v)} className={`flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border transition-all ${!isCollected ? 'opacity-30 cursor-not-allowed bg-slate-900 border-slate-800 text-slate-600' : isMastered ? 'bg-yellow-900/40 border-yellow-500 text-yellow-400' : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:border-yellow-500/50 hover:text-yellow-500'}`}><Crown className="w-5 h-5 mb-1" /><span className="text-[11px] font-semibold">{isMastered ? "Mastered" : "Set Lvl 5"}</span></button>}
                       </>
                     )}
                   </div>
@@ -2958,21 +3129,21 @@ function MainApp() {
       {/* --- TRANSMISSION SPLASH SCREEN --- */}
       {showTransmission && (
         <div className={`fixed inset-0 z-[60] flex items-center justify-center ${isIOS ? 'px-4 pb-4 pt-14' : 'p-4'} bg-black/90 backdrop-blur-md animate-in fade-in duration-300`}>
-          <div className="bg-[#12141f] border-2 border-cyan-500 shadow-[0_0_40px_rgba(34,211,238,0.2)] rounded-2xl max-w-sm w-full max-h-full relative overflow-hidden flex flex-col">
+          <div className="bg-[#171a21] border border-cyan-500 rounded-2xl max-w-sm w-full max-h-full relative overflow-hidden flex flex-col">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-pulse"></div>
             <header className="p-5 border-b border-cyan-900/50 flex flex-col items-center text-center shrink-0">
               <div className="w-12 h-12 bg-cyan-950/50 rounded-full border border-cyan-500/40 flex items-center justify-center mb-3"><Radar className="w-6 h-6 text-cyan-400 animate-pulse" /></div>
-              <h2 className="text-xl sm:text-2xl font-black text-cyan-400 uppercase italic tracking-wider">Incoming Transmission</h2>
-              <span className="text-[10px] sm:text-xs font-mono text-cyan-600 uppercase tracking-widest mt-1">Update {PATCH_NOTES[0].version} Deployed</span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-cyan-400">Incoming Transmission</h2>
+              <span className="text-[11px] sm:text-xs tabular-nums text-cyan-600 mt-1">Update {PATCH_NOTES[0].version} Deployed</span>
             </header>
             <div className="p-5 flex flex-col gap-4 overflow-y-auto overscroll-contain">
-              <h3 className="text-md sm:text-lg font-bold text-white text-center">{PATCH_NOTES[0].title}</h3>
+              <h3 className="text-md sm:text-lg font-medium text-white text-center">{PATCH_NOTES[0].title}</h3>
               <ul className="space-y-3">
                 {PATCH_NOTES[0].changes.map((change, idx) => (<li key={idx} className="flex items-start gap-2 text-sm text-slate-300 leading-relaxed"><CheckCircle className="w-4 h-4 text-cyan-500 shrink-0 mt-0.5" />{change}</li>))}
               </ul>
             </div>
             <div className="p-5 pt-4 border-t border-cyan-900/50 shrink-0">
-              <button onClick={handleAcknowledgeTransmission} className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-black uppercase tracking-wider py-3 rounded-xl transition-colors">Acknowledge</button>
+              <button onClick={handleAcknowledgeTransmission} className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-3 rounded-xl transition-colors">Acknowledge</button>
             </div>
           </div>
         </div>
@@ -2981,17 +3152,17 @@ function MainApp() {
       {/* --- MENU: PATCH NOTES HUB --- */}
       {showPatchNotes && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#12141f] border-2 border-slate-700 rounded-2xl flex flex-col max-w-sm w-full h-[80vh] relative overflow-hidden">
-            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#0e1017]">
-              <h3 className="text-md sm:text-lg font-black tracking-tight text-white uppercase italic flex items-center gap-2"><FileText className="w-5 h-5 text-purple-400" /> What's new</h3>
+          <div className="bg-[#171a21] border border-slate-700 rounded-2xl flex flex-col max-w-sm w-full h-[80vh] relative overflow-hidden">
+            <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#13151b]">
+              <h3 className="text-md sm:text-lg font-semibold text-white flex items-center gap-2"><FileText className="w-5 h-5 text-purple-400" /> What's new</h3>
               <button onClick={() => setShowPatchNotes(false)} className="text-slate-400 hover:text-white"><X className="w-6 h-6" /></button>
             </header>
             <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-6">
               <section className="flex flex-col gap-4">
                 {PATCH_NOTES.map((note, index) => (
                   <div key={index} className="bg-black/40 border border-slate-800 rounded-xl p-4">
-                    <div className="flex justify-between items-center mb-2"><span className="text-base sm:text-lg font-black text-white">{note.version}</span><span className="text-[10px] sm:text-xs font-mono text-slate-500">{note.date}</span></div>
-                    <span className="text-sm font-bold text-cyan-400 block mb-3">{note.title}</span>
+                    <div className="flex justify-between items-center mb-2"><span className="text-base sm:text-lg font-semibold text-white">{note.version}</span><span className="text-[11px] sm:text-xs tabular-nums text-slate-500">{note.date}</span></div>
+                    <span className="text-sm font-medium text-cyan-400 block mb-3">{note.title}</span>
                     <ul className="space-y-2">{note.changes.map((change, cIdx) => (<li key={cIdx} className="text-xs sm:text-sm text-slate-400 leading-relaxed flex items-start gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-slate-600 mt-1.5 shrink-0"></span>{change}</li>))}</ul>
                   </div>
                 ))}
@@ -3004,14 +3175,14 @@ function MainApp() {
       {/* --- RESET DATA CONFIRMATION MODAL --- */}
       {showResetConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#12141f] border-2 border-red-500/60 rounded-2xl p-6 max-w-sm w-full text-center relative">
+          <div className="bg-[#171a21] border border-red-500/60 rounded-2xl p-6 max-w-sm w-full text-center relative">
             <button onClick={() => { setShowResetConfirm(false); playBeep(440, 'sine', 0.05); }} className="absolute top-4 right-4 p-1 text-slate-400 hover:text-white rounded-lg bg-black/40 border border-slate-800"><X className="w-4 h-4" /></button>
             <div className="mx-auto w-12 h-12 rounded-full bg-red-950/60 border border-red-500/40 flex items-center justify-center mb-4"><AlertTriangle className="w-6 h-6 text-red-400" /></div>
-            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase italic">RESET ARCHIVE?</h3>
+            <h3 className="text-xl sm:text-2xl font-semibold text-white">Reset collection?</h3>
             <p className="text-sm sm:text-base text-slate-400 mt-2 leading-relaxed">This action will completely wipe your checked archive configurations. Mastery counts and storage caches will revert back to 0%.</p>
             <div className="grid grid-cols-2 gap-3 mt-6">
-              <button onClick={() => { setShowResetConfirm(false); playBeep(440, 'sine', 0.05); }} className="py-2.5 text-sm font-black uppercase font-mono bg-black/40 text-slate-300 border border-slate-800 rounded-xl hover:bg-black/60">Cancel</button>
-              <button onClick={handleAbsoluteReset} className="py-2.5 text-sm font-black uppercase font-mono bg-gradient-to-r from-red-600 to-rose-700 text-white border border-red-500/40 rounded-xl hover:brightness-110">CONFIRM WIPE</button>
+              <button onClick={() => { setShowResetConfirm(false); playBeep(440, 'sine', 0.05); }} className="py-2.5 text-sm font-semibold tabular-nums bg-black/40 text-slate-300 border border-slate-800 rounded-xl hover:bg-black/60">Cancel</button>
+              <button onClick={handleAbsoluteReset} className="py-2.5 text-sm font-semibold tabular-nums bg-gradient-to-r from-red-600 to-rose-700 text-white border border-red-500/40 rounded-xl hover:brightness-110">Reset</button>
             </div>
           </div>
         </div>
@@ -3020,14 +3191,14 @@ function MainApp() {
       {/* --- UNFRIEND CONFIRMATION MODAL --- */}
       {showUnfriendConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#12141f] border-2 border-amber-500/60 rounded-2xl p-6 max-w-sm w-full text-center relative">
+          <div className="bg-[#171a21] border border-amber-500/60 rounded-2xl p-6 max-w-sm w-full text-center relative">
             <button onClick={() => setShowUnfriendConfirm(null)} className="absolute top-4 right-4 p-1 text-slate-400 hover:text-white rounded-lg bg-black/40"><X className="w-4 h-4" /></button>
             <div className="mx-auto w-12 h-12 rounded-full bg-amber-950/60 border border-amber-500/40 flex items-center justify-center mb-4"><UserMinus className="w-6 h-6 text-amber-400" /></div>
-            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase italic">REMOVE FRIEND?</h3>
-            <p className="text-sm sm:text-base text-slate-400 mt-2 leading-relaxed">Are you sure you want to remove <span className="text-amber-400 font-bold">@{showUnfriendConfirm.spriteId}</span>? This severs connection access across both profiles immediately.</p>
+            <h3 className="text-xl sm:text-2xl font-semibold text-white">Remove friend?</h3>
+            <p className="text-sm sm:text-base text-slate-400 mt-2 leading-relaxed">Are you sure you want to remove <span className="text-amber-400 font-medium">@{showUnfriendConfirm.spriteId}</span>? This severs connection access across both profiles immediately.</p>
             <div className="grid grid-cols-2 gap-3 mt-6">
-              <button onClick={() => setShowUnfriendConfirm(null)} className="py-2.5 text-sm font-black uppercase font-mono bg-black/40 text-slate-300 border border-slate-800 rounded-xl">Cancel</button>
-              <button onClick={handleUnfriendExecution} className="py-2.5 text-sm font-black uppercase font-mono bg-gradient-to-r from-amber-600 to-amber-700 text-white rounded-xl">UNFRIEND</button>
+              <button onClick={() => setShowUnfriendConfirm(null)} className="py-2.5 text-sm font-semibold tabular-nums bg-black/40 text-slate-300 border border-slate-800 rounded-xl">Cancel</button>
+              <button onClick={handleUnfriendExecution} className="py-2.5 text-sm font-semibold tabular-nums bg-gradient-to-r from-amber-600 to-amber-700 text-white rounded-xl">Unfriend</button>
             </div>
           </div>
         </div>
@@ -3035,10 +3206,10 @@ function MainApp() {
 
       {/* --- READ-ONLY FRIEND COLLECTION INSPECTOR --- */}
       {activeViewingFriend && (
-        <div className="fixed inset-0 z-50 bg-[#0b0c10] flex flex-col animate-in slide-in-from-bottom duration-300 overflow-y-auto pb-12">
-          <header className={`bg-[#0e1017]/95 backdrop-blur-md border-b-2 border-indigo-500 px-4 pb-4 ${Capacitor.getPlatform() === 'ios' ? 'pt-14' : 'pt-4'} sticky top-0 z-50 shadow-[0_4px_20px_rgba(99,102,241,0.15)] flex justify-between items-center`}>
-            <h2 className="text-xl sm:text-2xl font-black italic uppercase text-white tracking-tight flex items-center gap-2"><UserIcon className="w-5 h-5 text-indigo-400" /> PROFILE</h2>
-            <button onClick={() => setActiveViewingFriend(null)} className="flex items-center gap-1 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black text-slate-300 hover:text-white transition-colors"><X className="w-4 h-4" /> CLOSE</button>
+        <div className="fixed inset-0 z-50 bg-[#0f1115] flex flex-col animate-in slide-in-from-bottom duration-300 overflow-y-auto pb-12">
+          <header className={`bg-[#13151b]/95 backdrop-blur-md border-b border-indigo-500 px-4 pb-4 ${Capacitor.getPlatform() === 'ios' ? 'pt-14' : 'pt-4'} sticky top-0 z-50 flex justify-between items-center`}>
+            <h2 className="text-xl sm:text-2xl font-semibold text-white flex items-center gap-2"><UserIcon className="w-5 h-5 text-indigo-400" /> Profile</h2>
+            <button onClick={() => setActiveViewingFriend(null)} className="flex items-center gap-1 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"><X className="w-4 h-4" /> Close</button>
           </header>
 
           <div className="max-w-md w-full mx-auto p-4 flex flex-col gap-4 mt-2">
@@ -3046,13 +3217,13 @@ function MainApp() {
 
             <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent my-2" />
 
-            <section className="flex flex-col gap-2 bg-[#151722] p-3 rounded-xl border border-slate-800">
+            <section className="flex flex-col gap-2 bg-[#171a21] p-3 rounded-xl border border-slate-800">
               <div className="flex gap-2">
                 <div className="relative flex-1">
                   <Search className="w-4 h-4 text-indigo-400/70 absolute left-3 top-3" />
-                  <input type="text" placeholder="Search Archive..." value={fSearchQuery} onChange={(e) => setFSearchQuery(e.target.value)} className={`w-full bg-black/50 border-2 border-slate-800 rounded-xl pl-9 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-indigo-500`} />
+                  <input type="text" placeholder="Search Archive..." value={fSearchQuery} onChange={(e) => setFSearchQuery(e.target.value)} className={`w-full bg-black/50 border border-slate-800 rounded-xl pl-9 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-indigo-500`} />
                 </div>
-                <button onClick={() => setShowFFilters(!showFFilters)} className={`px-4 flex items-center gap-2 rounded-xl border-2 transition-all font-black text-xs uppercase tracking-wider ${showFFilters ? 'bg-indigo-900/40 border-indigo-500 text-indigo-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800'}`}>
+                <button onClick={() => setShowFFilters(!showFFilters)} className={`px-4 flex items-center gap-2 rounded-xl border transition-all font-semibold text-xs ${showFFilters ? 'bg-indigo-900/40 border-indigo-500 text-indigo-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800'}`}>
                   <Filter className="w-4 h-4" /> Filters {showFFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
               </div>
@@ -3060,50 +3231,50 @@ function MainApp() {
               {showFFilters && (
                 <div className="flex flex-col gap-4 mt-3 pt-3 border-t border-slate-800/80 animate-in slide-in-from-top-2">
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Sort By</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Sort By</span>
                     <div className="flex flex-wrap gap-1.5">
                       {['A-Z', 'Z-A', 'Rarity (High to Low)', 'Rarity (Low to High)'].map(sort => (
-                        <button key={sort} onClick={() => setFSortBy(sort)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${fSortBy === sort ? 'bg-indigo-500 text-white border-indigo-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                        <button key={sort} onClick={() => setFSortBy(sort)} className={chipClass(fSortBy === sort)}>
                           {sort === 'A-Z' ? "Alphabetical (A-Z)" : sort === 'Z-A' ? "Alphabetical (Z-A)" : sort === 'Rarity (High to Low)' ? "Rarity (High to Low)" : "Rarity (Low to High)"}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Season Filter</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Season Filter</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['All', 'C7S3', 'C7S4', 'C7MS'].map(season => (
-                        <button key={season} onClick={() => setFSeasonFilter(season)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${fSeasonFilter === season ? 'bg-indigo-500 text-white border-indigo-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                      {['All', 'C7S3', 'C7S4', 'C7MS', 'C8S1'].map(season => (
+                        <button key={season} onClick={() => setFSeasonFilter(season)} className={chipClass(fSeasonFilter === season)}>
                           {season === 'All' ? 'All Seasons' : SEASON_LABELS[season]}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Rarity</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Rarity</span>
                     <div className="flex flex-wrap gap-1.5">
                       {['All', 'Mythic', 'Legendary', 'Epic', 'Rare', 'Unknown'].map(rarity => (
-                        <button key={rarity} onClick={() => setFRarityFilter(rarity)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${fRarityFilter === rarity ? 'bg-cyan-400 text-black border-cyan-300' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                        <button key={rarity} onClick={() => setFRarityFilter(rarity)} className={chipClass(fRarityFilter === rarity)}>
                           {label(rarity.toLowerCase())}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Variant Type</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Variant Type</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['All', 'Base', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Cube', 'Gem', 'Quack', 'Cheatmaster', 'Loot Hacker', 'Bounty Hunter', 'Trick or Treat', 'Fortune', 'Cursed'].map(variant => (
-                        <button key={variant} onClick={() => setFVariantFilter(variant)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${fVariantFilter === variant ? 'bg-purple-500 text-white border-purple-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                      {['All', 'Base', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Cube', 'Gem', 'Quack', 'Cheatmaster', 'Loot Hacker', 'Bounty Hunter', 'Trick or Treat', 'Fortune', 'Cursed', 'Infinite', 'Out of Time'].map(variant => (
+                        <button key={variant} onClick={() => setFVariantFilter(variant)} className={chipClass(fVariantFilter === variant)}>
                           {label(variant.toLowerCase())}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Collection Status</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Collection Status</span>
                     <div className="flex flex-wrap gap-1.5">
                       {['All', 'Collected', 'Missing', 'I Need', 'They Need'].map(status => (
-                        <button key={status} onClick={() => setFStatusFilter(status)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${fStatusFilter === status ? 'bg-emerald-500 text-white border-emerald-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                        <button key={status} onClick={() => setFStatusFilter(status)} className={chipClass(fStatusFilter === status)}>
                           {label(status.replace(' ', '_').toLowerCase())}
                         </button>
                       ))}
@@ -3114,8 +3285,8 @@ function MainApp() {
             </section>
 
             {filteredFriendSprites.length === 0 && (
-              <div className="text-center p-8 bg-[#12141f] rounded-2xl border border-slate-800">
-                <p className="text-sm text-slate-400 font-bold uppercase tracking-widest">No matching Sprites</p>
+              <div className="text-center p-8 bg-[#171a21] rounded-2xl border border-slate-800">
+                <p className="text-sm text-slate-400 font-medium">No matching Sprites</p>
               </div>
             )}
 
@@ -3129,8 +3300,8 @@ function MainApp() {
               const isCardMatch = variantsList.some(v => extractionTargets.includes(`${sprite.id}_${v}`) && friendStatus[v]);
 
               const cardClass = isCardMatch
-                ? 'bg-cyan-950/40 border-2 border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.5)] animate-pulse'
-                : 'bg-[#151722] border border-slate-800/90 shadow-sm';
+                ? 'bg-cyan-950/40 border border-cyan-400 animate-pulse'
+                : 'bg-[#171a21] border border-slate-800/90 shadow-sm';
 
               const imageBoxClass = hasAnyVariant
                 ? (isCardMatch ? 'bg-cyan-950/50 border-cyan-500/50' : 'bg-indigo-950/40 border-indigo-500/50')
@@ -3138,13 +3309,13 @@ function MainApp() {
 
               return (
                 <div key={sprite.id} className={`flex items-center gap-4 rounded-2xl p-4 hover:bg-slate-800/80 transition-all ${cardClass}`}>
-                  <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl p-1 border-2 transition-all shrink-0 ${imageBoxClass}`}>
+                  <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl p-1 border transition-all shrink-0 ${imageBoxClass}`}>
                     <img src={sprite.images[validInitialVariant]} loading="lazy" className="w-full h-full object-contain drop-shadow-md" alt="" />
                   </div>
                   <div className="flex-1 flex flex-col justify-center min-w-0">
                     <div className="flex flex-col mb-2.5">
-                      <span className="font-black text-base sm:text-lg text-white uppercase italic tracking-tight truncate">{sprite.name} {sprite.season !== 'C7MS' && <span className="text-[8px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded ml-1 not-italic">VAULTED</span>}</span>
-                      <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-widest ${VARIANT_INFO[validInitialVariant]?.color}`}>{label(validInitialVariant)}</span>
+                      <span className="font-semibold text-base sm:text-lg text-white truncate">{sprite.name} {!ACTIVE_SEASONS.includes(sprite.season) && <span className="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded ml-1">Vaulted</span>}</span>
+                      <span className={`text-[10px] sm:text-[11px] font-semibold ${VARIANT_INFO[validInitialVariant]?.color}`}>{label(validInitialVariant)}</span>
                     </div>
                     <div className="flex flex-wrap gap-x-3 gap-y-2">
                       {variantsList.map(v => {
@@ -3158,15 +3329,15 @@ function MainApp() {
 
                         return (
                           <div key={v} className="flex flex-col items-center gap-1">
-                            <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border-2 transition-all relative ${isLocked ? 'bg-slate-950/80 border-slate-800/60 opacity-60' : isMastered ? 'bg-yellow-900/40 border-yellow-400' : isCollected ? `bg-slate-900 ${VARIANT_INFO[v]?.borderColor}` : 'bg-black border-slate-800'}`}>
+                            <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border transition-all relative ${isLocked ? 'bg-slate-950/80 border-slate-800/60 opacity-60' : isMastered ? 'bg-yellow-900/40 border-yellow-400' : isCollected ? `bg-slate-900 ${VARIANT_INFO[v]?.borderColor}` : 'bg-slate-950 border-slate-700'}`}>
                               {isLocked ? <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" /> : (
                                 <>
                                   {isCollected && <div className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full ${VARIANT_INFO[v]?.bgColor} ${isMastered ? 'opacity-30' : 'opacity-100'}`} />}
-                                  {isMastered && <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400 drop-shadow-[0_0_2px_rgba(255,215,0,0.8)] absolute z-10" />}
+                                  {isMastered && <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400 absolute z-10" />}
                                 </>
                               )}
                             </div>
-                            <span className="text-[7px] sm:text-[8px] font-bold uppercase text-slate-500 tracking-wider whitespace-nowrap">{v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : label(v)}</span>
+                            <span className="text-[10px] text-slate-500 whitespace-nowrap">{v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : v === 'outoftime' ? 'Time' : label(v)}</span>
                           </div>
                         );
                       })}
@@ -3180,32 +3351,48 @@ function MainApp() {
       )}
 
       {/* --- HEADER --- */}
-      <header className={`sticky top-0 z-50 bg-[#0e1017]/95 backdrop-blur-md border-b-2 border-cyan-500/80 shadow-[0_4px_20px_rgba(0,240,255,0.15)] px-4 pb-4 ${Capacitor.getPlatform() === 'ios' ? 'pt-14' : 'pt-4'}`}>
-        <div className="max-w-md mx-auto flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-yellow-400 to-pink-500 uppercase italic">SPRITEDEX</h1>            {user && <p className="text-[10px] sm:text-xs font-mono text-slate-400 uppercase tracking-widest mt-0.5">ID: {spriteId}</p>}
+      <header className={`sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md px-4 pb-3 ${Capacitor.getPlatform() === 'ios' ? 'pt-14' : 'pt-3'}`}>
+        <div className="max-w-md mx-auto flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold text-white leading-tight">Spritedex</h1>
+            {user && <p className="text-xs text-slate-500 truncate">@{spriteId}</p>}
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             {user && (
-              <button onClick={() => setShowRadarModal(true)} className={`relative p-2 rounded-xl border-2 transition-all duration-300 shadow-sm ${canSweepToday ? 'bg-cyan-950/60 border-cyan-500 text-cyan-400 animate-pulse shadow-[0_0_15px_rgba(34,211,238,0.4)]' : 'bg-slate-900 border-slate-800 text-slate-600'}`}>
-                <Radar className="w-5 h-5 sm:w-6 sm:h-6" />
-                {!canSweepToday && sweepStreak >= 1 && (<div className="absolute -top-2 -right-3 bg-[#0b0c10] border border-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.6)] text-orange-400 text-[10px] font-black px-1.5 py-0.5 rounded-full flex items-center justify-center gap-0.5 z-10"><span className="drop-shadow-[0_0_5px_rgba(249,115,22,0.8)]">🔥</span>{sweepStreak}</div>)}
+              <button aria-label="Daily Radar" onClick={() => setShowRadarModal(true)} className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-colors ${canSweepToday ? 'bg-cyan-400 text-slate-950 animate-pulse' : 'bg-slate-900 text-slate-500 hover:bg-slate-800'}`}>
+                <Radar className="w-5 h-5" />
+                {!canSweepToday && sweepStreak >= 1 && (<span className="absolute -top-1 -right-1 bg-slate-950 border border-orange-500/70 text-orange-400 text-[10px] font-semibold px-1 rounded-full leading-4">🔥{sweepStreak}</span>)}
               </button>
             )}
             {user && (
-              <button onClick={() => { setCurrentView('profile'); setActiveViewingFriend(null); }} className={`p-2 rounded-xl border-2 transition-colors shadow-sm ${currentView === 'profile' ? 'bg-indigo-900 border-indigo-500' : 'bg-slate-900 border-slate-700/60 hover:bg-slate-800'}`}>
-                <UserIcon className={`w-5 h-5 sm:w-6 sm:h-6 ${currentView === 'profile' ? 'text-indigo-400' : 'text-slate-300'}`} />
+              <button aria-label="Your profile" onClick={() => { setCurrentView('profile'); setActiveViewingFriend(null); }} className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${currentView === 'profile' ? 'bg-cyan-400 text-slate-950' : 'bg-slate-900 text-slate-300 hover:bg-slate-800'}`}>
+                <UserIcon className="w-5 h-5" />
               </button>
             )}
             {user && (
-              <button onClick={() => setShowShopModal(true)} className="p-2 rounded-xl bg-slate-900 border-2 border-emerald-500/50 hover:bg-slate-800 transition-colors shadow-sm">
-                <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400" />
+              <button aria-label="Black Market" onClick={() => setShowShopModal(true)} className="w-10 h-10 rounded-full flex items-center justify-center bg-slate-900 text-emerald-400 hover:bg-slate-800 transition-colors">
+                <ShoppingBag className="w-5 h-5" />
               </button>
             )}
-            <button onClick={() => setShowNewsModal(true)} className="p-2 rounded-xl bg-slate-900 border-2 border-slate-700/60 hover:bg-slate-800 transition-colors shadow-sm"><Newspaper className="w-5 h-5 sm:w-6 sm:h-6 text-slate-300" /></button>
-            <button onClick={() => setShowSettingsModal(true)} className="p-2 rounded-xl bg-slate-900 border-2 border-slate-700/60 hover:bg-slate-800 transition-colors shadow-sm"><Settings className="w-5 h-5 sm:w-6 sm:h-6 text-slate-300" /></button>
+            <button aria-label="More" onClick={() => setShowMoreMenu(!showMoreMenu)} className="w-10 h-10 rounded-full flex items-center justify-center bg-slate-900 text-slate-300 hover:bg-slate-800 transition-colors"><MoreHorizontal className="w-5 h-5" /></button>
           </div>
         </div>
+        {showMoreMenu && (
+          <>
+            <div className="fixed inset-0 h-screen" onClick={() => setShowMoreMenu(false)} />
+            <div className="absolute right-4 top-full mt-1 w-48 bg-slate-900 border border-slate-800 rounded-2xl p-1.5 shadow-2xl flex flex-col">
+              {[
+                { name: 'News', Icon: Newspaper, run: () => setShowNewsModal(true) },
+                { name: 'Support', Icon: MessageSquare, run: () => { setCurrentView('feedback'); setActiveViewingFriend(null); } },
+                { name: 'Settings', Icon: Settings, run: () => setShowSettingsModal(true) },
+              ].map(({ name, Icon, run }) => (
+                <button key={name} onClick={() => { setShowMoreMenu(false); run(); }} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 text-left">
+                  <Icon className="w-4 h-4 text-slate-400" /> {name}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </header>
 
       <main className="flex-1 max-w-md w-full mx-auto p-4 flex flex-col gap-5 pb-24">
@@ -3218,8 +3405,8 @@ function MainApp() {
         {currentView === 'profile' && user && (
           <div className="flex flex-col gap-5 animate-in fade-in duration-300">
             {renderProfileCard(spriteId, profileData, collection, mastery, user.metadata?.creationTime, true, reputationVouches, user.uid, unlockedMilestones)}
-            <div className="bg-[#12141f] rounded-2xl border border-slate-800 p-5 shadow-xl">
-              <h3 className="text-sm font-black text-white uppercase italic tracking-wider mb-4 flex items-center gap-2"><Eye className="w-4 h-4 text-cyan-400" /> Milestone Unlocks</h3>
+            <div className="bg-[#171a21] rounded-2xl border border-slate-800 p-5 shadow-xl">
+              <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2"><Eye className="w-4 h-4 text-cyan-400" /> Milestone Unlocks</h3>
               <p className="text-xs text-slate-400 leading-relaxed mb-4">Grind Masteries and full collections to automatically unlock prestigious backgrounds for your Profile.</p>
               <div className="space-y-3">
                 {MILESTONES.map((stone, idx) => {
@@ -3239,10 +3426,10 @@ function MainApp() {
                     <div key={idx} className={`p-3 rounded-xl border ${isUnlocked ? stone.bg : 'bg-black/40 border-slate-800 opacity-60'} flex items-center gap-3 transition-all`}>
                       <div className="w-10 h-10 rounded-full bg-black/40 flex items-center justify-center shrink-0 border border-white/10">{isUnlocked ? <CheckCircle className="w-5 h-5 text-white" /> : <Lock className="w-5 h-5 text-slate-500" />}</div>
                       <div className="flex-1">
-                        <span className={`block font-black text-sm uppercase ${isUnlocked ? 'text-white' : 'text-slate-400'}`}>{stone.name}</span>
-                        <span className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest">{stone.isPercent ? `${stone.count}% ${stone.type}` : `${stone.count} Mastered`}</span>
+                        <span className={`block font-semibold text-sm ${isUnlocked ? 'text-white' : 'text-slate-400'}`}>{stone.name}</span>
+                        <span className="block text-[11px] tabular-nums text-slate-500">{stone.isPercent ? `${stone.count}% ${stone.type}` : `${stone.count} Mastered`}</span>
                       </div>
-                      {!isUnlocked && (<div className="text-right"><span className="text-xs font-black text-slate-500 font-mono">{progress} / {stone.count}{stone.isPercent ? '%' : ''}</span></div>)}
+                      {!isUnlocked && (<div className="text-right"><span className="text-xs font-semibold text-slate-500 tabular-nums">{progress} / {stone.count}{stone.isPercent ? '%' : ''}</span></div>)}
                     </div>
                   );
                 })}
@@ -3254,54 +3441,33 @@ function MainApp() {
         {/* --- MAIN VIEWS (SPRITES / MASTERY) --- */}
         {(currentView === 'sprites' || currentView === 'mastery') && (
           <div className="flex flex-col gap-5 animate-in fade-in duration-300">
-            {currentView === 'sprites' && (
-              <section className="sticky top-[86px] sm:top-[94px] z-40 bg-[#151824]/95 backdrop-blur-md rounded-2xl p-4 border-2 border-slate-800 shadow-xl">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-sm sm:text-base font-black text-gray-200 tracking-wider font-mono">SPRITE PROGRESS</span>
-                  <button onClick={() => { setShowResetConfirm(true); playBeep(330, 'sine', 0.08); }} className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-950/30 hover:bg-red-950/60 border border-red-900/40 text-[9px] sm:text-[10px] font-mono font-black text-red-400 tracking-wider uppercase"><RotateCcw className="w-3 h-3" /> RESET ARCHIVE</button>
-                </div>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] sm:text-xs text-slate-400 font-mono">COMPLETION PERCENTAGE</span>
-                    <span className="text-[9px] sm:text-[10px] font-black text-cyan-400/80 tracking-widest bg-cyan-950/50 px-2 py-0.5 rounded-md border border-cyan-900/50">{totalCollected}/{currentPossibleStatic}</span>
+            {(currentView === 'sprites' || isMasteryView) && (() => {
+              const rate = isMasteryView ? masteryRate : completionRate;
+              const done = isMasteryView ? totalMastered : totalCollected;
+              return (
+                <section className={`sticky ${Capacitor.getPlatform() === 'ios' ? 'top-[108px]' : 'top-[64px]'} z-40 bg-slate-900/95 backdrop-blur-md rounded-2xl px-4 py-3.5`}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className={`text-3xl font-semibold tabular-nums ${isMasteryView ? 'text-yellow-400' : 'text-white'}`}>{rate}%</span>
+                    <span className="text-sm text-slate-400 flex items-center gap-1.5">
+                      {isMasteryView && <Crown className="w-4 h-4 text-yellow-400" />}
+                      {done} of {currentPossibleStatic} {isMasteryView ? 'mastered' : 'collected'}
+                    </span>
                   </div>
-                  <span className="text-2xl sm:text-3xl font-black text-cyan-400 font-mono">{completionRate}%</span>
-                </div>
-                <div className="w-full bg-black/60 h-4 sm:h-5 rounded-md overflow-hidden p-0.5 border border-slate-700/50">
-                  <div className="bg-gradient-to-r from-cyan-400 via-yellow-400 to-pink-500 h-full rounded transition-all duration-300" style={{ width: `${completionRate}%` }} />
-                </div>
-              </section>
-            )}
-
-            {isMasteryView && (
-              <section className="sticky top-[86px] sm:top-[94px] z-40 bg-gradient-to-r from-yellow-900/95 to-amber-900/95 backdrop-blur-md border-2 border-yellow-500/50 rounded-2xl p-5 mb-2 shadow-xl">
-                <div className="flex items-center gap-3 mb-2">
-                  <Crown className="w-6 h-6 sm:w-7 sm:h-7 text-yellow-400" />
-                  <h2 className="text-xl sm:text-2xl font-black text-yellow-400 uppercase italic">Mastery Vault</h2>
-                </div>
-                <div className="mt-2">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] sm:text-xs text-yellow-500/80 font-mono font-bold tracking-wider">VAULT COMPLETION</span>
-                      <span className="text-[9px] sm:text-[10px] font-black text-yellow-400/80 tracking-widest bg-yellow-950/50 px-2 py-0.5 rounded-md border border-yellow-700/50">{totalMastered}/{currentPossibleStatic}</span>
-                    </div>
-                    <span className="text-lg sm:text-xl font-black text-yellow-400 font-mono">{masteryRate}%</span>
+                  <div className="mt-2.5 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div className={`h-full rounded-full transition-all duration-300 ${isMasteryView ? 'bg-yellow-400' : 'bg-cyan-400'}`} style={{ width: `${rate}%` }} />
                   </div>
-                  <div className="w-full bg-black/60 h-2.5 sm:h-3 rounded-full overflow-hidden p-0.5 border border-yellow-900/50">
-                    <div className="bg-gradient-to-r from-yellow-600 via-yellow-400 to-amber-200 h-full rounded-full transition-all duration-300" style={{ width: `${masteryRate}%` }} />
-                  </div>
-                </div>
-              </section>
-            )}
+                </section>
+              );
+            })()}
 
             {/* --- FILTER & SEARCH SECTION --- */}
-            <section className="flex flex-col gap-2 bg-[#12141f] p-3 rounded-xl border border-slate-800/80">
+            <section className="flex flex-col gap-2">
               <div className="flex gap-2">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-cyan-500/70 absolute left-3 top-3" />
-                  <input type="text" placeholder="Search sprites..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className={`w-full bg-black/50 border-2 border-slate-800 rounded-xl pl-9 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-cyan-500`} />
+                  <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                  <input type="text" placeholder="Search sprites..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className={`w-full bg-slate-900 border border-transparent rounded-full pl-10 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-cyan-500`} />
                 </div>
-                <button onClick={() => setShowFilters(!showFilters)} className={`px-4 flex items-center gap-2 rounded-xl border-2 transition-all font-black text-xs uppercase tracking-wider ${showFilters ? 'bg-cyan-900/40 border-cyan-500 text-cyan-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800'}`}>
+                <button onClick={() => setShowFilters(!showFilters)} className={`px-4 flex items-center gap-2 rounded-full text-sm font-medium transition-colors ${showFilters ? 'bg-cyan-400 text-slate-950' : 'bg-slate-900 text-slate-300 hover:bg-slate-800'}`}>
                   <Filter className="w-4 h-4" /> Filters {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
               </div>
@@ -3309,50 +3475,50 @@ function MainApp() {
               {showFilters && (
                 <div className="flex flex-col gap-4 mt-3 pt-3 border-t border-slate-800/80 animate-in slide-in-from-top-2">
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Sort By</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Sort By</span>
                     <div className="flex flex-wrap gap-1.5">
                       {['A-Z', 'Z-A', 'Rarity (High to Low)', 'Rarity (Low to High)'].map(sort => (
-                        <button key={sort} onClick={() => setSortBy(sort)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${sortBy === sort ? 'bg-indigo-500 text-white border-indigo-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                        <button key={sort} onClick={() => setSortBy(sort)} className={chipClass(sortBy === sort)}>
                           {sort === 'A-Z' ? "Alphabetical (A-Z)" : sort === 'Z-A' ? "Alphabetical (Z-A)" : sort === 'Rarity (High to Low)' ? "Rarity (High to Low)" : "Rarity (Low to High)"}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Season Filter</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Season Filter</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['All', 'C7S3', 'C7S4', 'C7MS'].map(season => (
-                        <button key={season} onClick={() => handleSeasonFilterChange(season)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${seasonFilter === season ? 'bg-cyan-500 text-white border-cyan-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                      {['All', 'C7S3', 'C7S4', 'C7MS', 'C8S1'].map(season => (
+                        <button key={season} onClick={() => handleSeasonFilterChange(season)} className={chipClass(seasonFilter === season)}>
                           {season === 'All' ? 'All Seasons' : SEASON_LABELS[season]}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Rarity</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Rarity</span>
                     <div className="flex flex-wrap gap-1.5">
                       {['All', 'Mythic', 'Legendary', 'Epic', 'Rare', 'Unknown'].map(rarity => (
-                        <button key={rarity} onClick={() => setRarityFilter(rarity)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${rarityFilter === rarity ? 'bg-cyan-400 text-black border-cyan-300' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                        <button key={rarity} onClick={() => setRarityFilter(rarity)} className={chipClass(rarityFilter === rarity)}>
                           {label(rarity.toLowerCase())}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Variant Type</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Variant Type</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['All', 'Base', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Cube', 'Gem', 'Quack', 'Cheatmaster', 'Loot Hacker', 'Bounty Hunter', 'Trick or Treat', 'Fortune', 'Cursed'].map(variant => (
-                        <button key={variant} onClick={() => setVariantFilter(variant)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${variantFilter === variant ? 'bg-purple-500 text-white border-purple-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                      {['All', 'Base', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Cube', 'Gem', 'Quack', 'Cheatmaster', 'Loot Hacker', 'Bounty Hunter', 'Trick or Treat', 'Fortune', 'Cursed', 'Infinite', 'Out of Time'].map(variant => (
+                        <button key={variant} onClick={() => setVariantFilter(variant)} className={chipClass(variantFilter === variant)}>
                           {label(variant.toLowerCase())}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1.5 block">Collection Status</span>
+                    <span className="text-xs text-slate-500 font-medium mb-2 block">Collection Status</span>
                     <div className="flex flex-wrap gap-1.5">
                       {statusChips(isMasteryView).map(status => (
-                        <button key={status} onClick={() => setStatusFilter(status)} className={`px-3 py-1.5 text-[10px] font-black tracking-wider rounded-lg border uppercase ${statusFilter === status ? 'bg-emerald-500 text-white border-emerald-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>
+                        <button key={status} onClick={() => setStatusFilter(status)} className={chipClass(statusFilter === status)}>
                           {label(status.toLowerCase())}
                         </button>
                       ))}
@@ -3366,26 +3532,30 @@ function MainApp() {
               {filteredSprites.length === 0 && (() => {
                 const empty = emptyListMessage({ isMasteryView, status: statusFilter, search: searchQuery, seasonFilter, sprites: SPRITES_DATABASE, collection });
                 return (
-                  <div className="text-center p-8 bg-[#12141f] rounded-2xl border border-slate-800">
+                  <div className="text-center p-8 bg-[#171a21] rounded-2xl border border-slate-800">
                     <Crown className="w-12 h-12 text-slate-700 mx-auto mb-4" />
-                    <p className="text-sm sm:text-base text-slate-400 font-bold uppercase tracking-widest">{empty.title}</p>
+                    <p className="text-sm sm:text-base text-slate-400 font-medium">{empty.title}</p>
                     <p className="text-xs sm:text-sm text-slate-500 mt-2 max-w-xs mx-auto leading-relaxed">{empty.hint}</p>
                   </div>
                 );
               })()}
-              <div className="flex flex-col gap-4 animate-in fade-in duration-300">
+              <div className="flex flex-col gap-2.5 animate-in fade-in duration-300">
                 {filteredSprites.map(sprite => {
                   const validInitialVariant = cardVariant({ sprite, variantFilter, variantOrder: variantsList, isMasteryView, status: statusFilter, collection, mastery });
                   const hasAnyVariant = variantsList.some(v => collection[sprite.id]?.[v]);
                   return (
-                    <div key={sprite.id} onClick={() => setSelectedSprite({ id: sprite.id, variant: validInitialVariant })} className="flex items-center gap-4 bg-[#151722] border border-slate-800/90 rounded-2xl p-4 hover:bg-slate-800/80 transition-colors cursor-pointer shadow-sm">
-                      <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl p-1 border-2 transition-all shrink-0 ${hasAnyVariant ? 'bg-cyan-950/40 border-cyan-500/50' : 'bg-slate-900 border-slate-800 grayscale opacity-60'}`}>
-                        <img src={sprite.images[validInitialVariant]} loading="lazy" className="w-full h-full object-contain drop-shadow-md" alt="" />
+                    <div key={sprite.id} onClick={() => setSelectedSprite({ id: sprite.id, variant: validInitialVariant })} className="flex items-center gap-4 bg-slate-900 rounded-2xl p-4 hover:bg-slate-800/70 transition-colors cursor-pointer">
+                      <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-1.5 shrink-0 bg-slate-800/70 transition-all ${hasAnyVariant ? '' : 'grayscale opacity-50'}`}>
+                        <img src={sprite.images[validInitialVariant]} loading="lazy" className="w-full h-full object-contain" alt="" />
                       </div>
                       <div className="flex-1 flex flex-col justify-center min-w-0">
-                        <div className="flex flex-col mb-2.5">
-                          <span className="font-black text-base sm:text-lg text-white uppercase italic tracking-tight truncate">{sprite.name} {sprite.season !== 'C7MS' && <span className="text-[8px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded ml-1 not-italic">VAULTED</span>}</span>
-                          <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-widest ${VARIANT_INFO[validInitialVariant]?.color}`}>{label(validInitialVariant)}</span>
+                        <div className="flex flex-col mb-3">
+                          <span className="font-semibold text-base sm:text-lg text-white truncate">{sprite.name}</span>
+                          <span className="text-xs text-slate-500">
+                            <span className={RARITY_TEXT[sprite.rarity]}>{sprite.rarity}</span>
+                            {' · '}<span className={VARIANT_INFO[validInitialVariant]?.color}>{label(validInitialVariant)}</span>
+                            {!ACTIVE_SEASONS.includes(sprite.season) && ' · Vaulted'}
+                          </span>
                         </div>
                         <div className="flex flex-wrap gap-x-3 gap-y-2">
                           {variantsList.map(v => {
@@ -3394,10 +3564,10 @@ function MainApp() {
                             if (!showDot({ isMasteryView, status: statusFilter, collected: isCollected, mastered: isMastered })) return null;
                             return (
                               <div key={v} className="flex flex-col items-center gap-1">
-                                <div onContextMenu={(e) => e.preventDefault()} onMouseDown={(e) => handleDotPressStart(e, sprite.id, v)} onMouseUp={handleDotPressEnd} onMouseLeave={handleDotPressEnd} onTouchStart={(e) => handleDotPressStart(e, sprite.id, v)} onTouchEnd={handleDotPressEnd} onClick={(e) => e.stopPropagation()} className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 relative select-none cursor-pointer ${activeHoldId === `${sprite.id}_${v}` ? 'scale-[1.3] ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.8)]' : ''} ${isLocked ? 'bg-slate-950/80 border-slate-800/60 opacity-60' : isMasteryView && isMastered ? 'bg-yellow-900/40 border-yellow-400' : isCollected ? `bg-slate-900 ${VARIANT_INFO[v]?.borderColor}` : 'bg-black border-slate-800'}`}>
-                                  {isLocked ? <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" /> : (<>{isCollected && <div className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full ${VARIANT_INFO[v]?.bgColor} ${(isMasteryView && isMastered) ? 'opacity-30' : 'opacity-100'}`} />}{isMasteryView && isMastered && <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400 drop-shadow-[0_0_2px_rgba(255,215,0,0.8)] absolute z-10" />}</>)}
+                                <div onContextMenu={(e) => e.preventDefault()} onMouseDown={(e) => handleDotPressStart(e, sprite.id, v)} onMouseUp={handleDotPressEnd} onMouseLeave={handleDotPressEnd} onTouchStart={(e) => handleDotPressStart(e, sprite.id, v)} onTouchEnd={handleDotPressEnd} onClick={(e) => e.stopPropagation()} className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 relative select-none cursor-pointer ${activeHoldId === `${sprite.id}_${v}` ? 'scale-[1.3] ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.8)]' : ''} ${isLocked ? 'bg-slate-950/80 border-slate-800/60 opacity-60' : isMasteryView && isMastered ? 'bg-yellow-900/40 border-yellow-400' : isCollected ? `bg-slate-900 ${VARIANT_INFO[v]?.borderColor}` : 'bg-slate-950 border-slate-700'}`}>
+                                  {isLocked ? <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" /> : (<>{isCollected && <div className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full ${VARIANT_INFO[v]?.bgColor} ${(isMasteryView && isMastered) ? 'opacity-30' : 'opacity-100'}`} />}{isMasteryView && isMastered && <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400 absolute z-10" />}</>)}
                                 </div>
-                                <span className="text-[7px] sm:text-[8px] font-bold uppercase text-slate-500 tracking-wider whitespace-nowrap">{v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : label(v)}</span>
+                                <span className="text-[10px] text-slate-500 whitespace-nowrap">{v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : v === 'outoftime' ? 'Time' : label(v)}</span>
                               </div>
                             )
                           })}
@@ -3415,28 +3585,28 @@ function MainApp() {
         {currentView === 'comms' && (
           <div className="flex flex-col gap-4 animate-in fade-in duration-300">
             {hasUnreadReplies && (
-              <div onClick={clearUnreadReplies} className="bg-indigo-900/80 border-2 border-indigo-400 p-3 rounded-xl flex items-center justify-between shadow-[0_0_20px_rgba(99,102,241,0.4)] animate-pulse cursor-pointer">
-                <span className="text-xs font-black text-white uppercase tracking-widest flex items-center gap-2"><MessageSquare className="w-5 h-5 text-indigo-300" /> New Replies Received!</span>
+              <div onClick={clearUnreadReplies} className="bg-indigo-900/80 border border-indigo-400 p-3 rounded-xl flex items-center justify-between animate-pulse cursor-pointer">
+                <span className="text-xs font-semibold text-white flex items-center gap-2"><MessageSquare className="w-5 h-5 text-indigo-300" /> New Replies Received!</span>
                 <button className="text-indigo-300 hover:text-white bg-black/40 rounded-full p-1"><X className="w-4 h-4" /></button>
               </div>
             )}
-            <section className="bg-gradient-to-br from-indigo-900/40 to-blue-900/20 border-2 border-indigo-500/50 rounded-2xl p-5 relative overflow-hidden">
+            <section className="bg-gradient-to-br from-indigo-900/40 to-blue-900/20 border border-indigo-500/50 rounded-2xl p-5 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-[50px] pointer-events-none" />
               <div className="flex justify-between items-start relative z-10">
                 <div>
-                  <div className="flex items-center gap-3 mb-1"><Radio className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-400" /><h2 className="text-xl sm:text-2xl font-black text-indigo-400 uppercase italic tracking-tight">Comms</h2></div>
-                  <p className="text-xs text-indigo-300/80 font-bold uppercase tracking-widest">Global Live Feed</p>
+                  <div className="flex items-center gap-3 mb-1"><Radio className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-400" /><h2 className="text-xl sm:text-2xl font-semibold text-indigo-400">Comms</h2></div>
+                  <p className="text-xs text-indigo-300/80 font-medium">Global Live Feed</p>
                 </div>
-                <button onClick={() => setShowCreatePost(true)} className="bg-indigo-600 hover:bg-indigo-500 text-white p-3 rounded-xl shadow-[0_0_15px_rgba(79,70,229,0.4)] transition-all"><MessageSquare className="w-5 h-5" /></button>
+                <button onClick={() => setShowCreatePost(true)} className="bg-indigo-600 hover:bg-indigo-500 text-white p-3 rounded-xl transition-all"><MessageSquare className="w-5 h-5" /></button>
               </div>
             </section>
             <div className="flex flex-col gap-2">
-              <div className="flex bg-[#12141f] rounded-xl border border-slate-800 p-1">
-                <button onClick={() => setCommsFilter('general')} className={`flex-1 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-colors ${commsFilter === 'general' ? 'bg-indigo-900/40 text-indigo-400 border border-indigo-500/30' : 'text-slate-500 hover:text-slate-300'}`}>General</button>
-                <button onClick={() => setCommsFilter('trade')} className={`flex-1 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-colors ${commsFilter === 'trade' ? 'bg-cyan-900/40 text-cyan-400 border border-cyan-500/30' : 'text-slate-500 hover:text-slate-300'}`}>Trades</button>
-                <button onClick={() => setCommsFilter('mine')} className={`flex-1 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-colors relative ${commsFilter === 'mine' ? 'bg-purple-900/40 text-purple-400 border border-purple-500/30' : 'text-slate-500 hover:text-slate-300'}`}>
+              <div className="flex bg-[#171a21] rounded-xl border border-slate-800 p-1">
+                <button onClick={() => setCommsFilter('general')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors ${commsFilter === 'general' ? 'bg-indigo-900/40 text-indigo-400 border border-indigo-500/30' : 'text-slate-500 hover:text-slate-300'}`}>General</button>
+                <button onClick={() => setCommsFilter('trade')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors ${commsFilter === 'trade' ? 'bg-cyan-900/40 text-cyan-400 border border-cyan-500/30' : 'text-slate-500 hover:text-slate-300'}`}>Trades</button>
+                <button onClick={() => setCommsFilter('mine')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors relative ${commsFilter === 'mine' ? 'bg-purple-900/40 text-purple-400 border border-purple-500/30' : 'text-slate-500 hover:text-slate-300'}`}>
                   My Posts
-                  {hasUnreadReplies && <div className="absolute top-1.5 right-2 sm:right-6 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse border border-[#12141f]"></div>}
+                  {hasUnreadReplies && <div className="absolute top-1.5 right-2 sm:right-6 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse border border-[#171a21]"></div>}
                 </button>
               </div>
 
@@ -3444,9 +3614,9 @@ function MainApp() {
                 <div className="flex justify-end animate-in fade-in zoom-in-95 duration-200">
                   <button
                     onClick={() => setShowPerfectOnly(!showPerfectOnly)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${showPerfectOnly
-                      ? 'bg-emerald-950/40 text-emerald-400 border border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
-                      : 'bg-[#12141f] text-slate-500 border border-slate-800 hover:text-slate-400'
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all ${showPerfectOnly
+                      ? 'bg-emerald-950/40 text-emerald-400 border border-emerald-500/50'
+                      : 'bg-[#171a21] text-slate-500 border border-slate-800 hover:text-slate-400'
                       }`}
                   >
                     <Target className="w-3 h-3" /> Perfect Matches Only
@@ -3456,9 +3626,9 @@ function MainApp() {
             </div>
             <section className="flex flex-col gap-3">
               {displayedComms.length === 0 ? (
-                <div className="text-center p-8 bg-[#12141f] rounded-2xl border border-slate-800 mt-4">
+                <div className="text-center p-8 bg-[#171a21] rounded-2xl border border-slate-800 mt-4">
                   <Radio className="w-12 h-12 text-slate-700 mx-auto mb-4" />
-                  <p className="text-sm text-slate-400 font-bold uppercase tracking-widest">
+                  <p className="text-sm text-slate-400 font-medium">
                     {showPerfectOnly ? "No perfect matches right now." : "No transmissions found."}
                   </p>
                 </div>
@@ -3485,16 +3655,17 @@ function MainApp() {
 
                   // Dynamically pull the active aura if it is the current user's post (for live testing)
                   const activeAuraKey = isOwnPost ? profileData.activeAura : post.authorAura;
+                  const activeTitleId = isOwnPost ? profileData.activeTitle : post.authorTitle;
                   const auraObj = activeAuraKey ? AURA_DICTIONARY[activeAuraKey] : null;
 
                   // Check if this specific post has new replies the user hasn't seen
                   const hasNewReplies = isOwnPost && (post.replyCount || 0) > (readThreadCounts[post.id] || 0);
 
                   return (
-                    <div key={post.id} className={`relative rounded-2xl transition-all duration-500 overflow-hidden ${isPerfectTrade ? 'border-2 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)] bg-emerald-950/20 p-4' : auraObj ? (auraObj.isAnimated ? `p-[2px] ${auraObj.profileGlow}` : `border-2 ${auraObj.profileGlow} ${auraObj.profileBg} p-4`) : 'bg-[#151722] border border-slate-800 p-4 shadow-sm hover:border-slate-700'}`}>
+                    <div key={post.id} className={`relative rounded-2xl transition-all duration-500 overflow-hidden ${isPerfectTrade ? 'border border-emerald-400 bg-emerald-950/20 p-4' : auraObj ? (auraObj.isAnimated ? `p-[2px] ${auraObj.profileGlow}` : `border ${auraObj.profileGlow} ${auraObj.profileBg} p-4`) : 'bg-[#171a21] border border-slate-800 p-4 shadow-sm hover:border-slate-700'}`}>
 
                       {isPerfectTrade && (
-                        <div className="absolute top-0 right-0 bg-emerald-500 text-white text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-bl-xl z-20 shadow-md flex items-center gap-1">
+                        <div className="absolute top-0 right-0 bg-emerald-500 text-white text-[11px] font-semibold px-3 py-1 rounded-bl-xl z-20 shadow-md flex items-center gap-1">
                           <Target className="w-3 h-3" /> Perfect Trade
                         </div>
                       )}
@@ -3511,16 +3682,17 @@ function MainApp() {
                               {post.authorAvatar ? (
                                 <img src={SPRITES_DATABASE.find(s => s.id === post.authorAvatar.split('_')[0])?.images[post.authorAvatar.split('_')[1]]} className="w-10 h-10 sm:w-11 sm:h-11 object-contain drop-shadow-md" alt="" />
                               ) : (
-                                <span className="font-black text-lg sm:text-xl uppercase">{post.authorSpriteId?.charAt(0)}</span>
+                                <span className="font-semibold text-lg sm:text-xl">{post.authorSpriteId?.charAt(0)}</span>
                               )}
                             </div>
                             <div className="flex flex-col">
                               <div className="flex items-center gap-2">
                                 {/* Glowing Username */}
-                                <span className={`block text-base sm:text-lg font-black transition-all ${auraObj ? auraObj.text : 'text-white'}`}>@{post.authorSpriteId}</span>
-                                {!isOwnPost && (isFriend ? (<span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 bg-slate-800 text-slate-400 rounded flex items-center gap-0.5"><Check className="w-3 h-3" /> Squad</span>) : requestSent ? (<span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 bg-indigo-900/40 text-indigo-400 rounded border border-indigo-500/30">Pending</span>) : (<button onClick={() => handleQuickAddFriend(post.authorId, post.authorSpriteId)} className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded shadow flex items-center gap-0.5 transition-colors"><Plus className="w-3 h-3" /> Squad</button>))}
+                                <span className={`block text-base sm:text-lg font-semibold transition-all ${auraObj ? auraObj.text : 'text-white'}`}>@{post.authorSpriteId}</span>
+                                {!isOwnPost && (isFriend ? (<span className="text-[11px] font-semibold px-2 py-0.5 bg-slate-800 text-slate-400 rounded flex items-center gap-0.5"><Check className="w-3 h-3" /> Squad</span>) : requestSent ? (<span className="text-[11px] font-semibold px-2 py-0.5 bg-indigo-900/40 text-indigo-400 rounded border border-indigo-500/30">Pending</span>) : (<button onClick={() => handleQuickAddFriend(post.authorId, post.authorSpriteId)} className="text-[11px] font-semibold px-2 py-0.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded shadow flex items-center gap-0.5 transition-colors"><Plus className="w-3 h-3" /> Squad</button>))}
                               </div>
-                              <span className="block text-[10px] sm:text-xs font-mono text-slate-500 mt-0.5">{timeAgo(post.timestamp)}</span>
+                              <TitleTag id={activeTitleId} />
+                              <span className="block text-[11px] sm:text-xs tabular-nums text-slate-500 mt-0.5">{timeAgo(post.timestamp)}</span>
                             </div>
                           </div>
                           <div className="relative">
@@ -3528,21 +3700,21 @@ function MainApp() {
                             {activeMenuId === post.id && (
                               <div className="absolute right-0 mt-1 w-36 bg-slate-900 border border-slate-700 rounded-xl shadow-xl z-20 overflow-hidden animate-in fade-in zoom-in-95">
                                 {!isOwnPost && (
-                                  <button onClick={() => { setActiveMenuId(null); inspectFriendLibrary({ uid: post.authorId, spriteId: post.authorSpriteId }); }} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-cyan-400 hover:bg-cyan-950 transition-colors border-b border-slate-800">
+                                  <button onClick={() => { setActiveMenuId(null); inspectFriendLibrary({ uid: post.authorId, spriteId: post.authorSpriteId }); }} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-cyan-400 hover:bg-cyan-950 transition-colors border-b border-slate-800">
                                     <UserIcon className="w-4 h-4" /> View Profile
                                   </button>
                                 )}
                                 {isOwnPost ? (
                                   <>
-                                    <button onClick={() => handleEditPost(post)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"><Edit3 className="w-4 h-4" /> Edit</button>
-                                    <button onClick={() => handleDeletePost(post.id)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-950 hover:text-red-300 transition-colors border-t border-slate-800"><Trash2 className="w-4 h-4" /> Delete</button>
+                                    <button onClick={() => handleEditPost(post)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"><Edit3 className="w-4 h-4" /> Edit</button>
+                                    <button onClick={() => handleDeletePost(post.id)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-red-400 hover:bg-red-950 hover:text-red-300 transition-colors border-t border-slate-800"><Trash2 className="w-4 h-4" /> Delete</button>
                                   </>
                                 ) : (
                                   <>
-                                    <button onClick={() => handleReportPost(post.id)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-amber-950 transition-colors"><Flag className="w-4 h-4" /> Report</button>
-                                    <button onClick={() => handleBlockUser(post.authorId, post.authorSpriteId)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-950 transition-colors border-t border-slate-800"><UserMinus className="w-4 h-4" /> Block User</button>
+                                    <button onClick={() => handleReportPost(post.id)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-amber-400 hover:bg-amber-950 transition-colors"><Flag className="w-4 h-4" /> Report</button>
+                                    <button onClick={() => handleBlockUser(post.authorId, post.authorSpriteId)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-red-400 hover:bg-red-950 transition-colors border-t border-slate-800"><UserMinus className="w-4 h-4" /> Block User</button>
                                     {spriteId?.toLowerCase() === 'imbearkat' && (
-                                      <button onClick={() => handleDeletePost(post.id)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-950 hover:text-red-300 transition-colors border-t border-slate-800"><Trash2 className="w-4 h-4" /> Delete (Admin)</button>
+                                      <button onClick={() => handleDeletePost(post.id)} className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-red-400 hover:bg-red-950 hover:text-red-300 transition-colors border-t border-slate-800"><Trash2 className="w-4 h-4" /> Delete (Admin)</button>
                                     )}
                                   </>
                                 )}
@@ -3554,10 +3726,10 @@ function MainApp() {
                         {post.type === 'trade' && (post.lookingFor || post.offering) && (
                           <div className="flex gap-2 mb-3 bg-black/40 p-2 rounded-xl border border-slate-800/80">
                             {post.lookingFor && post.lookingFor.includes('_') && (
-                              <div className="flex-1 flex items-center gap-2 bg-cyan-950/20 border border-cyan-500/20 rounded-lg p-2"><img src={SPRITES_DATABASE.find(s => s.id === post.lookingFor.split('_')[0])?.images[post.lookingFor.split('_')[1]]} className="w-8 h-8 object-contain shrink-0" alt="" /><div className="flex flex-col min-w-0"><span className="text-[8px] font-black text-cyan-500 uppercase tracking-widest">Looking For</span><span className="text-[10px] font-bold text-white truncate">{SPRITES_DATABASE.find(s => s.id === post.lookingFor.split('_')[0])?.name}</span></div></div>
+                              <div className="flex-1 flex items-center gap-2 bg-cyan-950/20 border border-cyan-500/20 rounded-lg p-2"><img src={SPRITES_DATABASE.find(s => s.id === post.lookingFor.split('_')[0])?.images[post.lookingFor.split('_')[1]]} className="w-8 h-8 object-contain shrink-0" alt="" /><div className="flex flex-col min-w-0"><span className="text-[10px] font-semibold text-cyan-500">Looking For</span><span className="text-[11px] font-medium text-white truncate">{SPRITES_DATABASE.find(s => s.id === post.lookingFor.split('_')[0])?.name}</span></div></div>
                             )}
                             {post.offering && post.offering.includes('_') && (
-                              <div className="flex-1 flex items-center gap-2 bg-emerald-950/20 border border-emerald-500/20 rounded-lg p-2"><img src={SPRITES_DATABASE.find(s => s.id === post.offering.split('_')[0])?.images[post.offering.split('_')[1]]} className="w-8 h-8 object-contain shrink-0" alt="" /><div className="flex flex-col min-w-0"><span className="text-[8px] font-black text-emerald-500 uppercase tracking-widest">Offering</span><span className="text-[10px] font-bold text-white truncate">{SPRITES_DATABASE.find(s => s.id === post.offering.split('_')[0])?.name}</span></div></div>
+                              <div className="flex-1 flex items-center gap-2 bg-emerald-950/20 border border-emerald-500/20 rounded-lg p-2"><img src={SPRITES_DATABASE.find(s => s.id === post.offering.split('_')[0])?.images[post.offering.split('_')[1]]} className="w-8 h-8 object-contain shrink-0" alt="" /><div className="flex flex-col min-w-0"><span className="text-[10px] font-semibold text-emerald-500">Offering</span><span className="text-[11px] font-medium text-white truncate">{SPRITES_DATABASE.find(s => s.id === post.offering.split('_')[0])?.name}</span></div></div>
                             )}
                           </div>
                         )}
@@ -3566,7 +3738,7 @@ function MainApp() {
                         {/* --- ACTIONS BAR --- */}
                         <div className="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between">
                           <div className="flex items-center gap-4">
-                            <button onClick={() => handleToggleLike(post.id, currentLikes)} className={`flex items-center gap-1.5 text-xs font-bold transition-colors ${isLiked ? 'text-cyan-400' : 'text-slate-500 hover:text-slate-400'}`}>
+                            <button onClick={() => handleToggleLike(post.id, currentLikes)} className={`flex items-center gap-1.5 text-xs font-medium transition-colors ${isLiked ? 'text-cyan-400' : 'text-slate-500 hover:text-slate-400'}`}>
                               <Zap className={`w-4 h-4 ${isLiked ? 'fill-cyan-400' : ''}`} />
                               <span>{currentLikes.length}</span>
                             </button>
@@ -3583,18 +3755,18 @@ function MainApp() {
                                   localStorage.setItem('spritedex_thread_counts', JSON.stringify(newCounts));
                                 }
                               }}
-                              className={`flex items-center gap-1.5 text-xs font-bold transition-colors relative ${expandedPostId === post.id ? 'text-indigo-400' : hasNewReplies ? 'text-red-400' : 'text-slate-500 hover:text-slate-400'}`}
+                              className={`flex items-center gap-1.5 text-xs font-medium transition-colors relative ${expandedPostId === post.id ? 'text-indigo-400' : hasNewReplies ? 'text-red-400' : 'text-slate-500 hover:text-slate-400'}`}
                             >
                               <div className="relative">
                                 <MessageSquare className="w-4 h-4" />
                                 {hasNewReplies && <div className="absolute -top-1 -right-1.5 w-2 h-2 bg-red-500 rounded-full animate-pulse border border-[#151722]"></div>}
                               </div>
                               <span>{post.replyCount || 0}</span>
-                              {hasNewReplies && <span className="text-[9px] font-black uppercase text-red-500 ml-1 bg-red-950/50 px-1.5 py-0.5 rounded border border-red-500/30">New</span>}
+                              {hasNewReplies && <span className="text-[11px] font-semibold text-red-500 ml-1 bg-red-950/50 px-1.5 py-0.5 rounded border border-red-500/30">New</span>}
                             </button>
                           </div>
                           {expandedPostId === post.id && (
-                            <span className="text-[10px] font-mono uppercase tracking-wider text-indigo-400 font-bold">Thread Open</span>
+                            <span className="text-[11px] tabular-nums text-indigo-400 font-medium">Thread Open</span>
                           )}
                         </div>
 
@@ -3602,7 +3774,7 @@ function MainApp() {
                         {expandedPostId === post.id && (
                           <div className="mt-4 pt-4 border-t border-slate-800/60 flex flex-col gap-3 animate-in fade-in duration-200">
                             {activeReplies.length === 0 ? (
-                              <p className="text-[11px] text-slate-500 italic text-center py-2">No replies yet. Start the conversation!</p>
+                              <p className="text-[11px] text-slate-500 text-center py-2">No replies yet. Start the conversation!</p>
                             ) : (
                               <div className="flex flex-col gap-2.5 max-h-60 overflow-y-auto pr-1">
                                 {activeReplies.filter(reply => !blockedUsers.some(b => (b.uid || b) === reply.authorId)).map((reply) => {
@@ -3615,14 +3787,15 @@ function MainApp() {
                                         {reply.authorAvatar ? (
                                           <img src={SPRITES_DATABASE.find(s => s.id === reply.authorAvatar.split('_')[0])?.images[reply.authorAvatar.split('_')[1]]} className="w-6 h-6 object-contain" alt="" />
                                         ) : (
-                                          <span className="text-[9px] font-black uppercase">{reply.authorSpriteId?.charAt(0)}</span>
+                                          <span className="text-[11px] font-semibold">{reply.authorSpriteId?.charAt(0)}</span>
                                         )}
                                       </div>
                                       <div className="flex-1 min-w-0">
                                         <div className="flex items-center justify-between">
                                           <div className="flex items-center gap-1.5">
-                                            <span className={`text-[11px] font-black ${replyAura ? replyAura.text : 'text-slate-200'}`}>@{reply.authorSpriteId}</span>
-                                            <span className="text-[9px] font-mono text-slate-600">{timeAgo(reply.timestamp)}</span>
+                                            <span className={`text-[11px] font-semibold ${replyAura ? replyAura.text : 'text-slate-200'}`}>@{reply.authorSpriteId}</span>
+                                            <TitleTag id={isOwnReply ? profileData.activeTitle : reply.authorTitle} />
+                                            <span className="text-[11px] tabular-nums text-slate-600">{timeAgo(reply.timestamp)}</span>
                                           </div>
                                           {(isOwnReply || spriteId?.toLowerCase() === 'imbearkat') && (
                                             <button onClick={() => handleDeleteReply(post.id, reply.id)} className="text-slate-600 hover:text-red-400 p-0.5 transition-colors">
@@ -3651,7 +3824,7 @@ function MainApp() {
                               <button
                                 onClick={() => handleReplySubmit(post.id, post.authorId)}
                                 disabled={!replyText.trim() || isSubmittingReply}
-                                className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white px-4 py-2 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-wider transition-colors shrink-0"
+                                className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition-colors shrink-0"
                               >
                                 {isSubmittingReply ? "..." : "Send"}
                               </button>
@@ -3668,7 +3841,7 @@ function MainApp() {
               {rawFetchedCount >= postLimit && (
                 <button
                   onClick={() => setPostLimit(prev => prev + 20)}
-                  className="w-full py-3 mt-2 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 text-indigo-400 font-black uppercase tracking-wider rounded-xl transition-colors"
+                  className="w-full py-3 mt-2 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 text-indigo-400 font-semibold rounded-xl transition-colors"
                 >
                   Load Older Transmissions
                 </button>
@@ -3679,40 +3852,40 @@ function MainApp() {
         {/* --- FRIENDS TAB VIEW --- */}
         {currentView === 'friends' && (
           <div className="flex flex-col gap-4 animate-in fade-in duration-300">
-            <section className="bg-gradient-to-br from-indigo-900/40 to-blue-900/20 border-2 border-indigo-500/50 rounded-2xl p-5"><div className="flex items-center gap-3 mb-2"><Users className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-400" /><h2 className="text-xl sm:text-2xl font-black text-indigo-400 uppercase italic">Sprite Squad</h2></div></section>
-            <section className="bg-[#12141f] rounded-2xl border border-slate-800 p-4 flex flex-col gap-3">
-              <div className="flex items-center justify-between"><h3 className="text-sm font-black text-cyan-400 uppercase tracking-wider flex items-center gap-2"><Target className="w-4 h-4 sm:w-5 sm:h-5" /> Extraction Targets</h3><span className="text-[10px] sm:text-xs text-slate-500 font-bold uppercase">{extractionTargets.filter(Boolean).length} / {profileData.unlockedTargetSlot ? 4 : 3}</span></div>
+            <section className="bg-gradient-to-br from-indigo-900/40 to-blue-900/20 border border-indigo-500/50 rounded-2xl p-5"><div className="flex items-center gap-3 mb-2"><Users className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-400" /><h2 className="text-xl sm:text-2xl font-semibold text-indigo-400">Sprite Squad</h2></div></section>
+            <section className="bg-[#171a21] rounded-2xl border border-slate-800 p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-cyan-400 flex items-center gap-2"><Target className="w-4 h-4 sm:w-5 sm:h-5" /> Extraction Targets</h3><span className="text-[11px] sm:text-xs text-slate-500 font-medium">{extractionTargets.filter(Boolean).length} / {profileData.unlockedTargetSlot ? 4 : 3}</span></div>
               <div className="flex gap-2">{[0, 1, 2].concat(profileData.unlockedTargetSlot ? [3] : []).map(index => renderTargetSlot(extractionTargets[index], index))}</div>
             </section>
-            <section className="bg-[#12141f] rounded-2xl border border-slate-800 p-4">
+            <section className="bg-[#171a21] rounded-2xl border border-slate-800 p-4">
               {!showAddFriendInput ? (
-                <button onClick={() => setShowAddFriendInput(true)} className="w-full flex items-center justify-center gap-2 bg-indigo-900/40 hover:bg-indigo-900/60 border border-indigo-500/50 text-indigo-400 py-3 rounded-xl font-black uppercase tracking-wider transition-colors"><Plus className="w-5 h-5" /> Add Friend</button>
+                <button onClick={() => setShowAddFriendInput(true)} className="w-full flex items-center justify-center gap-2 bg-indigo-900/40 hover:bg-indigo-900/60 border border-indigo-500/50 text-indigo-400 py-3 rounded-xl font-semibold transition-colors"><Plus className="w-5 h-5" /> Add Friend</button>
               ) : (
                 <div className="animate-in fade-in zoom-in-95">
-                  <div className="flex items-center justify-between mb-3"><h3 className="text-sm font-black text-slate-400 uppercase tracking-wider">Add Friend</h3><button onClick={() => { setShowAddFriendInput(false); setFriendSearchQuery(''); setFriendSearchResult(null); setFriendSearchStatus(''); }} className="text-slate-500 hover:text-white"><X className="w-4 h-4" /></button></div>
-                  <div className="flex gap-2"><div className="relative flex-1"><Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 absolute left-3 top-3" /><input type="text" value={friendSearchQuery} onChange={(e) => setFriendSearchQuery(e.target.value)} placeholder="Search Sprite ID..." className={`w-full bg-black border-2 border-slate-800 rounded-xl pl-9 sm:pl-10 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-indigo-500`} /></div><button onClick={handleSearchFriend} className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 rounded-xl transition-colors"><Search className="w-5 h-5" /></button></div>
+                  <div className="flex items-center justify-between mb-3"><h3 className="text-sm font-semibold text-slate-400">Add Friend</h3><button onClick={() => { setShowAddFriendInput(false); setFriendSearchQuery(''); setFriendSearchResult(null); setFriendSearchStatus(''); }} className="text-slate-500 hover:text-white"><X className="w-4 h-4" /></button></div>
+                  <div className="flex gap-2"><div className="relative flex-1"><Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 absolute left-3 top-3" /><input type="text" value={friendSearchQuery} onChange={(e) => setFriendSearchQuery(e.target.value)} placeholder="Search Sprite ID..." className={`w-full bg-black border border-slate-800 rounded-xl pl-9 sm:pl-10 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-indigo-500`} /></div><button onClick={handleSearchFriend} className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 rounded-xl transition-colors"><Search className="w-5 h-5" /></button></div>
                   {friendSearchStatus === 'searching' && <p className="text-sm text-slate-400 mt-3">Searching...</p>}
-                  {friendSearchStatus === 'not-found' && <p className="text-sm text-red-400 mt-3 font-bold">Sprite ID not found.</p>}
-                  {friendSearchStatus === 'found' && friendSearchResult && (<div className="mt-4 p-3 bg-indigo-950/30 border border-indigo-500/30 rounded-xl flex justify-between items-center animate-in zoom-in-95"><span className="text-base sm:text-lg font-bold text-white">@{friendSearchResult.spriteId}</span><button onClick={handleSendFriendRequest} className="bg-indigo-500 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-white flex items-center gap-1 hover:bg-indigo-400"><UserPlus className="w-4 h-4" /> Request</button></div>)}
+                  {friendSearchStatus === 'not-found' && <p className="text-sm text-red-400 mt-3 font-medium">Sprite ID not found.</p>}
+                  {friendSearchStatus === 'found' && friendSearchResult && (<div className="mt-4 p-3 bg-indigo-950/30 border border-indigo-500/30 rounded-xl flex justify-between items-center animate-in zoom-in-95"><span className="text-base sm:text-lg font-medium text-white">@{friendSearchResult.spriteId}</span><button onClick={handleSendFriendRequest} className="bg-indigo-500 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-white flex items-center gap-1 hover:bg-indigo-400"><UserPlus className="w-4 h-4" /> Request</button></div>)}
                 </div>
               )}
             </section>
             {sentRequests.length > 0 && (
-              <section className="bg-slate-900/50 rounded-2xl border border-slate-800 p-4"><h3 className="text-sm font-black text-slate-400 uppercase tracking-wider mb-3">Sent Requests</h3>{sentRequests.map(req => (<div key={req.id} className="flex justify-between items-center bg-black/40 p-3 rounded-lg border border-slate-800 mb-2"><span className="text-sm sm:text-base font-bold text-slate-300 tracking-wider">To: @{req.receiverSpriteId}</span><button onClick={() => cancelFriendRequest(req.id)} className="bg-red-900/40 border border-red-800/50 px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-black uppercase text-red-400"><XCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline" /> Cancel</button></div>))}</section>
+              <section className="bg-slate-900/50 rounded-2xl border border-slate-800 p-4"><h3 className="text-sm font-semibold text-slate-400 mb-3">Sent Requests</h3>{sentRequests.map(req => (<div key={req.id} className="flex justify-between items-center bg-black/40 p-3 rounded-lg border border-slate-800 mb-2"><span className="text-sm sm:text-base font-medium text-slate-300">To: @{req.receiverSpriteId}</span><button onClick={() => cancelFriendRequest(req.id)} className="bg-red-900/40 border border-red-800/50 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-red-400"><XCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline" /> Cancel</button></div>))}</section>
             )}
             {pendingRequests.length > 0 && (
-              <section className="bg-indigo-950/20 rounded-2xl border border-indigo-500/30 p-4"><h3 className="text-sm font-black text-indigo-400 uppercase tracking-wider mb-3">Incoming Requests</h3>{pendingRequests.map(req => (<div key={req.id} className="flex justify-between items-center bg-black/40 p-3 rounded-lg border border-slate-800 mb-2"><span className="text-sm sm:text-base font-bold text-white tracking-wider">@{req.senderSpriteId}</span><button onClick={() => acceptFriendRequest(req)} className="bg-emerald-600 px-4 py-2 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white"><Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline" /> Accept</button></div>))}</section>
+              <section className="bg-indigo-950/20 rounded-2xl border border-indigo-500/30 p-4"><h3 className="text-sm font-semibold text-indigo-400 mb-3">Incoming Requests</h3>{pendingRequests.map(req => (<div key={req.id} className="flex justify-between items-center bg-black/40 p-3 rounded-lg border border-slate-800 mb-2"><span className="text-sm sm:text-base font-medium text-white">@{req.senderSpriteId}</span><button onClick={() => acceptFriendRequest(req)} className="bg-emerald-600 px-4 py-2 rounded-lg text-[11px] sm:text-xs font-semibold text-white"><Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline" /> Accept</button></div>))}</section>
             )}
-            <section className="bg-[#12141f] rounded-2xl border border-slate-800 p-4">
-              <div className="flex items-center justify-between mb-3"><h3 className="text-sm font-black text-slate-400 uppercase tracking-wider">Sprite Squad ({richFriends.length})</h3></div>
-              <div className="flex flex-col gap-2 mb-4"><div className="relative w-full"><Search className="w-4 h-4 text-indigo-500/70 absolute left-3 top-3" /><input type="text" placeholder="Search Squad..." value={squadSearchQuery} onChange={(e) => setSquadSearchQuery(e.target.value)} className={`w-full bg-black/50 border-2 border-slate-800 rounded-xl pl-9 pr-3 py-2 ${inputSizeClass} text-white focus:outline-none focus:border-indigo-500`} /></div></div>
+            <section className="bg-[#171a21] rounded-2xl border border-slate-800 p-4">
+              <div className="flex items-center justify-between mb-3"><h3 className="text-sm font-semibold text-slate-400">Sprite Squad ({richFriends.length})</h3></div>
+              <div className="flex flex-col gap-2 mb-4"><div className="relative w-full"><Search className="w-4 h-4 text-indigo-500/70 absolute left-3 top-3" /><input type="text" placeholder="Search Squad..." value={squadSearchQuery} onChange={(e) => setSquadSearchQuery(e.target.value)} className={`w-full bg-black/50 border border-slate-800 rounded-xl pl-9 pr-3 py-2 ${inputSizeClass} text-white focus:outline-none focus:border-indigo-500`} /></div></div>
               {filteredSquad.length === 0 ? (
-                <div className="text-center py-6"><Users className="w-10 h-10 sm:w-12 sm:h-12 text-slate-700 mx-auto mb-3" /><p className="text-sm text-slate-500 font-bold uppercase tracking-wider">No Squad Members Found</p></div>
+                <div className="text-center py-6"><Users className="w-10 h-10 sm:w-12 sm:h-12 text-slate-700 mx-auto mb-3" /><p className="text-sm text-slate-500 font-medium">No Squad Members Found</p></div>
               ) : (
                 <div className="flex flex-col gap-2">
                   {filteredSquad.map((friend, index) => {
                     const matchFound = isMutualMatch(friend);
-                    const cardClass = matchFound ? "bg-cyan-950/40 border-2 border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.5)]" : "bg-slate-900 border border-slate-800/80";
+                    const cardClass = matchFound ? "bg-cyan-950/40 border border-cyan-400" : "bg-slate-900 border border-slate-800/80";
                     const friendColCount = Math.round((friend.completionRate / 100) * totalPossibleStatic);
                     const friendMastCount = Math.round((friend.masteryRate / 100) * totalPossibleStatic);
                     const milestone = getUnlockedMilestone(friendColCount, friendMastCount, friend.unlockedMilestones);
@@ -3720,13 +3893,13 @@ function MainApp() {
                     return (
                       <div key={index} className={`p-3 rounded-xl flex items-center justify-between transition-all duration-300 ${cardClass}`}>
                         <div className="flex items-center gap-3">
-                          <div className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black ${matchFound ? 'bg-cyan-900/50 border-cyan-400 text-cyan-400' : 'bg-indigo-900/50 border-indigo-500/50 text-indigo-400'}`}>#{index + 1}</div>
+                          <div className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-semibold ${matchFound ? 'bg-cyan-900/50 border-cyan-400 text-cyan-400' : 'bg-indigo-900/50 border-indigo-500/50 text-indigo-400'}`}>#{index + 1}</div>
                           <div className="flex flex-col">
-                            <span className={`text-sm sm:text-base font-bold tracking-wider flex items-center gap-1 ${nameColor}`}>@{friend.spriteId || 'Unknown'}</span>
-                            {matchFound ? (<span className="text-[9px] sm:text-[10px] font-black text-cyan-400 font-mono tracking-widest mt-0.5 animate-pulse uppercase flex items-center gap-1"><Target className="w-3 h-3" /> Extraction Match</span>) : (<span className="text-[10px] sm:text-[11px] font-black text-indigo-400 font-mono tracking-widest">{friend.completionRate}% COMPLETE</span>)}
+                            <span className={`text-sm sm:text-base font-medium flex items-center gap-1 ${nameColor}`}>@{friend.spriteId || 'Unknown'}</span>
+                            {matchFound ? (<span className="text-[11px] sm:text-[11px] font-semibold text-cyan-400 tabular-nums mt-0.5 animate-pulse flex items-center gap-1"><Target className="w-3 h-3" /> Extraction Match</span>) : (<span className="text-[11px] sm:text-[11px] font-semibold text-indigo-400 tabular-nums">{friend.completionRate}% COMPLETE</span>)}
                           </div>
                         </div>
-                        <div className="flex items-center gap-2"><button onClick={() => inspectFriendLibrary(friend)} className={`text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border transition-colors ${matchFound ? 'bg-cyan-900/40 text-cyan-300 border-cyan-500/50' : 'bg-indigo-900/40 text-indigo-300 border-indigo-500/30'}`}>View</button><button onClick={() => setShowUnfriendConfirm(friend)} className="text-slate-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-red-950/30 transition-colors"><UserMinus className="w-4 h-4 sm:w-5 sm:h-5" /></button></div>
+                        <div className="flex items-center gap-2"><button onClick={() => inspectFriendLibrary(friend)} className={`text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors ${matchFound ? 'bg-cyan-900/40 text-cyan-300 border-cyan-500/50' : 'bg-indigo-900/40 text-indigo-300 border-indigo-500/30'}`}>View</button><button onClick={() => setShowUnfriendConfirm(friend)} className="text-slate-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-red-950/30 transition-colors"><UserMinus className="w-4 h-4 sm:w-5 sm:h-5" /></button></div>
                       </div>
                     );
                   })}
@@ -3739,39 +3912,39 @@ function MainApp() {
         {/* --- SUPPORT / DISCORD TAB VIEW --- */}
         {currentView === 'feedback' && (
           <section className="flex flex-col gap-4 animate-in fade-in duration-300 pt-2">
-            <div className="bg-[#12141f] border-2 border-emerald-500/40 rounded-2xl p-5 shadow-[0_0_20px_rgba(16,185,129,0.1)]">
-              <h3 className="text-xl sm:text-2xl font-black text-emerald-400 uppercase italic mb-2">Support & Feedback</h3>
+            <div className="bg-[#171a21] border border-emerald-500/40 rounded-2xl p-5">
+              <h3 className="text-xl sm:text-2xl font-semibold text-emerald-400 mb-2">Support & Feedback</h3>
               <p className="text-sm sm:text-base text-slate-400 mb-6">Found a bug or have a suggestion? Send a direct transmission to the developer.</p>
               <form onSubmit={handleFeedbackSubmit} className="flex flex-col gap-3">
-                <textarea value={feedbackText} onChange={(e) => setFeedbackText(e.target.value)} placeholder="Describe your issue or feedback..." className={`w-full bg-black/50 border-2 border-slate-800 rounded-xl p-3 text-sm sm:text-base text-white focus:outline-none focus:border-emerald-500 min-h-[120px] resize-y ${inputSizeClass}`} required />
-                <button type="submit" disabled={feedbackStatus === 'submitting'} className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:hover:bg-emerald-600 text-white font-black uppercase tracking-wider py-3 rounded-xl transition-colors">
+                <textarea value={feedbackText} onChange={(e) => setFeedbackText(e.target.value)} placeholder="Describe your issue or feedback..." className={`w-full bg-black/50 border border-slate-800 rounded-xl p-3 text-sm sm:text-base text-white focus:outline-none focus:border-emerald-500 min-h-[120px] resize-y ${inputSizeClass}`} required />
+                <button type="submit" disabled={feedbackStatus === 'submitting'} className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl transition-colors">
                   {feedbackStatus === 'submitting' ? 'Sending...' : feedbackStatus === 'success' ? <><CheckCircle className="w-5 h-5" /> Sent!</> : <><Mail className="w-5 h-5" /> Send Feedback</>}
                 </button>
               </form>
             </div>
 
             {/* --- DISCORD COMMUNITY CARD --- */}
-            <div className="bg-gradient-to-r from-indigo-900/40 via-blue-900/30 to-slate-900 border-2 border-indigo-500/50 rounded-2xl p-5 shadow-[0_0_20px_rgba(99,102,241,0.15)] flex flex-col items-center text-center">
+            <div className="bg-gradient-to-r from-indigo-900/40 via-blue-900/30 to-slate-900 border border-indigo-500/50 rounded-2xl p-5 flex flex-col items-center text-center">
               <div className="w-12 h-12 bg-indigo-950/80 rounded-full border border-indigo-400 flex items-center justify-center mb-3"><MessageSquare className="w-6 h-6 text-indigo-400" /></div>
-              <h4 className="text-lg font-black text-white uppercase italic mb-1 tracking-wider">Join The Discord Network</h4>
+              <h4 className="text-lg font-semibold text-white mb-1">Join The Discord Network</h4>
               <p className="text-sm text-slate-300 mb-5">Connect with other hunters, coordinate trades, and get live leak bot updates in our official Discord server.</p>
-              <a href="https://discord.gg/J3E3fGvEtw" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-black uppercase tracking-wider py-3 px-6 rounded-xl text-xs sm:text-sm transition-all shadow-lg w-full">Join Discord</a>
+              <a href="https://discord.gg/J3E3fGvEtw" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 px-6 rounded-xl text-xs sm:text-sm transition-all shadow-lg w-full">Join Discord</a>
             </div>
 
             {/* --- APPLE APP STORE CARD --- */}
-            <div className="bg-gradient-to-r from-sky-900/40 via-blue-900/30 to-slate-900 border-2 border-sky-500/50 rounded-2xl p-5 shadow-[0_0_20px_rgba(56,189,248,0.15)] flex flex-col items-center text-center">
+            <div className="bg-gradient-to-r from-sky-900/40 via-blue-900/30 to-slate-900 border border-sky-500/50 rounded-2xl p-5 flex flex-col items-center text-center">
               <div className="w-12 h-12 bg-sky-950/80 rounded-full border border-sky-400 flex items-center justify-center mb-3"><Smartphone className="w-6 h-6 text-sky-400" /></div>
-              <h4 className="text-lg font-black text-white uppercase italic mb-1 tracking-wider">Spritedex is on iOS!</h4>
+              <h4 className="text-lg font-semibold text-white mb-1">Spritedex is on iOS!</h4>
               <p className="text-sm text-slate-300 mb-5">Download the native iOS app directly on your iPhone or iPad.</p>
-              <a href="https://apps.apple.com/us/app/the-spritedex/id6801018921" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-500 text-white font-black uppercase tracking-wider py-3 px-6 rounded-xl text-xs sm:text-sm transition-all shadow-lg w-full">Download on the App Store</a>
+              <a href="https://apps.apple.com/us/app/the-spritedex/id6801018921" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-500 text-white font-semibold py-3 px-6 rounded-xl text-xs sm:text-sm transition-all shadow-lg w-full">Download on the App Store</a>
             </div>
 
             {/* --- GOOGLE PLAY STORE CARD --- */}
-            <div className="bg-gradient-to-r from-teal-900/40 via-emerald-900/30 to-slate-900 border-2 border-teal-500/50 rounded-2xl p-5 shadow-[0_0_20px_rgba(20,184,166,0.15)] flex flex-col items-center text-center">
+            <div className="bg-gradient-to-r from-teal-900/40 via-emerald-900/30 to-slate-900 border border-teal-500/50 rounded-2xl p-5 flex flex-col items-center text-center">
               <div className="w-12 h-12 bg-teal-950/80 rounded-full border border-teal-400 flex items-center justify-center mb-3"><Smartphone className="w-6 h-6 text-teal-400" /></div>
-              <h4 className="text-lg font-black text-white uppercase italic mb-1 tracking-wider">Spritedex is on Android!</h4>
+              <h4 className="text-lg font-semibold text-white mb-1">Spritedex is on Android!</h4>
               <p className="text-sm text-slate-300 mb-5">Take your collection on the go with the native Android app.</p>
-              <a href="https://play.google.com/store/apps/details?id=com.prosynctech.spritedex" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-black uppercase tracking-wider py-3 px-6 rounded-xl text-xs sm:text-sm transition-all shadow-lg w-full">Get it on Google Play</a>
+              <a href="https://play.google.com/store/apps/details?id=com.prosynctech.spritedex" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-semibold py-3 px-6 rounded-xl text-xs sm:text-sm transition-all shadow-lg w-full">Get it on Google Play</a>
             </div>
           </section>
         )}
@@ -3780,6 +3953,7 @@ function MainApp() {
       {/* --- HIDDEN COLLECTOR CARD POSTER FOR EXPORT --- */}
       {user && (() => {
         // Separate sprites by season
+        const c8Sprites = SPRITES_DATABASE.filter(s => s.season === 'C8S1');
         const msSprites = SPRITES_DATABASE.filter(s => s.season === 'C7MS');
         const s4Sprites = SPRITES_DATABASE.filter(s => s.season === 'C7S4');
         const s3Sprites = SPRITES_DATABASE.filter(s => s.season === 'C7S3');
@@ -3798,11 +3972,13 @@ function MainApp() {
           };
         };
 
+        const c8Stats = getStats(c8Sprites);
         const msStats = getStats(msSprites);
         const s4Stats = getStats(s4Sprites);
         const s3Stats = getStats(s3Sprites);
 
         // Check if the user actually owns anything in these seasons to prevent empty sections
+        const hasC8 = c8Sprites.some(s => variantsList.some(v => collection[s.id]?.[v]));
         const hasMS = msSprites.some(s => variantsList.some(v => collection[s.id]?.[v]));
         const hasS4 = s4Sprites.some(s => variantsList.some(v => collection[s.id]?.[v]));
         const hasS3 = s3Sprites.some(s => variantsList.some(v => collection[s.id]?.[v]));
@@ -3813,16 +3989,16 @@ function MainApp() {
               const ownedVariants = sprite.variants.filter(v => collection[sprite.id]?.[v]);
               const displayVariant = ownedVariants.includes('base') ? 'base' : ownedVariants[0];
               return (
-                <div key={sprite.id} className="bg-[#151722] border-2 border-slate-800 rounded-2xl p-4 flex flex-col items-center text-center shadow-lg">
+                <div key={sprite.id} className="bg-[#171a21] border border-slate-800 rounded-2xl p-4 flex flex-col items-center text-center shadow-lg">
                   <div className="w-20 h-20 bg-slate-900 rounded-xl p-2 border border-slate-700/50 flex items-center justify-center mb-3 shadow-inner">
                     <img src={sprite.images[displayVariant]} className="w-full h-full object-contain drop-shadow-md" alt="" />
                   </div>
-                  <span className="text-sm font-black text-white uppercase italic truncate w-full mb-3">{sprite.name}</span>
+                  <span className="text-sm font-semibold text-white truncate w-full mb-3">{sprite.name}</span>
                   <div className="flex flex-wrap justify-center gap-1.5">
                     {ownedVariants.map(v => (
                       <div key={v} className={`w-4 h-4 rounded-full border border-slate-900 shadow-sm relative ${VARIANT_INFO[v]?.bgColor}`}>
                         {mastery[sprite.id]?.[v] && (
-                          <Crown className="w-3 h-3 text-yellow-400 absolute -top-1.5 -left-1 drop-shadow-[0_0_2px_rgba(255,215,0,0.8)]" />
+                          <Crown className="w-3 h-3 text-yellow-400 absolute -top-1.5 -left-1" />
                         )}
                       </div>
                     ))}
@@ -3845,7 +4021,21 @@ function MainApp() {
                 </div>
               </div>
 
-              {/* Chapter 7 : MS Section (current season) */}
+              {/* Chapter 8 : Season 1 Section (current season) */}
+              {hasC8 && (
+                <div className={hasMS || hasS4 || hasS3 ? "mb-10" : "mb-4"}>
+                  <div className="flex justify-between items-end border-b border-slate-700/50 pb-2 mb-6">
+                    <h3 className="text-2xl font-black text-emerald-400 italic">CHAPTER 8 : SEASON 1</h3>
+                    <div className="text-right">
+                      <span className="text-2xl font-black text-white font-mono block mb-0.5">{c8Stats.percentage}% COMPLETE</span>
+                      <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{c8Stats.collected} / {c8Stats.possible} SECURED</span>
+                    </div>
+                  </div>
+                  {renderGrid(c8Sprites)}
+                </div>
+              )}
+
+              {/* Chapter 7 : MS Section */}
               {hasMS && (
                 <div className={hasS4 || hasS3 ? "mb-10" : "mb-4"}>
                   <div className="flex justify-between items-end border-b border-slate-700/50 pb-2 mb-6">
@@ -3901,32 +4091,26 @@ function MainApp() {
       )}
 
       {/* --- BOTTOM NAVIGATION BAR --- */}
-      <nav className="fixed bottom-4 left-0 right-0 z-50 flex justify-center px-4">
-        <div className="bg-[#0e1017]/95 backdrop-blur-md border border-slate-800 rounded-2xl w-full max-w-md px-1 py-2 flex justify-between shadow-2xl">
-          <button onClick={() => { setCurrentView('sprites'); setActiveViewingFriend(null); playBeep(440, 'sine', 0.05); }} className={`flex-1 flex flex-col items-center gap-1 py-1 transition-colors ${currentView === 'sprites' && !activeViewingFriend ? 'text-cyan-400' : 'text-slate-600'}`}>
-            <List className="w-5 h-5" /><span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">Sprites</span>
-          </button>
-          <button onClick={() => { setCurrentView('mastery'); setActiveViewingFriend(null); playBeep(523, 'sine', 0.05); }} className={`flex-1 flex flex-col items-center gap-1 py-1 transition-colors ${currentView === 'mastery' && !activeViewingFriend ? 'text-yellow-400' : 'text-slate-600'}`}>
-            <Crown className="w-5 h-5" /><span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">Mastery</span>
-          </button>
-          <button onClick={() => { setCurrentView('comms'); setActiveViewingFriend(null); playBeep(587, 'sine', 0.05); if (hasUnreadReplies) clearUnreadReplies(); }} className={`flex-1 flex flex-col items-center gap-1 py-1 transition-colors relative ${currentView === 'comms' && !activeViewingFriend ? 'text-indigo-400' : 'text-slate-600'}`}>
-            <Radio className="w-5 h-5" />
-            {hasUnreadReplies && <div className="absolute top-1 right-[25%] sm:right-[35%] w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-[#0e1017] animate-pulse"></div>}
-            <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">Comms</span>
-          </button>
-          <button onClick={() => { setCurrentView('friends'); setActiveViewingFriend(null); playBeep(659, 'sine', 0.05); }} className={`flex-1 flex flex-col items-center gap-1 py-1 transition-colors ${(currentView === 'friends' || activeViewingFriend) ? 'text-blue-400' : 'text-slate-600'}`}>
-            <Users className="w-5 h-5" /><span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">Squad</span>
-          </button>
-          {isPetEnabledFor(user?.uid) && (
-            <button onClick={() => { setCurrentView('pet'); setActiveViewingFriend(null); playBeep(720, 'sine', 0.05); }} className={`flex-1 flex flex-col items-center gap-1 py-1 transition-colors relative ${currentView === 'pet' && !activeViewingFriend ? 'text-pink-400' : 'text-slate-600'}`}>
-              <PawPrint className="w-5 h-5" />
-              <PetAttentionDot uid={user.uid} />
-              <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">Pet</span>
-            </button>
-          )}
-          <button onClick={() => { setCurrentView('feedback'); setActiveViewingFriend(null); playBeep(784, 'sine', 0.05); }} className={`flex-1 flex flex-col items-center gap-1 py-1 transition-colors ${currentView === 'feedback' && !activeViewingFriend ? 'text-emerald-400' : 'text-slate-600'}`}>
-            <MessageSquare className="w-5 h-5" /><span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider">Support</span>
-          </button>
+      <nav className={`fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 pt-2 ${Capacitor.getPlatform() === 'ios' ? 'pb-7' : 'pb-2'}`}>
+        <div className="max-w-md mx-auto flex">
+          {[
+            { view: 'sprites', name: 'Sprites', Icon: List, tone: 440 },
+            { view: 'mastery', name: 'Mastery', Icon: Crown, tone: 523 },
+            { view: 'comms', name: 'Comms', Icon: Radio, tone: 587 },
+            { view: 'friends', name: 'Squad', Icon: Users, tone: 659 },
+            ...(isPetEnabledFor(user?.uid) ? [{ view: 'pet', name: 'Pet', Icon: PawPrint, tone: 720 }] : []),
+          ].map(({ view, name, Icon, tone }) => {
+            // A friend's collection is part of the Squad tab.
+            const active = activeViewingFriend ? view === 'friends' : currentView === view;
+            return (
+              <button key={view} onClick={() => { setShowMoreMenu(false); setCurrentView(view); setActiveViewingFriend(null); playBeep(tone, 'sine', 0.05); if (view === 'comms' && hasUnreadReplies) clearUnreadReplies(); }} className={`flex-1 flex flex-col items-center gap-1 py-1 relative transition-colors ${active ? 'text-cyan-400' : 'text-slate-500'}`}>
+                <Icon className="w-5 h-5" />
+                {view === 'comms' && hasUnreadReplies && <span className="absolute top-0.5 right-[28%] w-2 h-2 bg-red-500 rounded-full animate-pulse" />}
+                {view === 'pet' && <PetAttentionDot uid={user.uid} />}
+                <span className="text-[11px] font-medium">{name}</span>
+              </button>
+            );
+          })}
         </div>
       </nav>
     </div>

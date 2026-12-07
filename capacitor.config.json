@@ -3,6 +3,11 @@
   "appName": "Spritedex",
   "webDir": "dist",
   "bundledWebRuntime": false,
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  },
   "server": {
     "iosScheme": "https",
     "androidScheme": "https"

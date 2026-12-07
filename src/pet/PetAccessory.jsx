@@ -161,7 +161,7 @@ function Orbit({ still = false }) {
     <div className={`absolute inset-0 ${still ? '' : 'animate-[petorbit_7s_linear_infinite] motion-reduce:animate-none'}`}>
       {colors.map((fill, i) => (
         <div key={fill} className="absolute inset-0" style={{ transform: `rotate(${i * 120}deg)` }}>
-          <svg viewBox="-10 -10 20 20" className="absolute left-1/2 top-[3%] h-[14%] w-[14%] -translate-x-1/2 drop-shadow-[0_0_5px_rgba(255,255,255,0.7)]">
+          <svg viewBox="-10 -10 20 20" className="absolute left-1/2 top-[3%] h-[14%] w-[14%] -translate-x-1/2">
             <path d={STAR} fill={fill} />
           </svg>
         </div>

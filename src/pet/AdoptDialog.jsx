@@ -52,21 +52,21 @@ export default function AdoptDialog({ sprite, variantLabel, image, name, onNameC
         aria-labelledby={titleId}
         onClick={(event) => event.stopPropagation()}
         onSubmit={submit}
-        className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-pink-400/40 bg-[#12141f] p-5 shadow-2xl outline-none"
+        className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-pink-400/40 bg-[#12141f] p-5 shadow-2xl outline-none"
       >
         <div className="flex items-center gap-3">
           <div className="w-16 h-16 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-center shrink-0">
             {image ? <img src={image} alt="" className="w-14 h-14 object-contain" /> : <PawPrint className="w-8 h-8 text-slate-600" />}
           </div>
           <div className="min-w-0">
-            <h3 id={titleId} className="text-lg font-black uppercase italic leading-tight text-pink-300 line-clamp-2 break-words">Adopt {sprite?.name || 'this Sprite'}?</h3>
-            <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">{variantLabel}</p>
+            <h3 id={titleId} className="text-lg font-semibold leading-tight text-pink-300 line-clamp-2 break-words">Adopt {sprite?.name || 'this Sprite'}?</h3>
+            <p className="text-[11px] tabular-nums text-slate-400">{variantLabel}</p>
           </div>
         </div>
 
-        <label htmlFor={inputId} className="mt-4 mb-1.5 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-slate-300">
+        <label htmlFor={inputId} className="mt-4 mb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-300">
           <span>Name it (optional)</span>
-          <span className="font-mono text-slate-500">{Array.from(name).length}/{NICKNAME_MAX}</span>
+          <span className="tabular-nums text-slate-500">{Array.from(name).length}/{NICKNAME_MAX}</span>
         </label>
         <input
           id={inputId}
@@ -80,10 +80,10 @@ export default function AdoptDialog({ sprite, variantLabel, image, name, onNameC
           spellCheck={false}
           enterKeyHint="done"
           aria-describedby={warningId}
-          className="w-full rounded-xl border-2 border-slate-700 bg-black/40 px-3 py-2.5 text-sm font-bold text-white placeholder:text-slate-600 outline-none focus:border-pink-400/70"
+          className="w-full rounded-xl border border-slate-700 bg-black/40 px-3 py-2.5 text-sm font-medium text-white placeholder:text-slate-600 outline-none focus:border-pink-400/70"
         />
 
-        <div id={warningId} className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2.5 text-[11px] font-bold leading-snug text-amber-300">
+        <div id={warningId} className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2.5 text-[11px] font-medium leading-snug text-amber-300">
           <TriangleAlert className="w-4 h-4 shrink-0 mt-px" />
           <span>A name is permanent. You can only choose it now. It can not be changed or added later.</span>
         </div>
@@ -95,14 +95,14 @@ export default function AdoptDialog({ sprite, variantLabel, image, name, onNameC
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-3 rounded-2xl border-2 border-slate-700 bg-slate-900/60 text-xs font-black uppercase tracking-wider text-slate-300 hover:bg-slate-800 transition-colors"
+            className="px-4 py-3 rounded-2xl border border-slate-700 bg-slate-900/60 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition-colors"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={busy}
-            className="flex-1 min-w-0 px-3 py-3 rounded-2xl bg-pink-600 hover:bg-pink-500 disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider transition-colors"
+            className="flex-1 min-w-0 px-3 py-3 rounded-2xl bg-pink-600 hover:bg-pink-500 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
           >
             <span className="block truncate">{clean ? `Adopt as "${clean}"` : 'Adopt without a name'}</span>
           </button>
