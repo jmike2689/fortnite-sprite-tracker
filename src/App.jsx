@@ -646,7 +646,7 @@ const SPRITES_DATABASE = [
 
 const PATCH_NOTES = [
   {
-    version: "v3.2.0",
+    version: "v4.0.0",
     date: "12/06/2026",
     title: "Chapter 8: Season 1 and a Fresh New Look",
     changes: [
