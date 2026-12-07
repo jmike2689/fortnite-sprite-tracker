@@ -22,6 +22,7 @@ import PetView, { PetAttentionDot, PetReminderSync } from './pet/PetView';
 import { isPetEnabledFor } from './pet/petLogic';
 import PetClosetShop from './pet/PetClosetShop';
 import PetBadgeCard from './pet/PetBadgeCard';
+import PetLeaderboard from './pet/PetLeaderboard';
 import { statusChips, statusForTab, showDot, cardVariant, emptyListMessage } from './spriteList';
 import { TITLES, titleById, STREAK_SHIELD, nextStreak } from './shop';
 
@@ -657,6 +658,8 @@ const PATCH_NOTES = [
       "A fresh new look: cleaner screens, easier-to-read text and a simpler top bar. News, Support and Settings are now under the ··· button, and Reset collection moved into Settings.",
       "Titles: Buy one in the Black Market to show under your name and next to your Comms posts.",
       "🛡️ Streak Shield: Miss a Daily Radar day and keep your streak. Hold up to 2.",
+      "Squad Pet Leaderboard: See whose pet has lived longest, on your Squad tab and on every profile.",
+      "Comms has a new Squad tab with just your friends' posts.",
       "❄️ Frostfall: A new limited aura in the Black Market for December only. 2,500 Fragments.",
       "Fixed a bug with profile editing and Black Market auras."
     ]
@@ -1278,17 +1281,21 @@ function MainApp() {
   useEffect(() => {
     if (!user || currentView !== 'comms') return;
     // The limit is now dynamic based on the postLimit state
-    const q = query(firestoreCollection(db, 'comms_posts'), orderBy('timestamp', 'desc'), limit(postLimit));
+    // Squad is picked out of the newest posts, so it looks further back than the other tabs.
+    const fetchLimit = commsFilter === 'squad' ? Math.max(postLimit, 100) : postLimit;
+    const squadUids = new Set(friendsList.map((f) => f.uid || f));
+    const q = query(firestoreCollection(db, 'comms_posts'), orderBy('timestamp', 'desc'), limit(fetchLimit));
     const unsubComms = onSnapshot(q, snap => {
       setRawFetchedCount(snap.docs.length); // Track the raw database count
       const allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       let filteredPosts = allPosts;
       if (commsFilter === 'mine') filteredPosts = allPosts.filter(p => p.authorId === user.uid);
+      else if (commsFilter === 'squad') filteredPosts = allPosts.filter(p => squadUids.has(p.authorId));
       else filteredPosts = allPosts.filter(p => p.type === commsFilter);
       setCommsPosts(filteredPosts.filter(post => (post.reports || 0) < 3 || post.authorId === user.uid));
     });
     return () => unsubComms();
-  }, [user, currentView, commsFilter, postLimit]); // Added postLimit to dependency array
+  }, [user, currentView, commsFilter, postLimit, friendsList]); // Added postLimit to dependency array
 
   // --- LISTEN TO REPLIES FOR THE CURRENTLY EXPANDED THREAD ---
   useEffect(() => {
@@ -1813,7 +1820,8 @@ function MainApp() {
           uid: friendObj.uid,
           spriteId: friendObj.spriteId, completionRate: cRate, masteryRate: mRate, sprites: data.sprites || {}, mastery: data.mastery || {},
           extractionTargets: data.extractionTargets || [], profile: data.profile || { bio: '', epicName: '', twitchName: '', tiktokName: '', youtubeName: '', kickName: '', trophies: [null, null, null, null, null], activeAura: null }, creationTime: data.creationTime || null,
-          unlockedMilestones: data.unlockedMilestones || [], reputationVouches: data.reputationVouches || []
+          unlockedMilestones: data.unlockedMilestones || [], reputationVouches: data.reputationVouches || [],
+          friends: data.friends || []
         });
         setFSearchQuery(''); setFRarityFilter('All'); setFVariantFilter('All'); setFStatusFilter('All'); setFSortBy('A-Z'); setFSeasonFilter('All'); setShowFFilters(false);
       }
@@ -2518,6 +2526,13 @@ function MainApp() {
                 {[0, 1, 2, 3].concat(profData.unlockedTrophySlot ? [4] : []).map(index => renderTrophySlot(profData.trophies?.[index], index, isSelf, isEditing, userMastery))}
               </div>
             </div>
+
+            {/* --- SQUAD PET LEADERBOARD --- */}
+            {!isEditing && (
+              <div className="mt-5 empty:hidden">
+                <PetLeaderboard viewerUid={user?.uid} ownerUid={uid} ownerName={id} friends={isSelf ? friendsList : activeViewingFriend?.friends} blocked={blockedUsers} spritesDatabase={SPRITES_DATABASE} />
+              </div>
+            )}
 
             {/* --- VOUCH BUTTON --- */}
             {!isSelf && uid && (
@@ -3623,6 +3638,7 @@ function MainApp() {
               <div className="flex bg-[#171a21] rounded-xl border border-slate-800 p-1">
                 <button onClick={() => setCommsFilter('general')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors ${commsFilter === 'general' ? 'bg-indigo-900/40 text-indigo-400 border border-indigo-500/30 shadow-[0_0_14px_rgba(129,140,248,0.22)]' : 'text-slate-500 hover:text-slate-300'}`}>General</button>
                 <button onClick={() => setCommsFilter('trade')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors ${commsFilter === 'trade' ? 'bg-cyan-900/40 text-cyan-400 border border-cyan-500/30 shadow-[0_0_14px_rgba(34,211,238,0.22)]' : 'text-slate-500 hover:text-slate-300'}`}>Trades</button>
+                <button onClick={() => setCommsFilter('squad')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors ${commsFilter === 'squad' ? 'bg-blue-900/40 text-blue-300 border border-blue-400/40 shadow-[0_0_14px_rgba(96,165,250,0.25)]' : 'text-slate-500 hover:text-slate-300'}`}>Squad</button>
                 <button onClick={() => setCommsFilter('mine')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors relative ${commsFilter === 'mine' ? 'bg-purple-900/40 text-purple-400 border border-purple-500/30 shadow-[0_0_14px_rgba(192,132,252,0.22)]' : 'text-slate-500 hover:text-slate-300'}`}>
                   My Posts
                   {hasUnreadReplies && <div className="absolute top-1.5 right-2 sm:right-6 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse border border-[#171a21]"></div>}
@@ -3648,7 +3664,7 @@ function MainApp() {
                 <div className="text-center p-8 bg-[#171a21] rounded-2xl border border-slate-800 mt-4">
                   <Radio className="w-12 h-12 text-slate-700 mx-auto mb-4" />
                   <p className="text-sm text-slate-400 font-medium">
-                    {showPerfectOnly ? "No perfect matches right now." : "No transmissions found."}
+                    {commsFilter === 'squad' ? "Nothing from your Squad right now." : showPerfectOnly && commsFilter === 'trade' ? "No perfect matches right now." : "No transmissions found."}
                   </p>
                 </div>
               ) : (
@@ -3857,7 +3873,7 @@ function MainApp() {
               )}
 
               {/* Only show Load More if the raw database query hit the limit */}
-              {rawFetchedCount >= postLimit && (
+              {rawFetchedCount >= (commsFilter === 'squad' ? Math.max(postLimit, 100) : postLimit) && (
                 <button
                   onClick={() => setPostLimit(prev => prev + 20)}
                   className="w-full py-3 mt-2 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 shadow-[0_0_14px_rgba(129,140,248,0.22)] text-indigo-400 font-semibold rounded-xl transition-colors"
@@ -3876,6 +3892,7 @@ function MainApp() {
               <div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-cyan-400 flex items-center gap-2"><Target className="w-4 h-4 sm:w-5 sm:h-5" /> Extraction Targets</h3><span className="text-[11px] sm:text-xs text-slate-500 font-medium">{extractionTargets.filter(Boolean).length} / {profileData.unlockedTargetSlot ? 4 : 3}</span></div>
               <div className="flex gap-2">{[0, 1, 2].concat(profileData.unlockedTargetSlot ? [3] : []).map(index => renderTargetSlot(extractionTargets[index], index))}</div>
             </section>
+            <PetLeaderboard viewerUid={user?.uid} ownerUid={user?.uid} ownerName={spriteId} friends={friendsList} blocked={blockedUsers} spritesDatabase={SPRITES_DATABASE} emptyText="Nobody in your Squad has raised a pet yet. Adopt one from the Pet tab to take first place." />
             <section className="bg-[#171a21] rounded-2xl border border-slate-800 p-4">
               {!showAddFriendInput ? (
                 <button onClick={() => setShowAddFriendInput(true)} className="w-full flex items-center justify-center gap-2 bg-indigo-900/40 hover:bg-indigo-900/60 border border-indigo-500/50 shadow-[0_0_14px_rgba(129,140,248,0.22)] text-indigo-400 py-3 rounded-xl font-semibold transition-colors"><Plus className="w-5 h-5" /> Add Friend</button>

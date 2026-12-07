@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { doc, onSnapshot, setDoc, updateDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { doc, getDoc, onSnapshot, setDoc, updateDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { db } from '../firebase';
 import { SERVER, NEEDS, newPetFields } from './petLogic';
 import { cleanNickname } from './petName';
@@ -88,6 +88,19 @@ export function usePetBadge(uid) {
 
   if (!uid || state.uid !== uid) return NO_BADGE;
   return { badge: state.badge };
+}
+
+// Several players' public badges at once, as uid -> badge. One that can't be read is simply missing.
+export async function loadPetBadges(uids) {
+  const entries = await Promise.all(uids.map(async (uid) => {
+    try {
+      const snap = await getDoc(doc(db, 'petBadges', uid));
+      return snap.exists() ? [uid, normalizeBadge(snap.data())] : null;
+    } catch {
+      return null;
+    }
+  }));
+  return Object.fromEntries(entries.filter(Boolean));
 }
 
 // `nickname` is the one chance to name the Sprite: the rules refuse any later change or addition.
