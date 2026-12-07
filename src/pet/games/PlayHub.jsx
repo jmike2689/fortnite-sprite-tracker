@@ -105,7 +105,7 @@ export default function PlayHub({ pet, sprite, image, spritesDatabase, collectio
   return (
     <div className="fixed inset-0 z-[90] overflow-y-auto bg-[#0b0c10]/95 backdrop-blur-sm">
       <style>{GAME_STYLES}</style>
-      <div className={`max-w-md mx-auto px-4 pb-10 ${Capacitor.getPlatform() === 'ios' ? 'pt-14' : 'pt-6'}`}>{body}</div>
+      <div className={`max-w-md mx-auto px-4 pb-10 ${Capacitor.getPlatform() === 'ios' ? 'pt-[var(--top-space)]' : 'pt-6'}`}>{body}</div>
     </div>
   );
 }

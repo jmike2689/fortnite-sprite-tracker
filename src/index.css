@@ -12,6 +12,15 @@
   --color-slate-950: #0f1115;
 }
 
+/* Room above the top bar. In the iPhone app that means clearing the status bar and Dynamic Island: whatever the phone
+   reports, and never less than 3.5rem in case it reports nothing. */
+:root {
+  --top-space: 0.75rem;
+}
+:root.ios-app {
+  --top-space: calc(max(env(safe-area-inset-top, 0px), 3.5rem) + 0.75rem);
+}
+
 body {
   background-color: #0f1115;
   color: #ffffff;

@@ -3159,7 +3159,7 @@ function MainApp() {
 
       {/* --- TRANSMISSION SPLASH SCREEN --- */}
       {showTransmission && (
-        <div className={`fixed inset-0 z-[60] flex items-center justify-center ${isIOS ? 'px-4 pb-4 pt-14' : 'p-4'} bg-black/90 backdrop-blur-md animate-in fade-in duration-300`}>
+        <div className={`fixed inset-0 z-[60] flex items-center justify-center ${isIOS ? 'px-4 pb-4 pt-[var(--top-space)]' : 'p-4'} bg-black/90 backdrop-blur-md animate-in fade-in duration-300`}>
           <div className="bg-[#171a21] border border-cyan-500 shadow-[0_0_14px_rgba(34,211,238,0.22)] rounded-2xl max-w-sm w-full max-h-full relative overflow-hidden flex flex-col">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-pulse"></div>
             <header className="p-5 border-b border-cyan-900/50 flex flex-col items-center text-center shrink-0">
@@ -3238,7 +3238,7 @@ function MainApp() {
       {/* --- READ-ONLY FRIEND COLLECTION INSPECTOR --- */}
       {activeViewingFriend && (
         <div className="fixed inset-0 z-50 bg-[#0f1115] flex flex-col animate-in slide-in-from-bottom duration-300 overflow-y-auto pb-12">
-          <header className={`bg-[#13151b]/95 backdrop-blur-md border-b border-indigo-500 px-4 pb-4 ${Capacitor.getPlatform() === 'ios' ? 'pt-14' : 'pt-4'} sticky top-0 z-50 flex justify-between items-center`}>
+          <header className={`bg-[#13151b]/95 backdrop-blur-md border-b border-indigo-500 px-4 pb-4 pt-[calc(var(--top-space)+0.25rem)] sticky top-0 z-50 flex justify-between items-center`}>
             <h2 className="text-xl sm:text-2xl font-semibold text-white flex items-center gap-2"><UserIcon className="w-5 h-5 text-indigo-400" /> Profile</h2>
             <button onClick={() => setActiveViewingFriend(null)} className="flex items-center gap-1 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"><X className="w-4 h-4" /> Close</button>
           </header>
@@ -3384,7 +3384,7 @@ function MainApp() {
       )}
 
       {/* --- HEADER --- */}
-      <header className={`sticky top-0 z-50 bg-slate-950/85 backdrop-blur-md px-4 pb-3 ${Capacitor.getPlatform() === 'ios' ? 'pt-14' : 'pt-3'}`}>
+      <header className={`sticky top-0 z-50 bg-slate-950/85 backdrop-blur-md px-4 pb-3 pt-[var(--top-space)]`}>
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-cyan-400 via-violet-500 to-pink-500 shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
         <div className="max-w-md mx-auto flex items-center justify-between gap-3">
           <div className="min-w-0">
@@ -3479,7 +3479,7 @@ function MainApp() {
               const rate = isMasteryView ? masteryRate : completionRate;
               const done = isMasteryView ? totalMastered : totalCollected;
               return (
-                <section className={`sticky ${Capacitor.getPlatform() === 'ios' ? 'top-[108px]' : 'top-[64px]'} z-40 bg-slate-900/95 backdrop-blur-md rounded-2xl px-4 py-3.5 border ${isMasteryView ? 'border-yellow-400/40 shadow-[0_0_18px_rgba(250,204,21,0.2)]' : 'border-cyan-400/40 shadow-[0_0_18px_rgba(34,211,238,0.2)]'}`}>
+                <section className={`sticky top-[calc(var(--top-space)+58px)] z-40 bg-slate-900/95 backdrop-blur-md rounded-2xl px-4 py-3.5 border ${isMasteryView ? 'border-yellow-400/40 shadow-[0_0_18px_rgba(250,204,21,0.2)]' : 'border-cyan-400/40 shadow-[0_0_18px_rgba(34,211,238,0.2)]'}`}>
                   <div className="flex items-baseline justify-between gap-3">
                     <span className={`text-3xl font-bold tabular-nums ${isMasteryView ? 'text-yellow-300 drop-shadow-[0_0_10px_rgba(250,204,21,0.7)]' : 'text-cyan-300 drop-shadow-[0_0_10px_rgba(34,211,238,0.7)]'}`}>{rate}%</span>
                     <span className="text-sm text-slate-400 flex items-center gap-1.5">

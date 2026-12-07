@@ -3,6 +3,9 @@
   "appName": "Spritedex",
   "webDir": "dist",
   "bundledWebRuntime": false,
+  "ios": {
+    "backgroundColor": "#0f1115"
+  },
   "plugins": {
     "SystemBars": {
       "style": "DARK"
