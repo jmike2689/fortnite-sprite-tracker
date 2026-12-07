@@ -1001,7 +1001,23 @@ const RARITY_COLORS = { Mythic: "bg-yellow-400 text-black border-yellow-300 font
 const RARITY_BG_GRADIENTS = { Mythic: "from-yellow-400 via-yellow-600 to-amber-950", Legendary: "from-orange-500 via-orange-700 to-amber-950", Epic: "from-purple-600 via-purple-800 to-slate-950", Rare: "from-blue-500 via-blue-700 to-slate-950", Unknown: "from-slate-600 via-slate-800 to-slate-950" };
 const RARITY_TEXT = { Mythic: "text-yellow-400", Legendary: "text-orange-400", Epic: "text-purple-400", Rare: "text-blue-400", Unknown: "text-slate-400" };
 // Filter chips: one look everywhere, filled when picked.
-const chipClass = (on) => `px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ${on ? 'bg-cyan-400 border-cyan-400 text-slate-950' : 'border-slate-700 text-slate-300 hover:border-slate-500'}`;
+const chipClass = (on) => `px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ${on ? 'bg-cyan-400 border-cyan-300 text-slate-950 shadow-[0_0_12px_rgba(34,211,238,0.6)]' : 'border-slate-700 text-slate-300 hover:border-cyan-400/60'}`;
+// Each rarity's neon: the card's edge and wash, and the frame round the picture (which lights up once you own one).
+const RARITY_NEON = {
+  Mythic: { card: 'border-yellow-400/35 from-yellow-400/15', frame: 'border-yellow-400/60 bg-yellow-400/10', lit: 'shadow-[0_0_18px_rgba(250,204,21,0.55)]' },
+  Legendary: { card: 'border-orange-400/35 from-orange-500/15', frame: 'border-orange-400/60 bg-orange-500/10', lit: 'shadow-[0_0_18px_rgba(251,146,60,0.55)]' },
+  Epic: { card: 'border-purple-400/35 from-purple-500/15', frame: 'border-purple-400/60 bg-purple-500/10', lit: 'shadow-[0_0_18px_rgba(192,132,252,0.55)]' },
+  Rare: { card: 'border-blue-400/35 from-blue-500/15', frame: 'border-blue-400/60 bg-blue-500/10', lit: 'shadow-[0_0_18px_rgba(96,165,250,0.55)]' },
+  Unknown: { card: 'border-slate-600/50 from-slate-500/10', frame: 'border-slate-500/60 bg-slate-500/10', lit: '' },
+};
+// One variant's circle. Collected glows in the variant's colour, still-missing keeps a faint ring of it.
+const dotClass = ({ variant, locked, mastered, collected, held }) => {
+  const info = VARIANT_INFO[variant];
+  if (locked) return 'bg-slate-950/80 border-slate-800/60 opacity-60';
+  if (mastered) return 'bg-yellow-900/40 border-yellow-400 shadow-[0_0_12px_rgba(250,204,21,0.7)]';
+  if (collected) return `bg-slate-900 ${info?.borderColor} ${info?.color} shadow-[0_0_10px_currentColor]`;
+  return `bg-slate-950 ${info?.borderColor} ${held ? '' : 'opacity-40'}`;
+};
 const RARITY_WEIGHT = { Mythic: 4, Legendary: 3, Epic: 2, Rare: 1, Unknown: 0 };
 
 const timeAgo = (timestamp) => {
@@ -2128,7 +2144,7 @@ function MainApp() {
     const sprite = SPRITES_DATABASE.find(s => s.id === targetKey.split('_')[0]);
     const v = targetKey.split('_')[1];
     return (
-      <div key={index} className="flex-1 h-12 border border-cyan-500/50 rounded-xl bg-cyan-950/30 relative flex flex-col items-center justify-center overflow-hidden">
+      <div key={index} className="flex-1 h-12 border border-cyan-500/50 shadow-[0_0_14px_rgba(34,211,238,0.22)] rounded-xl bg-cyan-950/30 relative flex flex-col items-center justify-center overflow-hidden">
         <button onClick={(e) => handleRemoveTarget(index, e)} className="absolute top-0.5 right-0.5 bg-black/80 rounded-full p-0.5 text-slate-400 hover:text-white z-20"><X className="w-2.5 h-2.5" /></button>
         <img src={sprite?.images[v]} className="w-6 h-6 object-contain z-10" alt="" />
         <span className={`text-[10px] sm:text-[10px] font-semibold mt-0.5 z-10 ${VARIANT_INFO[v]?.color}`}>{label(v)}</span>
@@ -2146,7 +2162,7 @@ function MainApp() {
     const isMastered = userMasteryData[spriteId]?.[v];
 
     return (
-      <div key={index} className={`flex-1 aspect-square border ${isMastered ? 'border-yellow-500 bg-yellow-950/20' : 'border-slate-700 bg-slate-900/50'} rounded-xl relative flex flex-col items-center justify-center overflow-hidden`}>
+      <div key={index} className={`flex-1 aspect-square border ${isMastered ? 'border-yellow-500 shadow-[0_0_14px_rgba(250,204,21,0.22)] bg-yellow-950/20' : 'border-slate-700 bg-slate-900/50'} rounded-xl relative flex flex-col items-center justify-center overflow-hidden`}>
         {isEditing && <button onClick={(e) => handleRemoveTrophy(index, e)} className="absolute top-1 right-1 bg-black/80 rounded-full p-0.5 text-slate-400 hover:text-white z-20"><X className="w-3 h-3" /></button>}
         {isMastered && <Crown className="absolute top-1 left-1 w-3.5 h-3.5 text-yellow-400 z-20" />}
         <img src={sprite?.images[v]} className="w-10 h-10 sm:w-12 sm:h-12 object-contain z-10" alt="" />
@@ -2335,7 +2351,7 @@ function MainApp() {
               </div>
               {isSelf && (
                 <div className="flex items-center gap-2 relative z-20" data-html2canvas-ignore="true">
-                  <button onClick={handleShareProfile} disabled={isExporting} className="p-2.5 bg-indigo-600/80 hover:bg-indigo-500 rounded-xl border border-indigo-400/50 text-white transition-colors">
+                  <button onClick={handleShareProfile} disabled={isExporting} className="p-2.5 bg-indigo-600/80 hover:bg-indigo-500 rounded-xl border border-indigo-400/50 shadow-[0_0_14px_rgba(129,140,248,0.22)] text-white transition-colors">
                     {isExporting ? <span className="animate-pulse font-medium text-[11px]">...</span> : <Share2 className="w-4 h-4" />}
                   </button>
                   <button onClick={() => isEditingProfile ? handleSaveProfile() : setIsEditingProfile(true)} className="p-2.5 bg-black/40 hover:bg-black/60 rounded-xl border border-white/10 text-white transition-colors">
@@ -2455,7 +2471,7 @@ function MainApp() {
                           const aDef = AURA_DICTIONARY[auraKey];
                           if (!aDef) return null;
                           return (
-                            <button key={auraKey} onClick={() => setProfileData({ ...profileData, activeAura: auraKey })} className={`px-2 py-1.5 text-[11px] font-medium rounded-lg border transition-colors ${profileData.activeAura === auraKey ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-black text-slate-400 border-slate-700 hover:border-slate-500'}`}>
+                            <button key={auraKey} onClick={() => setProfileData({ ...profileData, activeAura: auraKey })} className={`px-2 py-1.5 text-[11px] font-medium rounded-lg border transition-colors ${profileData.activeAura === auraKey ? 'bg-indigo-600 text-white border-indigo-400 shadow-[0_0_14px_rgba(129,140,248,0.22)]' : 'bg-black text-slate-400 border-slate-700 hover:border-slate-500'}`}>
                               {aDef.name}
                             </button>
                           )
@@ -2482,7 +2498,7 @@ function MainApp() {
                                 const currentAuras = profileData.purchasedAuras || [];
                                 const newAuras = currentAuras.includes(key) ? currentAuras : [...currentAuras, key];
                                 setProfileData({ ...profileData, activeAura: key, purchasedAuras: newAuras });
-                              }} className={`px-2 py-1.5 text-[11px] font-medium rounded-lg border transition-colors ${profileData.activeAura === key ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-black text-slate-400 border-slate-700 hover:border-slate-500'}`}>
+                              }} className={`px-2 py-1.5 text-[11px] font-medium rounded-lg border transition-colors ${profileData.activeAura === key ? 'bg-indigo-600 text-white border-indigo-400 shadow-[0_0_14px_rgba(129,140,248,0.22)]' : 'bg-black text-slate-400 border-slate-700 hover:border-slate-500'}`}>
                                 {a.name}
                               </button>
                             ))}
@@ -2592,7 +2608,7 @@ function MainApp() {
   if (user && isSettingSpriteId) {
     return (
       <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4">
-        <div className="bg-slate-900 border border-cyan-500/40 rounded-2xl p-8 max-w-sm w-full text-center">
+        <div className="bg-slate-900 border border-cyan-500/40 shadow-[0_0_14px_rgba(34,211,238,0.22)] rounded-2xl p-8 max-w-sm w-full text-center">
           <div className="w-16 h-16 bg-cyan-950/50 rounded-full flex items-center justify-center mx-auto mb-4 border border-cyan-500/30"><Users className="w-8 h-8 text-cyan-400" /></div>
           <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-2">Claim Your Sprite ID</h2>
           <p className="text-sm sm:text-base text-slate-400 mb-6">We're launching new social features! Set your unique public Sprite ID so your friends can find you.</p>
@@ -2609,7 +2625,7 @@ function MainApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0f1115] text-gray-100 flex flex-col font-sans select-none relative">
+    <div className="min-h-screen bg-[#0f1115] bg-[radial-gradient(520px_420px_at_0%_0%,rgba(34,211,238,0.16),transparent),radial-gradient(520px_460px_at_100%_10%,rgba(236,72,153,0.14),transparent)] bg-no-repeat text-gray-100 flex flex-col font-sans select-none relative">
 
       {/* --- SETTINGS MODAL --- */}
       {showSettingsModal && (
@@ -2686,7 +2702,7 @@ function MainApp() {
       {/* --- STANDALONE NEWS FEED MODAL --- */}
       {showNewsModal && (
         <div className="fixed inset-0 z-[80] flex flex-col justify-end sm:justify-center items-center bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#171a21] w-full max-w-md h-[85vh] rounded-t-3xl sm:rounded-3xl border-t sm:border border-cyan-500/50 p-6 shadow-2xl animate-in slide-in-from-bottom-10 flex flex-col overflow-hidden">
+          <div className="bg-[#171a21] w-full max-w-md h-[85vh] rounded-t-3xl sm:rounded-3xl border-t sm:border border-cyan-500/50 shadow-[0_0_14px_rgba(34,211,238,0.22)] p-6 shadow-2xl animate-in slide-in-from-bottom-10 flex flex-col overflow-hidden">
             <div className="flex justify-between items-center mb-4 shrink-0">
               <h2 className="text-xl font-semibold text-white flex items-center gap-2"><Newspaper className="w-6 h-6 text-cyan-400" /> Live News & Intel</h2>
               <button onClick={() => setShowNewsModal(false)} className="p-2 bg-black/40 rounded-full text-slate-400 hover:text-white"><X className="w-5 h-5" /></button>
@@ -2703,7 +2719,7 @@ function MainApp() {
       {/* --- THE BLACK MARKET (SHOP MODAL) --- */}
       {showShopModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#171a21] border border-emerald-500/60 rounded-2xl flex flex-col max-w-sm w-full h-[85vh] relative overflow-hidden">
+          <div className="bg-[#171a21] border border-emerald-500/60 shadow-[0_0_14px_rgba(52,211,153,0.22)] rounded-2xl flex flex-col max-w-sm w-full h-[85vh] relative overflow-hidden">
             <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#13151b]">
               <h3 className="text-md sm:text-lg font-semibold text-emerald-400 flex items-center gap-2"><ShoppingBag className="w-5 h-5" /> The Black Market</h3>
               <button onClick={() => setShowShopModal(false)} className="text-slate-400 hover:text-white"><X className="w-6 h-6" /></button>
@@ -2724,18 +2740,18 @@ function MainApp() {
                 <h4 className="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-2"><Target className="w-4 h-4" /> Tactical Upgrades</h4>
                 <div className="flex flex-col gap-3">
                   {/* Streak Shield */}
-                  <div className="bg-black/40 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+                  <div className="bg-black/40 border border-cyan-400/25 rounded-xl p-3 flex items-center justify-between gap-3">
                     <div>
                       <span className="block text-sm font-semibold text-white">🛡️ Streak Shield</span>
                       <span className="block text-[11px] text-slate-400 mt-0.5">Miss a Daily Radar day and keep your streak. You have {streakShields} of {STREAK_SHIELD.max}.</span>
                     </div>
-                    <button disabled={streakShields >= STREAK_SHIELD.max} onClick={handleBuyShield} className={`px-3 py-2 rounded-lg text-xs font-semibold shrink-0 border transition-colors ${streakShields >= STREAK_SHIELD.max ? 'text-emerald-500/60 border-emerald-500/20 cursor-not-allowed' : 'bg-black/40 border-slate-700 text-slate-300 hover:border-cyan-500/50'}`}>
+                    <button disabled={streakShields >= STREAK_SHIELD.max} onClick={handleBuyShield} className={`px-3 py-2 rounded-lg text-xs font-semibold shrink-0 border transition-colors ${streakShields >= STREAK_SHIELD.max ? 'text-emerald-500/60 border-emerald-500/20 cursor-not-allowed' : 'bg-cyan-400/10 border-cyan-400/60 text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.35)] hover:bg-cyan-400/20'}`}>
                       {streakShields >= STREAK_SHIELD.max ? 'Full' : STREAK_SHIELD.price.toLocaleString()}
                     </button>
                   </div>
 
                   {/* 5th Trophy Slot */}
-                  <div className="bg-black/40 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+                  <div className="bg-black/40 border border-cyan-400/25 rounded-xl p-3 flex items-center justify-between">
                     <div>
                       <span className="block text-sm font-semibold text-white">5th Trophy Slot</span>
                       <span className="block text-[11px] text-slate-400 mt-0.5">Expand your profile showcase.</span>
@@ -2752,14 +2768,14 @@ function MainApp() {
                           setFragments(newFrags); setProfileData(newProf); playBeep(1046.50, 'sine', 0.2);
                         } catch { alert("Purchase didn't go through. Please try again."); }
                       }}
-                      className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${profileData.unlockedTrophySlot ? 'bg-emerald-950/10 text-emerald-500/50 border border-emerald-500/20 cursor-not-allowed' : 'bg-black/40 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-950/30'}`}
+                      className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${profileData.unlockedTrophySlot ? 'bg-emerald-950/10 text-emerald-500/50 border border-emerald-500/20 cursor-not-allowed' : 'border bg-cyan-400/10 border-cyan-400/60 text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.35)] hover:bg-cyan-400/20'}`}
                     >
                       {profileData.unlockedTrophySlot ? 'Owned' : '2,500'}
                     </button>
                   </div>
 
                   {/* 4th Extraction Target */}
-                  <div className="bg-black/40 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+                  <div className="bg-black/40 border border-cyan-400/25 rounded-xl p-3 flex items-center justify-between">
                     <div>
                       <span className="block text-sm font-semibold text-white">4th Target Slot</span>
                       <span className="block text-[11px] text-slate-400 mt-0.5">Track an extra Squad match.</span>
@@ -2776,7 +2792,7 @@ function MainApp() {
                           setFragments(newFrags); setProfileData(newProf); playBeep(1046.50, 'sine', 0.2);
                         } catch { alert("Purchase didn't go through. Please try again."); }
                       }}
-                      className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${profileData.unlockedTargetSlot ? 'bg-emerald-950/10 text-emerald-500/50 border border-emerald-500/20 cursor-not-allowed' : 'bg-black/40 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-950/30'}`}
+                      className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${profileData.unlockedTargetSlot ? 'bg-emerald-950/10 text-emerald-500/50 border border-emerald-500/20 cursor-not-allowed' : 'border bg-cyan-400/10 border-cyan-400/60 text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.35)] hover:bg-cyan-400/20'}`}
                     >
                       {profileData.unlockedTargetSlot ? 'Owned' : '4,000'}
                     </button>
@@ -2793,9 +2809,9 @@ function MainApp() {
                     const isOwned = profileData.purchasedTitles?.includes(title.id);
                     const isOn = isOwned && profileData.activeTitle === title.id;
                     return (
-                      <div key={title.id} className="bg-black/40 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+                      <div key={title.id} className="bg-black/40 border border-cyan-400/25 rounded-xl p-3 flex items-center justify-between gap-3">
                         <span className={`text-sm font-semibold ${title.color}`}>{title.name}</span>
-                        <button onClick={() => handleTitle(title)} className={`px-3 py-2 rounded-lg text-xs font-semibold shrink-0 border transition-colors ${isOn ? 'text-emerald-400 border-emerald-500/50' : isOwned ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-black/40 border-slate-700 text-slate-300 hover:border-cyan-500/50'}`}>
+                        <button onClick={() => handleTitle(title)} className={`px-3 py-2 rounded-lg text-xs font-semibold shrink-0 border transition-colors ${isOn ? 'text-emerald-400 border-emerald-500/50 shadow-[0_0_14px_rgba(52,211,153,0.22)]' : isOwned ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-cyan-400/10 border-cyan-400/60 text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.35)] hover:bg-cyan-400/20'}`}>
                           {isOn ? 'Equipped ✓' : isOwned ? 'Equip' : title.price.toLocaleString()}
                         </button>
                       </div>
@@ -2809,7 +2825,7 @@ function MainApp() {
                 <h4 className="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-2"><Eye className="w-4 h-4" /> Profile and Comms Auras</h4>
                 <div className="flex flex-col gap-4">
                   {[4, 1, 2, 3].filter(tier => Object.entries(AURA_DICTIONARY).some(([key, aura]) => aura.tier === tier && isAuraOnSale(key))).map(tier => (
-                    <div key={tier} className={`rounded-xl p-3 ${tier === 4 ? 'bg-orange-950/20 border border-orange-500/50' : 'bg-slate-900/50 border border-slate-800'}`}>
+                    <div key={tier} className={`rounded-xl p-3 ${tier === 4 ? 'bg-orange-950/20 border border-orange-500/50 shadow-[0_0_14px_rgba(251,146,60,0.22)]' : 'bg-slate-900/50 border border-slate-800'}`}>
                       <span className={`block text-[11px] font-semibold mb-3 border-b pb-2 ${tier === 4 ? 'text-orange-400 border-orange-500/30' : 'text-slate-400 border-slate-800'}`}>
                         {tier === 4 ? LIMITED_SHOP_LABEL : `Tier ${tier}`}
                       </span>
@@ -2857,7 +2873,7 @@ function MainApp() {
                                     setFragments(newFrags); setProfileData(newProf); playBeep(1046.50, 'sine', 0.2);
                                   } catch { alert("Purchase didn't go through. Please try again."); }
                                 }}
-                                className={`w-full py-2.5 rounded-lg text-xs font-semibold transition-all duration-300 ${isOwned ? (profileData.activeAura === key ? 'bg-emerald-950/30 text-emerald-500 border border-emerald-500/50 cursor-default' : 'bg-indigo-600 hover:bg-indigo-500 text-white') : 'bg-black/40 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-950/30'}`}
+                                className={`w-full py-2.5 rounded-lg text-xs font-semibold transition-all duration-300 ${isOwned ? (profileData.activeAura === key ? 'bg-emerald-950/30 text-emerald-500 border border-emerald-500/50 shadow-[0_0_14px_rgba(52,211,153,0.22)] cursor-default' : 'bg-indigo-600 hover:bg-indigo-500 text-white') : 'border bg-cyan-400/10 border-cyan-400/60 text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.35)] hover:bg-cyan-400/20'}`}
                               >
                                 {isOwned ? (profileData.activeAura === key ? 'Equipped ✓' : 'Equip') : `${cost.toLocaleString()} Fragments`}
                               </button>
@@ -2927,19 +2943,19 @@ function MainApp() {
             )}
 
             {sweepResult && (
-              <div className="mb-6 p-3 bg-cyan-950/40 rounded-xl border border-cyan-500/30 text-center animate-in zoom-in-95 duration-200 relative z-10">
+              <div className="mb-6 p-3 bg-cyan-950/40 rounded-xl border border-cyan-500/30 shadow-[0_0_14px_rgba(34,211,238,0.22)] text-center animate-in zoom-in-95 duration-200 relative z-10">
                 <p className="text-xs font-semibold text-cyan-300">{sweepResult}</p>
               </div>
             )}
 
             {dailyIntel && (
-              <div className="mb-6 p-4 bg-indigo-950/40 rounded-xl border border-indigo-500/30 text-center animate-in zoom-in-95 duration-500 relative z-10">
+              <div className="mb-6 p-4 bg-indigo-950/40 rounded-xl border border-indigo-500/30 shadow-[0_0_14px_rgba(129,140,248,0.22)] text-center animate-in zoom-in-95 duration-500 relative z-10">
                 <div className="flex items-center justify-center gap-2 mb-2"><Radar className="w-4 h-4 text-indigo-400 animate-pulse" /><span className="text-[11px] font-semibold text-indigo-400">Decrypted AI Intel</span></div>
                 <p className="text-xs text-slate-300 font-medium leading-relaxed">"{dailyIntel}"</p>
               </div>
             )}
 
-            <div className="p-4 bg-slate-900/80 rounded-xl border border-emerald-500/30 flex items-start relative z-10">
+            <div className="p-4 bg-slate-900/80 rounded-xl border border-emerald-500/30 shadow-[0_0_14px_rgba(52,211,153,0.22)] flex items-start relative z-10">
               <div className="text-emerald-400 mr-3 mt-0.5 shrink-0"><ShoppingBag className="w-5 h-5" /></div>
               <div>
                 <p className="text-xs font-semibold text-emerald-400 mb-1">The Black Market is open</p>
@@ -2953,14 +2969,14 @@ function MainApp() {
       {/* --- COMMS: CREATE / EDIT POST MODAL --- */}
       {showCreatePost && (
         <div className="fixed inset-0 z-[80] flex flex-col justify-end sm:justify-center items-center bg-black/90 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#171a21] w-full max-w-md h-[85vh] rounded-t-3xl sm:rounded-3xl border-t sm:border border-indigo-500/50 p-5 shadow-2xl animate-in slide-in-from-bottom-10 flex flex-col overflow-hidden relative">
+          <div className="bg-[#171a21] w-full max-w-md h-[85vh] rounded-t-3xl sm:rounded-3xl border-t sm:border border-indigo-500/50 shadow-[0_0_14px_rgba(129,140,248,0.22)] p-5 shadow-2xl animate-in slide-in-from-bottom-10 flex flex-col overflow-hidden relative">
             <div className="flex justify-between items-center mb-4 shrink-0">
               <h2 className="text-lg font-semibold text-white flex items-center gap-2"><Radio className="w-5 h-5 text-indigo-400" /> {editingPostId ? 'Edit Transmission' : 'New Transmission'}</h2>
               <button onClick={() => { setShowCreatePost(false); setPostText(""); setPostLookingFor(null); setPostOffering(null); setEditingPostId(null); }} className="p-2 bg-black/40 rounded-full text-slate-400 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
             <div className="flex gap-2 mb-4">
-              <button onClick={() => setPostType('general')} className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-colors border ${postType === 'general' ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>General</button>
-              <button onClick={() => setPostType('trade')} className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-colors border ${postType === 'trade' ? 'bg-cyan-600 text-white border-cyan-400' : 'bg-black/40 text-slate-400 border-slate-800'}`}>Trade Board</button>
+              <button onClick={() => setPostType('general')} className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-colors border ${postType === 'general' ? 'bg-indigo-600 text-white border-indigo-400 shadow-[0_0_14px_rgba(129,140,248,0.22)]' : 'bg-black/40 text-slate-400 border-slate-800'}`}>General</button>
+              <button onClick={() => setPostType('trade')} className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-colors border ${postType === 'trade' ? 'bg-cyan-600 text-white border-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.22)]' : 'bg-black/40 text-slate-400 border-slate-800'}`}>Trade Board</button>
             </div>
             <div className="flex-1 overflow-y-auto flex flex-col gap-4">
               <div className="relative">
@@ -2972,7 +2988,7 @@ function MainApp() {
                   <div className="flex-1 flex flex-col gap-1.5">
                     <span className="text-[11px] font-semibold text-cyan-400 text-center">Looking For</span>
                     {postLookingFor ? (
-                      <div className="h-20 border border-cyan-500/50 rounded-xl bg-cyan-950/30 relative flex flex-col items-center justify-center overflow-hidden">
+                      <div className="h-20 border border-cyan-500/50 shadow-[0_0_14px_rgba(34,211,238,0.22)] rounded-xl bg-cyan-950/30 relative flex flex-col items-center justify-center overflow-hidden">
                         <button onClick={() => setPostLookingFor(null)} className="absolute top-1 right-1 bg-black/80 rounded-full p-1 text-slate-400 hover:text-white z-20"><X className="w-3 h-3" /></button>
                         <img src={SPRITES_DATABASE.find(s => s.id === postLookingFor.split('_')[0])?.images[postLookingFor.split('_')[1]]} className="w-10 h-10 object-contain z-10" alt="" />
                       </div>
@@ -2983,7 +2999,7 @@ function MainApp() {
                   <div className="flex-1 flex flex-col gap-1.5">
                     <span className="text-[11px] font-semibold text-emerald-400 text-center">Offering</span>
                     {postOffering ? (
-                      <div className="h-20 border border-emerald-500/50 rounded-xl bg-emerald-950/30 relative flex flex-col items-center justify-center overflow-hidden">
+                      <div className="h-20 border border-emerald-500/50 shadow-[0_0_14px_rgba(52,211,153,0.22)] rounded-xl bg-emerald-950/30 relative flex flex-col items-center justify-center overflow-hidden">
                         <button onClick={() => setPostOffering(null)} className="absolute top-1 right-1 bg-black/80 rounded-full p-1 text-slate-400 hover:text-white z-20"><X className="w-3 h-3" /></button>
                         <img src={SPRITES_DATABASE.find(s => s.id === postOffering.split('_')[0])?.images[postOffering.split('_')[1]]} className="w-10 h-10 object-contain z-10" alt="" />
                       </div>
@@ -3010,7 +3026,7 @@ function MainApp() {
       {/* --- TARGET/TROPHY/COMMS SELECTOR MODAL --- */}
       {showSpriteSelector && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#171a21] border border-cyan-500/60 rounded-2xl flex flex-col max-w-sm w-full h-[75vh] relative overflow-hidden">
+          <div className="bg-[#171a21] border border-cyan-500/60 shadow-[0_0_14px_rgba(34,211,238,0.22)] rounded-2xl flex flex-col max-w-sm w-full h-[75vh] relative overflow-hidden">
             <header className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#13151b]">
               <h3 className="text-md sm:text-lg font-semibold text-cyan-400 flex items-center gap-2"><Target className="w-5 h-5" /> Select Sprite</h3>
               <button onClick={() => setShowSpriteSelector(false)} className="text-slate-400 hover:text-white"><X className="w-6 h-6" /></button>
@@ -3111,11 +3127,11 @@ function MainApp() {
                   </div>
                   <div className="flex gap-2">
                     {isLocked ? (
-                      <div className="flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border bg-slate-900/60 border-amber-500/40 text-amber-400"><Lock className="w-5 h-5 mb-1" /><span className="text-[11px] font-semibold">Locked</span></div>
+                      <div className="flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border bg-slate-900/60 border-amber-500/40 shadow-[0_0_14px_rgba(251,191,36,0.22)] text-amber-400"><Lock className="w-5 h-5 mb-1" /><span className="text-[11px] font-semibold">Locked</span></div>
                     ) : (
                       <>
-                        {!isMasteryView && <button onClick={() => handleToggleCheck(sprite.id, v)} className={`flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border transition-all ${isCollected ? 'bg-cyan-900/40 border-cyan-500 text-cyan-400' : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:border-slate-500'}`}>{isCollected ? <CheckCircle className="w-5 h-5 mb-1" /> : <Circle className="w-5 h-5 mb-1 opacity-50" />}<span className="text-[11px] font-semibold">{isCollected ? "Collected" : "Collect"}</span></button>}
-                        {isMasteryView && <button onClick={() => toggleMastery(sprite.id, v)} className={`flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border transition-all ${!isCollected ? 'opacity-30 cursor-not-allowed bg-slate-900 border-slate-800 text-slate-600' : isMastered ? 'bg-yellow-900/40 border-yellow-500 text-yellow-400' : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:border-yellow-500/50 hover:text-yellow-500'}`}><Crown className="w-5 h-5 mb-1" /><span className="text-[11px] font-semibold">{isMastered ? "Mastered" : "Set Lvl 5"}</span></button>}
+                        {!isMasteryView && <button onClick={() => handleToggleCheck(sprite.id, v)} className={`flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border transition-all ${isCollected ? 'bg-cyan-900/40 border-cyan-500 shadow-[0_0_14px_rgba(34,211,238,0.22)] text-cyan-400' : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:border-slate-500'}`}>{isCollected ? <CheckCircle className="w-5 h-5 mb-1" /> : <Circle className="w-5 h-5 mb-1 opacity-50" />}<span className="text-[11px] font-semibold">{isCollected ? "Collected" : "Collect"}</span></button>}
+                        {isMasteryView && <button onClick={() => toggleMastery(sprite.id, v)} className={`flex-1 flex flex-col items-center justify-center py-2.5 rounded-xl border transition-all ${!isCollected ? 'opacity-30 cursor-not-allowed bg-slate-900 border-slate-800 text-slate-600' : isMastered ? 'bg-yellow-900/40 border-yellow-500 shadow-[0_0_14px_rgba(250,204,21,0.22)] text-yellow-400' : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:border-yellow-500/50 hover:text-yellow-500'}`}><Crown className="w-5 h-5 mb-1" /><span className="text-[11px] font-semibold">{isMastered ? "Mastered" : "Set Lvl 5"}</span></button>}
                       </>
                     )}
                   </div>
@@ -3129,7 +3145,7 @@ function MainApp() {
       {/* --- TRANSMISSION SPLASH SCREEN --- */}
       {showTransmission && (
         <div className={`fixed inset-0 z-[60] flex items-center justify-center ${isIOS ? 'px-4 pb-4 pt-14' : 'p-4'} bg-black/90 backdrop-blur-md animate-in fade-in duration-300`}>
-          <div className="bg-[#171a21] border border-cyan-500 rounded-2xl max-w-sm w-full max-h-full relative overflow-hidden flex flex-col">
+          <div className="bg-[#171a21] border border-cyan-500 shadow-[0_0_14px_rgba(34,211,238,0.22)] rounded-2xl max-w-sm w-full max-h-full relative overflow-hidden flex flex-col">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-pulse"></div>
             <header className="p-5 border-b border-cyan-900/50 flex flex-col items-center text-center shrink-0">
               <div className="w-12 h-12 bg-cyan-950/50 rounded-full border border-cyan-500/40 flex items-center justify-center mb-3"><Radar className="w-6 h-6 text-cyan-400 animate-pulse" /></div>
@@ -3191,7 +3207,7 @@ function MainApp() {
       {/* --- UNFRIEND CONFIRMATION MODAL --- */}
       {showUnfriendConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#171a21] border border-amber-500/60 rounded-2xl p-6 max-w-sm w-full text-center relative">
+          <div className="bg-[#171a21] border border-amber-500/60 shadow-[0_0_14px_rgba(251,191,36,0.22)] rounded-2xl p-6 max-w-sm w-full text-center relative">
             <button onClick={() => setShowUnfriendConfirm(null)} className="absolute top-4 right-4 p-1 text-slate-400 hover:text-white rounded-lg bg-black/40"><X className="w-4 h-4" /></button>
             <div className="mx-auto w-12 h-12 rounded-full bg-amber-950/60 border border-amber-500/40 flex items-center justify-center mb-4"><UserMinus className="w-6 h-6 text-amber-400" /></div>
             <h3 className="text-xl sm:text-2xl font-semibold text-white">Remove friend?</h3>
@@ -3223,7 +3239,7 @@ function MainApp() {
                   <Search className="w-4 h-4 text-indigo-400/70 absolute left-3 top-3" />
                   <input type="text" placeholder="Search Archive..." value={fSearchQuery} onChange={(e) => setFSearchQuery(e.target.value)} className={`w-full bg-black/50 border border-slate-800 rounded-xl pl-9 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-indigo-500`} />
                 </div>
-                <button onClick={() => setShowFFilters(!showFFilters)} className={`px-4 flex items-center gap-2 rounded-xl border transition-all font-semibold text-xs ${showFFilters ? 'bg-indigo-900/40 border-indigo-500 text-indigo-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800'}`}>
+                <button onClick={() => setShowFFilters(!showFFilters)} className={`px-4 flex items-center gap-2 rounded-xl border transition-all font-semibold text-xs ${showFFilters ? 'bg-indigo-900/40 border-indigo-500 shadow-[0_0_14px_rgba(129,140,248,0.22)] text-indigo-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800'}`}>
                   <Filter className="w-4 h-4" /> Filters {showFFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
               </div>
@@ -3301,21 +3317,23 @@ function MainApp() {
 
               const cardClass = isCardMatch
                 ? 'bg-cyan-950/40 border border-cyan-400 animate-pulse'
-                : 'bg-[#171a21] border border-slate-800/90 shadow-sm';
+                : `border bg-slate-900 bg-gradient-to-r to-60% to-transparent ${RARITY_NEON[sprite.rarity]?.card}`;
 
-              const imageBoxClass = hasAnyVariant
-                ? (isCardMatch ? 'bg-cyan-950/50 border-cyan-500/50' : 'bg-indigo-950/40 border-indigo-500/50')
-                : 'bg-slate-900 border-slate-800 grayscale opacity-60';
+              const imageBoxClass = `${RARITY_NEON[sprite.rarity]?.frame} ${hasAnyVariant ? RARITY_NEON[sprite.rarity]?.lit : ''}`;
 
               return (
                 <div key={sprite.id} className={`flex items-center gap-4 rounded-2xl p-4 hover:bg-slate-800/80 transition-all ${cardClass}`}>
                   <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl p-1 border transition-all shrink-0 ${imageBoxClass}`}>
-                    <img src={sprite.images[validInitialVariant]} loading="lazy" className="w-full h-full object-contain drop-shadow-md" alt="" />
+                    <img src={sprite.images[validInitialVariant]} loading="lazy" className={`w-full h-full object-contain ${hasAnyVariant ? '' : 'grayscale opacity-50'}`} alt="" />
                   </div>
                   <div className="flex-1 flex flex-col justify-center min-w-0">
                     <div className="flex flex-col mb-2.5">
-                      <span className="font-semibold text-base sm:text-lg text-white truncate">{sprite.name} {!ACTIVE_SEASONS.includes(sprite.season) && <span className="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded ml-1">Vaulted</span>}</span>
-                      <span className={`text-[10px] sm:text-[11px] font-semibold ${VARIANT_INFO[validInitialVariant]?.color}`}>{label(validInitialVariant)}</span>
+                      <span className="font-semibold text-base sm:text-lg text-white truncate">{sprite.name}</span>
+                      <span className="text-xs text-slate-500">
+                        <span className={`font-semibold ${RARITY_TEXT[sprite.rarity]}`}>{sprite.rarity}</span>
+                        {validInitialVariant !== 'base' && <> · <span className={VARIANT_INFO[validInitialVariant]?.color}>{label(validInitialVariant)}</span></>}
+                        {!ACTIVE_SEASONS.includes(sprite.season) && ' · Vaulted'}
+                      </span>
                     </div>
                     <div className="flex flex-wrap gap-x-3 gap-y-2">
                       {variantsList.map(v => {
@@ -3329,7 +3347,7 @@ function MainApp() {
 
                         return (
                           <div key={v} className="flex flex-col items-center gap-1">
-                            <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border transition-all relative ${isLocked ? 'bg-slate-950/80 border-slate-800/60 opacity-60' : isMastered ? 'bg-yellow-900/40 border-yellow-400' : isCollected ? `bg-slate-900 ${VARIANT_INFO[v]?.borderColor}` : 'bg-slate-950 border-slate-700'}`}>
+                            <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border transition-all relative ${dotClass({ variant: v, locked: isLocked, mastered: isMastered, collected: isCollected })}`}>
                               {isLocked ? <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" /> : (
                                 <>
                                   {isCollected && <div className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full ${VARIANT_INFO[v]?.bgColor} ${isMastered ? 'opacity-30' : 'opacity-100'}`} />}
@@ -3351,30 +3369,31 @@ function MainApp() {
       )}
 
       {/* --- HEADER --- */}
-      <header className={`sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md px-4 pb-3 ${Capacitor.getPlatform() === 'ios' ? 'pt-14' : 'pt-3'}`}>
+      <header className={`sticky top-0 z-50 bg-slate-950/85 backdrop-blur-md px-4 pb-3 ${Capacitor.getPlatform() === 'ios' ? 'pt-14' : 'pt-3'}`}>
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-cyan-400 via-violet-500 to-pink-500 shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
         <div className="max-w-md mx-auto flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-xl font-semibold text-white leading-tight">Spritedex</h1>
+            <h1 className="text-2xl font-bold leading-tight w-fit text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-violet-300 to-pink-400 drop-shadow-[0_0_10px_rgba(168,85,247,0.6)]">Spritedex</h1>
             {user && <p className="text-xs text-slate-500 truncate">@{spriteId}</p>}
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {user && (
-              <button aria-label="Daily Radar" onClick={() => setShowRadarModal(true)} className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-colors ${canSweepToday ? 'bg-cyan-400 text-slate-950 animate-pulse' : 'bg-slate-900 text-slate-500 hover:bg-slate-800'}`}>
+              <button aria-label="Daily Radar" onClick={() => setShowRadarModal(true)} className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-colors border ${canSweepToday ? 'bg-cyan-400 border-cyan-300 text-slate-950 shadow-[0_0_18px_rgba(34,211,238,0.8)] animate-pulse' : 'bg-slate-900 border-cyan-400/30 text-cyan-300/60 hover:bg-slate-800'}`}>
                 <Radar className="w-5 h-5" />
                 {!canSweepToday && sweepStreak >= 1 && (<span className="absolute -top-1 -right-1 bg-slate-950 border border-orange-500/70 text-orange-400 text-[10px] font-semibold px-1 rounded-full leading-4">🔥{sweepStreak}</span>)}
               </button>
             )}
             {user && (
-              <button aria-label="Your profile" onClick={() => { setCurrentView('profile'); setActiveViewingFriend(null); }} className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${currentView === 'profile' ? 'bg-cyan-400 text-slate-950' : 'bg-slate-900 text-slate-300 hover:bg-slate-800'}`}>
+              <button aria-label="Your profile" onClick={() => { setCurrentView('profile'); setActiveViewingFriend(null); }} className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors border ${currentView === 'profile' ? 'bg-violet-400 border-violet-300 text-slate-950 shadow-[0_0_16px_rgba(167,139,250,0.8)]' : 'bg-slate-900 border-violet-400/50 text-violet-300 shadow-[0_0_10px_rgba(167,139,250,0.3)] hover:bg-slate-800'}`}>
                 <UserIcon className="w-5 h-5" />
               </button>
             )}
             {user && (
-              <button aria-label="Black Market" onClick={() => setShowShopModal(true)} className="w-10 h-10 rounded-full flex items-center justify-center bg-slate-900 text-emerald-400 hover:bg-slate-800 transition-colors">
+              <button aria-label="Black Market" onClick={() => setShowShopModal(true)} className="w-10 h-10 rounded-full flex items-center justify-center bg-slate-900 border border-emerald-400/50 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.3)] hover:bg-slate-800 transition-colors">
                 <ShoppingBag className="w-5 h-5" />
               </button>
             )}
-            <button aria-label="More" onClick={() => setShowMoreMenu(!showMoreMenu)} className="w-10 h-10 rounded-full flex items-center justify-center bg-slate-900 text-slate-300 hover:bg-slate-800 transition-colors"><MoreHorizontal className="w-5 h-5" /></button>
+            <button aria-label="More" onClick={() => setShowMoreMenu(!showMoreMenu)} className="w-10 h-10 rounded-full flex items-center justify-center bg-slate-900 border border-pink-400/50 text-pink-300 shadow-[0_0_10px_rgba(244,114,182,0.3)] hover:bg-slate-800 transition-colors"><MoreHorizontal className="w-5 h-5" /></button>
           </div>
         </div>
         {showMoreMenu && (
@@ -3445,16 +3464,16 @@ function MainApp() {
               const rate = isMasteryView ? masteryRate : completionRate;
               const done = isMasteryView ? totalMastered : totalCollected;
               return (
-                <section className={`sticky ${Capacitor.getPlatform() === 'ios' ? 'top-[108px]' : 'top-[64px]'} z-40 bg-slate-900/95 backdrop-blur-md rounded-2xl px-4 py-3.5`}>
+                <section className={`sticky ${Capacitor.getPlatform() === 'ios' ? 'top-[108px]' : 'top-[64px]'} z-40 bg-slate-900/95 backdrop-blur-md rounded-2xl px-4 py-3.5 border ${isMasteryView ? 'border-yellow-400/40 shadow-[0_0_18px_rgba(250,204,21,0.2)]' : 'border-cyan-400/40 shadow-[0_0_18px_rgba(34,211,238,0.2)]'}`}>
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className={`text-3xl font-semibold tabular-nums ${isMasteryView ? 'text-yellow-400' : 'text-white'}`}>{rate}%</span>
+                    <span className={`text-3xl font-bold tabular-nums ${isMasteryView ? 'text-yellow-300 drop-shadow-[0_0_10px_rgba(250,204,21,0.7)]' : 'text-cyan-300 drop-shadow-[0_0_10px_rgba(34,211,238,0.7)]'}`}>{rate}%</span>
                     <span className="text-sm text-slate-400 flex items-center gap-1.5">
                       {isMasteryView && <Crown className="w-4 h-4 text-yellow-400" />}
                       {done} of {currentPossibleStatic} {isMasteryView ? 'mastered' : 'collected'}
                     </span>
                   </div>
-                  <div className="mt-2.5 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                    <div className={`h-full rounded-full transition-all duration-300 ${isMasteryView ? 'bg-yellow-400' : 'bg-cyan-400'}`} style={{ width: `${rate}%` }} />
+                  <div className="mt-2.5 h-2 bg-slate-800 rounded-full">
+                    <div className={`h-full rounded-full transition-all duration-300 bg-gradient-to-r ${isMasteryView ? 'from-yellow-300 via-amber-400 to-orange-500 shadow-[0_0_12px_rgba(251,191,36,0.8)]' : 'from-cyan-400 via-violet-500 to-pink-500 shadow-[0_0_12px_rgba(168,85,247,0.8)]'}`} style={{ width: `${rate}%` }} />
                   </div>
                 </section>
               );
@@ -3465,9 +3484,9 @@ function MainApp() {
               <div className="flex gap-2">
                 <div className="relative flex-1">
                   <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-                  <input type="text" placeholder="Search sprites..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className={`w-full bg-slate-900 border border-transparent rounded-full pl-10 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-cyan-500`} />
+                  <input type="text" placeholder="Search sprites..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className={`w-full bg-slate-900 border border-slate-700 rounded-full pl-10 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-cyan-500`} />
                 </div>
-                <button onClick={() => setShowFilters(!showFilters)} className={`px-4 flex items-center gap-2 rounded-full text-sm font-medium transition-colors ${showFilters ? 'bg-cyan-400 text-slate-950' : 'bg-slate-900 text-slate-300 hover:bg-slate-800'}`}>
+                <button onClick={() => setShowFilters(!showFilters)} className={`px-4 flex items-center gap-2 rounded-full text-sm font-medium transition-colors border ${showFilters ? 'bg-cyan-400 border-cyan-300 text-slate-950 shadow-[0_0_14px_rgba(34,211,238,0.6)]' : 'bg-slate-900 border-cyan-400/50 text-cyan-300 shadow-[0_0_10px_rgba(34,211,238,0.25)] hover:bg-slate-800'}`}>
                   <Filter className="w-4 h-4" /> Filters {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
               </div>
@@ -3544,16 +3563,16 @@ function MainApp() {
                   const validInitialVariant = cardVariant({ sprite, variantFilter, variantOrder: variantsList, isMasteryView, status: statusFilter, collection, mastery });
                   const hasAnyVariant = variantsList.some(v => collection[sprite.id]?.[v]);
                   return (
-                    <div key={sprite.id} onClick={() => setSelectedSprite({ id: sprite.id, variant: validInitialVariant })} className="flex items-center gap-4 bg-slate-900 rounded-2xl p-4 hover:bg-slate-800/70 transition-colors cursor-pointer">
-                      <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-1.5 shrink-0 bg-slate-800/70 transition-all ${hasAnyVariant ? '' : 'grayscale opacity-50'}`}>
-                        <img src={sprite.images[validInitialVariant]} loading="lazy" className="w-full h-full object-contain" alt="" />
+                    <div key={sprite.id} onClick={() => setSelectedSprite({ id: sprite.id, variant: validInitialVariant })} className={`flex items-center gap-4 rounded-2xl p-4 border bg-slate-900 bg-gradient-to-r to-60% to-transparent hover:brightness-125 transition cursor-pointer ${RARITY_NEON[sprite.rarity]?.card}`}>
+                      <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-1.5 shrink-0 border transition-all ${RARITY_NEON[sprite.rarity]?.frame} ${hasAnyVariant ? RARITY_NEON[sprite.rarity]?.lit : ''}`}>
+                        <img src={sprite.images[validInitialVariant]} loading="lazy" className={`w-full h-full object-contain ${hasAnyVariant ? '' : 'grayscale opacity-50'}`} alt="" />
                       </div>
                       <div className="flex-1 flex flex-col justify-center min-w-0">
                         <div className="flex flex-col mb-3">
                           <span className="font-semibold text-base sm:text-lg text-white truncate">{sprite.name}</span>
                           <span className="text-xs text-slate-500">
-                            <span className={RARITY_TEXT[sprite.rarity]}>{sprite.rarity}</span>
-                            {' · '}<span className={VARIANT_INFO[validInitialVariant]?.color}>{label(validInitialVariant)}</span>
+                            <span className={`font-semibold ${RARITY_TEXT[sprite.rarity]}`}>{sprite.rarity}</span>
+                            {validInitialVariant !== 'base' && <> · <span className={VARIANT_INFO[validInitialVariant]?.color}>{label(validInitialVariant)}</span></>}
                             {!ACTIVE_SEASONS.includes(sprite.season) && ' · Vaulted'}
                           </span>
                         </div>
@@ -3564,7 +3583,7 @@ function MainApp() {
                             if (!showDot({ isMasteryView, status: statusFilter, collected: isCollected, mastered: isMastered })) return null;
                             return (
                               <div key={v} className="flex flex-col items-center gap-1">
-                                <div onContextMenu={(e) => e.preventDefault()} onMouseDown={(e) => handleDotPressStart(e, sprite.id, v)} onMouseUp={handleDotPressEnd} onMouseLeave={handleDotPressEnd} onTouchStart={(e) => handleDotPressStart(e, sprite.id, v)} onTouchEnd={handleDotPressEnd} onClick={(e) => e.stopPropagation()} className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 relative select-none cursor-pointer ${activeHoldId === `${sprite.id}_${v}` ? 'scale-[1.3] ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.8)]' : ''} ${isLocked ? 'bg-slate-950/80 border-slate-800/60 opacity-60' : isMasteryView && isMastered ? 'bg-yellow-900/40 border-yellow-400' : isCollected ? `bg-slate-900 ${VARIANT_INFO[v]?.borderColor}` : 'bg-slate-950 border-slate-700'}`}>
+                                <div onContextMenu={(e) => e.preventDefault()} onMouseDown={(e) => handleDotPressStart(e, sprite.id, v)} onMouseUp={handleDotPressEnd} onMouseLeave={handleDotPressEnd} onTouchStart={(e) => handleDotPressStart(e, sprite.id, v)} onTouchEnd={handleDotPressEnd} onClick={(e) => e.stopPropagation()} className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 relative select-none cursor-pointer ${activeHoldId === `${sprite.id}_${v}` ? 'scale-[1.3] ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.8)]' : ''} ${dotClass({ variant: v, locked: isLocked, mastered: isMasteryView && isMastered, collected: isCollected, held: activeHoldId === `${sprite.id}_${v}` })}`}>
                                   {isLocked ? <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" /> : (<>{isCollected && <div className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full ${VARIANT_INFO[v]?.bgColor} ${(isMasteryView && isMastered) ? 'opacity-30' : 'opacity-100'}`} />}{isMasteryView && isMastered && <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400 absolute z-10" />}</>)}
                                 </div>
                                 <span className="text-[10px] text-slate-500 whitespace-nowrap">{v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : v === 'outoftime' ? 'Time' : label(v)}</span>
@@ -3585,12 +3604,12 @@ function MainApp() {
         {currentView === 'comms' && (
           <div className="flex flex-col gap-4 animate-in fade-in duration-300">
             {hasUnreadReplies && (
-              <div onClick={clearUnreadReplies} className="bg-indigo-900/80 border border-indigo-400 p-3 rounded-xl flex items-center justify-between animate-pulse cursor-pointer">
+              <div onClick={clearUnreadReplies} className="bg-indigo-900/80 border border-indigo-400 shadow-[0_0_14px_rgba(129,140,248,0.22)] p-3 rounded-xl flex items-center justify-between animate-pulse cursor-pointer">
                 <span className="text-xs font-semibold text-white flex items-center gap-2"><MessageSquare className="w-5 h-5 text-indigo-300" /> New Replies Received!</span>
                 <button className="text-indigo-300 hover:text-white bg-black/40 rounded-full p-1"><X className="w-4 h-4" /></button>
               </div>
             )}
-            <section className="bg-gradient-to-br from-indigo-900/40 to-blue-900/20 border border-indigo-500/50 rounded-2xl p-5 relative overflow-hidden">
+            <section className="bg-gradient-to-br from-indigo-900/40 to-blue-900/20 border border-indigo-500/50 shadow-[0_0_14px_rgba(129,140,248,0.22)] rounded-2xl p-5 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-[50px] pointer-events-none" />
               <div className="flex justify-between items-start relative z-10">
                 <div>
@@ -3602,9 +3621,9 @@ function MainApp() {
             </section>
             <div className="flex flex-col gap-2">
               <div className="flex bg-[#171a21] rounded-xl border border-slate-800 p-1">
-                <button onClick={() => setCommsFilter('general')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors ${commsFilter === 'general' ? 'bg-indigo-900/40 text-indigo-400 border border-indigo-500/30' : 'text-slate-500 hover:text-slate-300'}`}>General</button>
-                <button onClick={() => setCommsFilter('trade')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors ${commsFilter === 'trade' ? 'bg-cyan-900/40 text-cyan-400 border border-cyan-500/30' : 'text-slate-500 hover:text-slate-300'}`}>Trades</button>
-                <button onClick={() => setCommsFilter('mine')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors relative ${commsFilter === 'mine' ? 'bg-purple-900/40 text-purple-400 border border-purple-500/30' : 'text-slate-500 hover:text-slate-300'}`}>
+                <button onClick={() => setCommsFilter('general')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors ${commsFilter === 'general' ? 'bg-indigo-900/40 text-indigo-400 border border-indigo-500/30 shadow-[0_0_14px_rgba(129,140,248,0.22)]' : 'text-slate-500 hover:text-slate-300'}`}>General</button>
+                <button onClick={() => setCommsFilter('trade')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors ${commsFilter === 'trade' ? 'bg-cyan-900/40 text-cyan-400 border border-cyan-500/30 shadow-[0_0_14px_rgba(34,211,238,0.22)]' : 'text-slate-500 hover:text-slate-300'}`}>Trades</button>
+                <button onClick={() => setCommsFilter('mine')} className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-colors relative ${commsFilter === 'mine' ? 'bg-purple-900/40 text-purple-400 border border-purple-500/30 shadow-[0_0_14px_rgba(192,132,252,0.22)]' : 'text-slate-500 hover:text-slate-300'}`}>
                   My Posts
                   {hasUnreadReplies && <div className="absolute top-1.5 right-2 sm:right-6 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse border border-[#171a21]"></div>}
                 </button>
@@ -3662,7 +3681,7 @@ function MainApp() {
                   const hasNewReplies = isOwnPost && (post.replyCount || 0) > (readThreadCounts[post.id] || 0);
 
                   return (
-                    <div key={post.id} className={`relative rounded-2xl transition-all duration-500 overflow-hidden ${isPerfectTrade ? 'border border-emerald-400 bg-emerald-950/20 p-4' : auraObj ? (auraObj.isAnimated ? `p-[2px] ${auraObj.profileGlow}` : `border ${auraObj.profileGlow} ${auraObj.profileBg} p-4`) : 'bg-[#171a21] border border-slate-800 p-4 shadow-sm hover:border-slate-700'}`}>
+                    <div key={post.id} className={`relative rounded-2xl transition-all duration-500 overflow-hidden ${isPerfectTrade ? 'border border-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.22)] bg-emerald-950/20 p-4' : auraObj ? (auraObj.isAnimated ? `p-[2px] ${auraObj.profileGlow}` : `border ${auraObj.profileGlow} ${auraObj.profileBg} p-4`) : 'bg-[#171a21] border border-slate-800 p-4 shadow-sm hover:border-slate-700'}`}>
 
                       {isPerfectTrade && (
                         <div className="absolute top-0 right-0 bg-emerald-500 text-white text-[11px] font-semibold px-3 py-1 rounded-bl-xl z-20 shadow-md flex items-center gap-1">
@@ -3841,7 +3860,7 @@ function MainApp() {
               {rawFetchedCount >= postLimit && (
                 <button
                   onClick={() => setPostLimit(prev => prev + 20)}
-                  className="w-full py-3 mt-2 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 text-indigo-400 font-semibold rounded-xl transition-colors"
+                  className="w-full py-3 mt-2 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 shadow-[0_0_14px_rgba(129,140,248,0.22)] text-indigo-400 font-semibold rounded-xl transition-colors"
                 >
                   Load Older Transmissions
                 </button>
@@ -3852,21 +3871,21 @@ function MainApp() {
         {/* --- FRIENDS TAB VIEW --- */}
         {currentView === 'friends' && (
           <div className="flex flex-col gap-4 animate-in fade-in duration-300">
-            <section className="bg-gradient-to-br from-indigo-900/40 to-blue-900/20 border border-indigo-500/50 rounded-2xl p-5"><div className="flex items-center gap-3 mb-2"><Users className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-400" /><h2 className="text-xl sm:text-2xl font-semibold text-indigo-400">Sprite Squad</h2></div></section>
+            <section className="bg-gradient-to-br from-indigo-900/40 to-blue-900/20 border border-indigo-500/50 shadow-[0_0_14px_rgba(129,140,248,0.22)] rounded-2xl p-5"><div className="flex items-center gap-3 mb-2"><Users className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-400" /><h2 className="text-xl sm:text-2xl font-semibold text-indigo-400">Sprite Squad</h2></div></section>
             <section className="bg-[#171a21] rounded-2xl border border-slate-800 p-4 flex flex-col gap-3">
               <div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-cyan-400 flex items-center gap-2"><Target className="w-4 h-4 sm:w-5 sm:h-5" /> Extraction Targets</h3><span className="text-[11px] sm:text-xs text-slate-500 font-medium">{extractionTargets.filter(Boolean).length} / {profileData.unlockedTargetSlot ? 4 : 3}</span></div>
               <div className="flex gap-2">{[0, 1, 2].concat(profileData.unlockedTargetSlot ? [3] : []).map(index => renderTargetSlot(extractionTargets[index], index))}</div>
             </section>
             <section className="bg-[#171a21] rounded-2xl border border-slate-800 p-4">
               {!showAddFriendInput ? (
-                <button onClick={() => setShowAddFriendInput(true)} className="w-full flex items-center justify-center gap-2 bg-indigo-900/40 hover:bg-indigo-900/60 border border-indigo-500/50 text-indigo-400 py-3 rounded-xl font-semibold transition-colors"><Plus className="w-5 h-5" /> Add Friend</button>
+                <button onClick={() => setShowAddFriendInput(true)} className="w-full flex items-center justify-center gap-2 bg-indigo-900/40 hover:bg-indigo-900/60 border border-indigo-500/50 shadow-[0_0_14px_rgba(129,140,248,0.22)] text-indigo-400 py-3 rounded-xl font-semibold transition-colors"><Plus className="w-5 h-5" /> Add Friend</button>
               ) : (
                 <div className="animate-in fade-in zoom-in-95">
                   <div className="flex items-center justify-between mb-3"><h3 className="text-sm font-semibold text-slate-400">Add Friend</h3><button onClick={() => { setShowAddFriendInput(false); setFriendSearchQuery(''); setFriendSearchResult(null); setFriendSearchStatus(''); }} className="text-slate-500 hover:text-white"><X className="w-4 h-4" /></button></div>
                   <div className="flex gap-2"><div className="relative flex-1"><Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 absolute left-3 top-3" /><input type="text" value={friendSearchQuery} onChange={(e) => setFriendSearchQuery(e.target.value)} placeholder="Search Sprite ID..." className={`w-full bg-black border border-slate-800 rounded-xl pl-9 sm:pl-10 pr-3 py-2 ${responsiveInputSizeClass} text-white focus:outline-none focus:border-indigo-500`} /></div><button onClick={handleSearchFriend} className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 rounded-xl transition-colors"><Search className="w-5 h-5" /></button></div>
                   {friendSearchStatus === 'searching' && <p className="text-sm text-slate-400 mt-3">Searching...</p>}
                   {friendSearchStatus === 'not-found' && <p className="text-sm text-red-400 mt-3 font-medium">Sprite ID not found.</p>}
-                  {friendSearchStatus === 'found' && friendSearchResult && (<div className="mt-4 p-3 bg-indigo-950/30 border border-indigo-500/30 rounded-xl flex justify-between items-center animate-in zoom-in-95"><span className="text-base sm:text-lg font-medium text-white">@{friendSearchResult.spriteId}</span><button onClick={handleSendFriendRequest} className="bg-indigo-500 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-white flex items-center gap-1 hover:bg-indigo-400"><UserPlus className="w-4 h-4" /> Request</button></div>)}
+                  {friendSearchStatus === 'found' && friendSearchResult && (<div className="mt-4 p-3 bg-indigo-950/30 border border-indigo-500/30 shadow-[0_0_14px_rgba(129,140,248,0.22)] rounded-xl flex justify-between items-center animate-in zoom-in-95"><span className="text-base sm:text-lg font-medium text-white">@{friendSearchResult.spriteId}</span><button onClick={handleSendFriendRequest} className="bg-indigo-500 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-white flex items-center gap-1 hover:bg-indigo-400"><UserPlus className="w-4 h-4" /> Request</button></div>)}
                 </div>
               )}
             </section>
@@ -3874,7 +3893,7 @@ function MainApp() {
               <section className="bg-slate-900/50 rounded-2xl border border-slate-800 p-4"><h3 className="text-sm font-semibold text-slate-400 mb-3">Sent Requests</h3>{sentRequests.map(req => (<div key={req.id} className="flex justify-between items-center bg-black/40 p-3 rounded-lg border border-slate-800 mb-2"><span className="text-sm sm:text-base font-medium text-slate-300">To: @{req.receiverSpriteId}</span><button onClick={() => cancelFriendRequest(req.id)} className="bg-red-900/40 border border-red-800/50 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-red-400"><XCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline" /> Cancel</button></div>))}</section>
             )}
             {pendingRequests.length > 0 && (
-              <section className="bg-indigo-950/20 rounded-2xl border border-indigo-500/30 p-4"><h3 className="text-sm font-semibold text-indigo-400 mb-3">Incoming Requests</h3>{pendingRequests.map(req => (<div key={req.id} className="flex justify-between items-center bg-black/40 p-3 rounded-lg border border-slate-800 mb-2"><span className="text-sm sm:text-base font-medium text-white">@{req.senderSpriteId}</span><button onClick={() => acceptFriendRequest(req)} className="bg-emerald-600 px-4 py-2 rounded-lg text-[11px] sm:text-xs font-semibold text-white"><Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline" /> Accept</button></div>))}</section>
+              <section className="bg-indigo-950/20 rounded-2xl border border-indigo-500/30 shadow-[0_0_14px_rgba(129,140,248,0.22)] p-4"><h3 className="text-sm font-semibold text-indigo-400 mb-3">Incoming Requests</h3>{pendingRequests.map(req => (<div key={req.id} className="flex justify-between items-center bg-black/40 p-3 rounded-lg border border-slate-800 mb-2"><span className="text-sm sm:text-base font-medium text-white">@{req.senderSpriteId}</span><button onClick={() => acceptFriendRequest(req)} className="bg-emerald-600 px-4 py-2 rounded-lg text-[11px] sm:text-xs font-semibold text-white"><Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline" /> Accept</button></div>))}</section>
             )}
             <section className="bg-[#171a21] rounded-2xl border border-slate-800 p-4">
               <div className="flex items-center justify-between mb-3"><h3 className="text-sm font-semibold text-slate-400">Sprite Squad ({richFriends.length})</h3></div>
@@ -3899,7 +3918,7 @@ function MainApp() {
                             {matchFound ? (<span className="text-[11px] sm:text-[11px] font-semibold text-cyan-400 tabular-nums mt-0.5 animate-pulse flex items-center gap-1"><Target className="w-3 h-3" /> Extraction Match</span>) : (<span className="text-[11px] sm:text-[11px] font-semibold text-indigo-400 tabular-nums">{friend.completionRate}% COMPLETE</span>)}
                           </div>
                         </div>
-                        <div className="flex items-center gap-2"><button onClick={() => inspectFriendLibrary(friend)} className={`text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors ${matchFound ? 'bg-cyan-900/40 text-cyan-300 border-cyan-500/50' : 'bg-indigo-900/40 text-indigo-300 border-indigo-500/30'}`}>View</button><button onClick={() => setShowUnfriendConfirm(friend)} className="text-slate-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-red-950/30 transition-colors"><UserMinus className="w-4 h-4 sm:w-5 sm:h-5" /></button></div>
+                        <div className="flex items-center gap-2"><button onClick={() => inspectFriendLibrary(friend)} className={`text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors ${matchFound ? 'bg-cyan-900/40 text-cyan-300 border-cyan-500/50 shadow-[0_0_14px_rgba(34,211,238,0.22)]' : 'bg-indigo-900/40 text-indigo-300 border-indigo-500/30'}`}>View</button><button onClick={() => setShowUnfriendConfirm(friend)} className="text-slate-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-red-950/30 transition-colors"><UserMinus className="w-4 h-4 sm:w-5 sm:h-5" /></button></div>
                       </div>
                     );
                   })}
@@ -3912,7 +3931,7 @@ function MainApp() {
         {/* --- SUPPORT / DISCORD TAB VIEW --- */}
         {currentView === 'feedback' && (
           <section className="flex flex-col gap-4 animate-in fade-in duration-300 pt-2">
-            <div className="bg-[#171a21] border border-emerald-500/40 rounded-2xl p-5">
+            <div className="bg-[#171a21] border border-emerald-500/40 shadow-[0_0_14px_rgba(52,211,153,0.22)] rounded-2xl p-5">
               <h3 className="text-xl sm:text-2xl font-semibold text-emerald-400 mb-2">Support & Feedback</h3>
               <p className="text-sm sm:text-base text-slate-400 mb-6">Found a bug or have a suggestion? Send a direct transmission to the developer.</p>
               <form onSubmit={handleFeedbackSubmit} className="flex flex-col gap-3">
@@ -3924,7 +3943,7 @@ function MainApp() {
             </div>
 
             {/* --- DISCORD COMMUNITY CARD --- */}
-            <div className="bg-gradient-to-r from-indigo-900/40 via-blue-900/30 to-slate-900 border border-indigo-500/50 rounded-2xl p-5 flex flex-col items-center text-center">
+            <div className="bg-gradient-to-r from-indigo-900/40 via-blue-900/30 to-slate-900 border border-indigo-500/50 shadow-[0_0_14px_rgba(129,140,248,0.22)] rounded-2xl p-5 flex flex-col items-center text-center">
               <div className="w-12 h-12 bg-indigo-950/80 rounded-full border border-indigo-400 flex items-center justify-center mb-3"><MessageSquare className="w-6 h-6 text-indigo-400" /></div>
               <h4 className="text-lg font-semibold text-white mb-1">Join The Discord Network</h4>
               <p className="text-sm text-slate-300 mb-5">Connect with other hunters, coordinate trades, and get live leak bot updates in our official Discord server.</p>
@@ -4091,7 +4110,8 @@ function MainApp() {
       )}
 
       {/* --- BOTTOM NAVIGATION BAR --- */}
-      <nav className={`fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 pt-2 ${Capacitor.getPlatform() === 'ios' ? 'pb-7' : 'pb-2'}`}>
+      <nav className={`fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 backdrop-blur-md px-2 pt-2 ${Capacitor.getPlatform() === 'ios' ? 'pb-7' : 'pb-2'}`}>
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-pink-500 via-violet-500 to-cyan-400 shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
         <div className="max-w-md mx-auto flex">
           {[
             { view: 'sprites', name: 'Sprites', Icon: List, tone: 440 },
@@ -4103,8 +4123,8 @@ function MainApp() {
             // A friend's collection is part of the Squad tab.
             const active = activeViewingFriend ? view === 'friends' : currentView === view;
             return (
-              <button key={view} onClick={() => { setShowMoreMenu(false); setCurrentView(view); setActiveViewingFriend(null); playBeep(tone, 'sine', 0.05); if (view === 'comms' && hasUnreadReplies) clearUnreadReplies(); }} className={`flex-1 flex flex-col items-center gap-1 py-1 relative transition-colors ${active ? 'text-cyan-400' : 'text-slate-500'}`}>
-                <Icon className="w-5 h-5" />
+              <button key={view} onClick={() => { setShowMoreMenu(false); setCurrentView(view); setActiveViewingFriend(null); playBeep(tone, 'sine', 0.05); if (view === 'comms' && hasUnreadReplies) clearUnreadReplies(); }} className={`flex-1 flex flex-col items-center gap-1 py-1 relative transition-colors ${active ? 'text-cyan-300' : 'text-slate-500'}`}>
+                <Icon className={`w-5 h-5 ${active ? 'drop-shadow-[0_0_8px_rgba(34,211,238,1)]' : ''}`} />
                 {view === 'comms' && hasUnreadReplies && <span className="absolute top-0.5 right-[28%] w-2 h-2 bg-red-500 rounded-full animate-pulse" />}
                 {view === 'pet' && <PetAttentionDot uid={user.uid} />}
                 <span className="text-[11px] font-medium">{name}</span>
