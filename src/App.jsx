@@ -25,417 +25,47 @@ import PetBadgeCard from './pet/PetBadgeCard';
 import PetLeaderboard from './pet/PetLeaderboard';
 import { statusChips, statusForTab, showDot, cardVariant, emptyListMessage } from './spriteList';
 import { TITLES, titleById, STREAK_SHIELD, nextStreak } from './shop';
+import { isListedIn, isInSeason, isComingIn, isVaulted, seasonNote } from './seasons';
+import {
+  SPRITES_DATABASE, VARIANT_INFO, variantsList, SEASONS, SEASON_LABELS, PATCH_NOTES, totalPossibleStatic,
+  isVariantLocked, variantShort, subscribe, refreshData, dataVersion,
+} from './gameData';
 
-// --- CHAPTER 7 SEASON 4 IMPORTS ---
-import jackrabbitBase from './assets/Jackrabbit Base.webp';
-import jackrabbitGold from './assets/Jackrabbit Gold.webp';
-import jackrabbitCheatMaster from './assets/Jackrabbit Cheat Master.webp';
 
-import shadowBase from './assets/Shadow Base.webp';
-import shadowGold from './assets/Shadow Gold.webp';
-import shadowCheatMaster from './assets/Shadow Cheat Master.webp';
 
-import bushBase from './assets/Bush Base.webp';
-import bushGold from './assets/Bush Gold.webp';
-import bushCheatMaster from './assets/Bush Cheat Master.webp';
 
-import tailsBase from './assets/Tails Base.webp';
-import tailsGold from './assets/Tails Gold.webp';
-import tailsCheatMaster from './assets/Tails Cheat Master.webp';
 
-import killswitchBase from './assets/Killswitch Base.webp';
-import killswitchGold from './assets/Killswitch Gold.webp';
-import killswitchCheatMaster from './assets/Killswitch Cheat Master.webp';
 
-import adventureBase from './assets/Adventure Base.webp';
-import adventureGold from './assets/Adventure Gold.webp';
-import adventureCheatMaster from './assets/Adventure Cheat Master.webp';
 
-import klomboBase from './assets/Klombo Base.webp';
-import klomboGold from './assets/Klombo Gold.webp';
-import klomboCheatMaster from './assets/Klombo Cheat Master.webp';
 
-import jonesyBase from './assets/Jonesy Base.webp';
-import jonesyGold from './assets/Jonesy Gold.webp';
-import jonesyCheatMaster from './assets/Jonesy Cheat Master.webp';
 
-import sonicBase from './assets/Sonic Base.webp';
-import sonicGold from './assets/Sonic Gold.webp';
-import sonicCheatMaster from './assets/Sonic Cheat Master.webp';
 
-import crownBase from './assets/Crown Base.webp';
-import crownGold from './assets/Crown Gold.webp';
-import crownCheatMaster from './assets/Crown Cheat Master.webp';
 
-import eightBitBase from './assets/8-Bit Base.webp';
-import eightBitGold from './assets/8-bit Gold.webp';
-import eightBitCheatMaster from './assets/8-Bit Cheat Master.webp';
 
-import stormScoutBase from './assets/Storm Scount Base.webp';
-import stormScoutGold from './assets/Storm Scout Gold.webp';
-import stormScoutCheatMaster from './assets/Storm Scout Cheat Master.webp';
 
-// --- NEW SPRITES & LOOT HACKER IMPORTS ---
-import jackrabbitLootHacker from './assets/Jackrabbit Hacker.webp';
-import shadowLootHacker from './assets/Shadow Loot Hacker.webp';
-import bushLootHacker from './assets/Bush Loot Hacker.webp';
-import tailsLootHacker from './assets/Tails Loot Hacker.webp';
-import killswitchLootHacker from './assets/Killswitch Loot Hacker.webp';
-import adventureLootHacker from './assets/Adventure Loot Hacker.webp';
-import klomboLootHacker from './assets/Klombo Loot Hacker.webp';
-import jonesyLootHacker from './assets/Jonesy Loot Hacker.webp';
-import sonicLootHacker from './assets/Sonic Loot Hacker.webp';
-import crownLootHacker from './assets/Crown Loot Hacker.webp';
-import eightBitLootHacker from './assets/8-Bit Loot Hacker.webp';
-import stormScoutLootHacker from './assets/Storm Scout Loot Hacker.webp';
 
-import xrayBase from './assets/X-Ray Base.webp';
-import xrayGold from './assets/X-Ray Gold.webp';
-import xrayCheatMaster from './assets/X-Ray Cheat Master.webp';
-import xrayLootHacker from './assets/X-Ray Loot Hacker.webp';
 
-import overshieldBase from './assets/Overshield Base.webp';
-import overshieldGold from './assets/Overshield Gold.webp';
-import overshieldCheatMaster from './assets/Overshield Cheat Master.webp';
-import overshieldLootHacker from './assets/Overshield Loot Hacker.webp';
 
-import megaManBase from './assets/Mega Man Base.webp';
 
-import onigiriBase from './assets/Onigiri Base.webp';
-import onigiriGold from './assets/Onigiri Gold.webp';
-import onigiriCheatMaster from './assets/Onigiri Cheat Master.webp';
-import onigiriLootHacker from './assets/Onigiri Loot Hacker.webp';
 
-// --- BOUNTY HUNTER IMPORTS (EXISTING C7S4 SPRITES) ---
-import jackrabbitBountyHunter from './assets/Jackrabbit Bounty Hunter.webp';
-import shadowBountyHunter from './assets/Shadow Bounty Hunter.webp';
-import bushBountyHunter from './assets/Bush Bounty Hunter.webp';
-import tailsBountyHunter from './assets/Tails Bounty Hunter.webp';
-import killswitchBountyHunter from './assets/Killswitch Bounty Hunter.webp';
-import adventureBountyHunter from './assets/Adventure Bounty Hunter.webp';
-import klomboBountyHunter from './assets/Klombo Bounty Hunter.webp';
-import jonesyBountyHunter from './assets/Jonsey Bounty Hunter.webp'; // Deliberate spelling to match your file
-import sonicBountyHunter from './assets/Sonic Bounty Hunter.webp';
-import crownBountyHunter from './assets/Crown Bounty Hunter.webp';
-import eightBitBountyHunter from './assets/8-Bit Bounty Hunter.webp';
-import stormScoutBountyHunter from './assets/Storm Scout Bounty Hunter.webp';
-import xrayBountyHunter from './assets/X-Ray Bounty Hunter.webp';
-import overshieldBountyHunter from './assets/Overshield Bounty Hunter.webp';
-import onigiriBountyHunter from './assets/Onigiri Bounty Hunter.webp';
 
-// --- NEW C7S4 SPRITES (WAVE 2) IMPORTS ---
-import blinkyBase from './assets/Blinky Base.webp';
-import blinkyGold from './assets/Blinky Gold.webp';
-import blinkyCheatMaster from './assets/Blinky Cheat Master.webp';
-import blinkyLootHacker from './assets/Blinky Loot Hacker.webp';
-import blinkyBountyHunter from './assets/Blinky Bounty Hunter.webp';
 
-import birthdayBase from './assets/Birthday Base.webp';
-import birthdayGold from './assets/Birthday Gold.webp';
-import birthdayCheatMaster from './assets/Birthday Cheat Master.webp';
-import birthdayLootHacker from './assets/Birthday Loot Hacker.webp';
-import birthdayBountyHunter from './assets/Birthday Bounty Hunter.webp';
 
-import crashBandicootBase from './assets/Crash Bandicoot Base.webp';
-import crashBandicootGold from './assets/Crash Bandicoot Gold.webp';
-import crashBandicootCheatMaster from './assets/Crash Bandicoot Cheat Master.webp';
-import crashBandicootLootHacker from './assets/Crash Bandicoot Loot Hacker.webp';
-import crashBandicootBountyHunter from './assets/Crash Bandicoot Bounty Hunter.webp';
 
-import pondBase from './assets/Pond Base.webp';
-import pondGold from './assets/Pond Gold.webp';
-import pondCheatMaster from './assets/Pond Cheat Master.webp';
-import pondLootHacker from './assets/Pond Loot Hacker.webp';
-import pondBountyHunter from './assets/Pond Bounty Hunter.webp';
 
-import morganaBase from './assets/Morgana Base.webp';
-import morganaGold from './assets/Morgana Gold.webp';
-import morganaCheatMaster from './assets/Morgana Cheat Master.webp';
-import morganaLootHacker from './assets/Morgana Loot Hacker.webp';
-import morganaBountyHunter from './assets/Morgana Bounty Hunter.webp';
 
-// --- NEW C7S4 SPRITES (WAVE 3) IMPORTS ---
-import spookyBase from './assets/Spooky Base.webp';
-import spookyGold from './assets/Spooky Gold.webp';
-import spookyCheatMaster from './assets/Spooky Cheat Master.webp';
-import spookyLootHacker from './assets/Spooky Loot Hacker.webp';
-import spookyBountyHunter from './assets/Spooky Bounty Hunter.webp';
 
-import vampireBase from './assets/Vampire Base.webp';
-import vampireGold from './assets/Vampire Gold.webp';
-import vampireCheatMaster from './assets/Vampire Cheat Master.webp';
-import vampireLootHacker from './assets/Vampire Loot Hacker.webp';
-import vampireBountyHunter from './assets/Vampire Bounty Hunter.webp';
 
-import deerBase from './assets/Deer Base.webp';
-import deerGold from './assets/Deer Gold.webp';
-import deerCheatMaster from './assets/Deer Cheat Master.webp';
-import deerLootHacker from './assets/Deer Loot Hacker.webp';
-import deerBountyHunter from './assets/Deer Bounty Hunter.webp';
 
-import dumpsterBase from './assets/Dumpster Base.webp';
-import dumpsterGold from './assets/Dumster Gold.webp';
-import dumpsterCheatMaster from './assets/Dumster Cheat Master.webp';
-import dumpsterLootHacker from './assets/Dumster Loot Hacker.webp';
-import dumpsterBountyHunter from './assets/Dumster Bounty Hunter.webp';
 
 // --- TRICK OR TREAT VARIANTS IMPORTS ---
-import trtJackrabbit from './assets/TrT Jackrabbit.webp';
-import trtShadow from './assets/TrT Shadow.webp';
-import trtBush from './assets/TrT Bush.webp';
-import trtTails from './assets/TrT Tails.webp';
-import trtKillswitch from './assets/TrT Killswitch.webp';
-import trtAdventure from './assets/TrT Adventure.webp';
-import trtKlombo from './assets/TrT Klombo.webp';
-import trtJonesy from './assets/TrT Jonesy.webp';
-import trtSonic from './assets/TrT Sonic.webp';
-import trtCrown from './assets/TrT Crown.webp';
-import trtEightBit from './assets/TrT 8-Bit.webp';
-import trtStormScout from './assets/TrT Storm Scout.webp';
-import trtXRay from './assets/TrT X-Ray.webp';
-import trtOvershield from './assets/TrT Overshield.webp';
-import trtOnigiri from './assets/TrT Onigiri.webp';
-import trtBlinky from './assets/TrT Blinky.webp';
-import trtBirthday from './assets/TrT Birthday.webp';
-import trtCrashBandicoot from './assets/TrT Crash Bandicoot.webp';
-import trtPond from './assets/TrT Pond.webp';
-import trtMorgana from './assets/TrT Morgana.webp';
-import trtSpookyDash from './assets/TrT Spooky Dash.webp';
-import trtVampire from './assets/TrT Vampire.webp';
-import trtTheDeer from './assets/TrT The Deer.webp';
-import trtDumpster from './assets/TrT Dumpster Diver.webp';
 
-// --- EXISTING IMPORTS ---
-import ironMouseBase from './assets/Iron Mouse Base.webp';
-import peelyBase from './assets/Peely Base.webp';
-import peelyGold from './assets/Gold Peely.webp';
-import peelyGummy from './assets/Gummy Peely.webp';
-import peelyGalaxy from './assets/Galaxy Peely.webp';
-import peelyHolofoil from './assets/Holofoil Peely.webp';
-import llamaBase from './assets/Llama Base.webp';
-import llamaGold from './assets/Gold Llama.webp';
-import llamaGummy from './assets/Gummy Llama.webp';
-import llamaGalaxy from './assets/Galaxy Llama.webp';
-import llamaGem from './assets/Gem Llama.webp';
-import zpHolofoil from './assets/Holofoil Zero Point.webp';
-import zpCube from './assets/Cube Zero Point.webp';
-import waterQuack from './assets/Quack Water.webp';
-import earthQuack from './assets/Quack Earth.webp';
-import fireQuack from './assets/Quack Fire.webp';
-import grimGem from './assets/Gem Grim.webp';
-import grimHolofoil from './assets/Holofoil Grim.webp';
-import johnWickBase from './assets/John Wick Base.webp';
-import zpBase from './assets/Zero Point Base.webp';
-import zpGold from './assets/Zero Point Gold.webp';
-import zpGummy from './assets/Zero Point Gummy.webp';
-import zpGalaxy from './assets/Zero Point Galaxy.webp';
-import waterBase from './assets/Water Base.webp';
-import waterGold from './assets/Water Gold.webp';
-import waterGummy from './assets/Water Gummy.webp';
-import waterGalaxy from './assets/Water Galaxy.webp';
-import waterHolofoil from './assets/Water Holofoil.webp';
-import earthBase from './assets/Earth Base.webp';
-import earthGold from './assets/Earth Gold.webp';
-import earthGummy from './assets/Earth Gummy.webp';
-import earthGalaxy from './assets/Earth Galaxy.webp';
-import fireBase from './assets/Fire Base.webp';
-import fireGold from './assets/Fire Gold.webp';
-import fireGummy from './assets/Fire Gummy.webp';
-import fireGalaxy from './assets/Fire Galaxy.webp';
-import fireHolofoil from './assets/Fire Holofoil.webp';
-import duckBase from './assets/Duck Base.webp';
-import duckGold from './assets/Duck Gold.webp';
-import duckGummy from './assets/Duck Gummy.webp';
-import duckGalaxy from './assets/Duck Galaxy.webp';
-import dreamBase from './assets/Dream Base.webp';
-import dreamGold from './assets/Dream Gold.webp';
-import dreamGummy from './assets/Dream Gummy.webp';
-import dreamGalaxy from './assets/Dream Galaxy.webp';
-import demonBase from './assets/Demon Base.webp';
-import demonGold from './assets/Demon Gold.webp';
-import demonGummy from './assets/Demon Gummy.webp';
-import demonGalaxy from './assets/Demon Galaxy.webp';
-import punkBase from './assets/Punk Base.webp';
-import punkGold from './assets/Punk Gold.webp';
-import punkGummy from './assets/Punk Gummy.webp';
-import punkGalaxy from './assets/Punk Galaxy.webp';
-import peanutBase from './assets/Burnt Peanut Base.webp';
-import ghostBase from './assets/Ghost Base.webp';
-import ghostGold from './assets/Ghost Gold.webp';
-import ghostGummy from './assets/Ghost Gummy.webp';
-import ghostGalaxy from './assets/Ghost Galaxy.webp';
-import ghostHolofoil from './assets/Ghost Holofoil.webp';
-import kingBase from './assets/King Base.webp';
-import kingGold from './assets/King Gold.webp';
-import kingGummy from './assets/King Gummy.webp';
-import kingGalaxy from './assets/King Galaxy.webp';
-import kingHolofoil from './assets/King Holofoil.webp';
-import auraBase from './assets/Aura Base.webp';
-import auraGold from './assets/Aura Gold.webp';
-import auraGummy from './assets/Aura Gummy.webp';
-import auraGalaxy from './assets/Aura Galaxy.webp';
-import bossBase from './assets/Boss Base.webp';
-import bossGold from './assets/Boss Gold.webp';
-import bossGummy from './assets/Boss Gummy.webp';
-import bossGalaxy from './assets/Boss Galaxy.webp';
-import fishyBase from './assets/Fishy Base.webp';
-import fishyGold from './assets/Fishy Gold.webp';
-import fishyGummy from './assets/Fishy Gummy.webp';
-import fishyGalaxy from './assets/Fishy Galaxy.webp';
-import grimBase from './assets/Grim Base.webp';
-import grimGold from './assets/Grim Gold.webp';
-import grimGummy from './assets/Grim Gummy.webp';
-import grimGalaxy from './assets/Grim Galaxy.webp';
-import strikerBase from './assets/Striker Base.webp';
-import strikerGold from './assets/Striker Gold.webp';
-import strikerGummy from './assets/Striker Gummy.webp';
-import strikerGalaxy from './assets/Striker Galaxy.webp';
-import strikerHolofoil from './assets/Striker Holofoil.webp';
-import airBase from './assets/Air base.webp';
-import airGold from './assets/Air gold.webp';
-import airGummy from './assets/Air gummy.webp';
-import airGalaxy from './assets/Air galaxy.webp';
-import airHolofoil from './assets/Air holofoil.webp';
-import sevenBase from './assets/Seven base.webp';
-import sevenGold from './assets/Seven gold.webp';
-import sevenGummy from './assets/Seven gummy.webp';
-import sevenGalaxy from './assets/Seven galaxy.webp';
-import sevenHolofoil from './assets/Seven holofoil.webp';
-import batmanBase from './assets/Batman base.webp';
-import batmanGold from './assets/Batman gold.webp';
-import batmanGummy from './assets/Batman gummy.webp';
-import batmanGalaxy from './assets/Batman galaxy.webp';
-import batmanHolofoil from './assets/Batman holofoil.webp';
-import polloBase from './assets/Pollo Base.webp';
-import viniBase from './assets/Vini Jr Base.webp';
-import cubeBatman from './assets/Cube Batman.webp';
-import cubeEarth from './assets/Cube Earth.webp';
-import cubeFire from './assets/Cube Fire.webp';
-import cubeDream from './assets/Cube Dream.webp';
-import cubePunk from './assets/Cube Punk.webp';
-import cubeFishy from './assets/Cube Fishy.webp';
-import cubeBoss from './assets/Cube Boss.webp';
-import cubeGrim from './assets/Cube Grim.webp';
-import gemZeroPoint from './assets/Gem Zero Point.webp';
-import gemWater from './assets/Gem Water.webp';
-import gemEarth from './assets/Gem Earth.webp';
-import gemDuck from './assets/Gem Duck.webp';
-import gemDemon from './assets/Gem Demon.webp';
-import gemPunk from './assets/Gem Punk.webp';
-import gemAura from './assets/Gem Aura.webp';
-import quackZeroPoint from './assets/Quack Zero Point.webp';
-// --- WAVE 4 SPRITES: Honey, One Wish Willow ---
-import honeyBase from './assets/Base Honey.webp';
-import honeyGold from './assets/Gold Honey.webp';
-import honeyCheatMaster from './assets/Cheatmaster Honey.webp';
-import honeyLootHacker from './assets/Loot Hacker Honey.webp';
-import honeyBountyHunter from './assets/Bounty Hunter Honey.webp';
-import trtHoney from './assets/TrT Honey.webp';
-import oneWishWillowBase from './assets/Base One Wish Willow.webp';
-import oneWishWillowGold from './assets/Gold One Wish Willow.webp';
-import oneWishWillowCheatMaster from './assets/Cheatmaster One Wish Willow.webp';
-import oneWishWillowLootHacker from './assets/Loot Hacker One Wish Willow.webp';
-import oneWishWillowBountyHunter from './assets/Bounty Hunter One Wish Willow.webp';
-import trtOneWishWillow from './assets/TrT One Wish Willow.webp';
 // --- QUACK VARIANTS FOR SEASON 4 SPRITES ---
-import quackBush from './assets/Quack Bush.webp';
-import quackAdventure from './assets/Quack Adventure.webp';
-import quackKlombo from './assets/Quack Klombo.webp';
-import quackJonesy from './assets/Quack Jonesy.webp';
-import quackSpooky from './assets/Quack Spooky.webp';
-// --- CHAPTER 7 : MS SPRITES ---
-import halfpeeldBase from "./assets/Halfpeel'd Base.webp";
-import halfpeeldFortune from "./assets/Halfpeel'd Fortune.webp";
-import halfpeeldCursed from "./assets/Halfpeel'd Cursed.webp";
-import rePeteBase from "./assets/Re-Pete Base.webp";
-import rePeteFortune from "./assets/Re-Pete Fortune.webp";
-import rePeteCursed from "./assets/Re-Pete Cursed.webp";
-import barryOFishBase from "./assets/Barry O'Fish Base.webp";
-import barryOFishFortune from "./assets/Barry O'Fish Fortune.webp";
-import barryOFishCursed from "./assets/Barry O'Fish Cursed.webp";
-import chesterBase from "./assets/Chester Base.webp";
-import chesterFortune from "./assets/Chester Fortune.webp";
-import chesterCursed from "./assets/Chester Cursed.webp";
-import exmarksBase from "./assets/Exmarks Base.webp";
-import exmarksFortune from "./assets/Exmarks Fortune.webp";
-import exmarksCursed from "./assets/Exmarks Cursed.webp";
-import wayfinderBase from "./assets/Wayfinder Base.webp";
-import wayfinderFortune from "./assets/Wayfinder Fortune.webp";
-import wayfinderCursed from "./assets/Wayfinder Cursed.webp";
-import kelperBase from "./assets/Kelper Base.webp";
-import kelperFortune from "./assets/Kelper Fortune.webp";
-import kelperCursed from "./assets/Kelper Cursed.webp";
-import sweetDreamsBase from "./assets/Sweet Dreams Base.webp";
-import lilSquibblyBase from "./assets/Lil' Squibbly Base.webp";
-import lilSquibblyFortune from "./assets/Lil' Squibbly Fortune.webp";
-import lilSquibblyCursed from "./assets/Lil' Squibbly Cursed.webp";
-import lilFlackoBase from "./assets/Lil' Flacko Base.webp";
-import lilFlackoFortune from "./assets/Lil' Flacko Fortune.webp";
-import lilFlackoCursed from "./assets/Lil' Flacko Cursed.webp";
-import lilUziVertJrBase from "./assets/Lil' Uzi Vert Jr Base.webp";
-import lilUziVertJrFortune from "./assets/Lil' Uzi Vert Jr Fortune.webp";
-import lilUziVertJrCursed from "./assets/Lil' Uzi Vert Jr Cursed.webp";
-import plundarrghBase from "./assets/Plundarrgh Base.webp";
-import plundarrghFortune from "./assets/Plundarrgh Fortune.webp";
-import plundarrghCursed from "./assets/Plundarrgh Cursed.webp";
-import transponderSnailBase from "./assets/Transponder Snail Base.webp";
 
 // --- Gold for Ch 7: MS ---
-import halfpeeldGold from "./assets/Halfpeel'd Gold.webp";
-import rePeteGold from "./assets/Re-Pete Gold.webp";
-import barryOFishGold from "./assets/Barry O'Fish Gold.webp";
-import chesterGold from "./assets/Chester Gold.webp";
-import exmarksGold from "./assets/Exmarks Gold.webp";
-import wayfinderGold from "./assets/Wayfinder Gold.webp";
-import kelperGold from "./assets/Kelper Gold.webp";
-import lilSquibblyGold from "./assets/Lil' Squibbly Gold.webp";
-import lilFlackoGold from "./assets/Lil' Flacko Gold.webp";
-import lilUziVertJrGold from "./assets/Lil' Uzi Vert Jr Gold.webp";
-import plundarrghGold from "./assets/Plundarrgh Gold.webp";
 // --- Ch 7: MS wave 2 ---
-import squiplashBase from "./assets/Squiplash Base.webp";
-import squiplashFortune from "./assets/Squiplash Fortune.webp";
-import squiplashCursed from "./assets/Squiplash Cursed.webp";
-import squiplashGold from "./assets/Squiplash Gold.webp";
-import sirOscarBase from "./assets/Sir Oscar The Second Base.webp";
-import sirOscarFortune from "./assets/Sir Oscar The Second Fortune.webp";
-import sirOscarCursed from "./assets/Sir Oscar The Second Cursed.webp";
-import sirOscarGold from "./assets/Sir Oscar The Second Gold.webp";
-import miniMikuBase from "./assets/Mini Miku Base.webp";
-import miniMikuFortune from "./assets/Mini Miku Fortune.webp";
-import miniMikuCursed from "./assets/Mini Miku Cursed.webp";
-import miniMikuGold from "./assets/Mini Miku Gold.webp";
-import zeeBase from "./assets/Zee Base.webp";
 
-// --- CHAPTER 8 : SEASON 1 SPRITES ---
-import noxBase from "./assets/Nox Base.webp";
-import noxInfinite from "./assets/Nox Infinite.webp";
-import specksBase from "./assets/Specks Base.webp";
-import specksInfinite from "./assets/Specks Infinite.webp";
-import stitchupBase from "./assets/Stitchhup Base.webp";
-import stitchupInfinite from "./assets/Stitchhup Infinite.webp";
-import fixemBase from "./assets/Fixem Base.webp";
-import fixemInfinite from "./assets/Fixem Infinite.webp";
-import burdieBase from "./assets/Burdie Base.webp";
-import burdieInfinite from "./assets/Burdee Infinite.webp";
-import durrryBase from "./assets/Durrry Base.webp";
-import durrryInfinite from "./assets/Durrry Infinite.webp";
-import maddivalBase from "./assets/Maddival Base.webp";
-import maddivalInfinite from "./assets/Maddival Infinite.webp";
-import cammoBase from "./assets/Cammo Base.webp";
-import cammoInfinite from "./assets/Camo Infinite.webp";
-import dirkBase from "./assets/Dirk Base.webp";
-import dirkInfinite from "./assets/Dirk Infinite.webp";
-import finBase from "./assets/Fin Base.webp";
-import finInfinite from "./assets/Fin Infinite.webp";
-import noxOutOfTime from "./assets/Nox Out of Time.webp";
 
-const variantsList = ['base', 'gold', 'gummy', 'galaxy', 'holofoil', 'cube', 'gem', 'quack', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat', 'fortune', 'cursed', 'infinite', 'outoftime'];
-const LOCKED_VARIANTS = {};
-
-const isVariantLocked = (spriteId, variant) => {
-  return LOCKED_VARIANTS[spriteId]?.includes(variant) || false;
-};
 
 // The owner's account (same id as in firestore.rules). Only it gets the profile's "Admin Override" aura panel.
 const ADMIN_UID = 'G7MQ2w1jijYhXEqXk6DiwMAo2AB3';
@@ -549,390 +179,10 @@ const isAuraOnSale = (key, now = Date.now()) => {
   return !w || (now >= Date.parse(w.from) && now < Date.parse(w.until));
 };
 
-const SPRITES_DATABASE = [
-  { id: "iron-mouse", name: "Iron Mouse", rarity: "Mythic", season: 'C7S3', images: { base: ironMouseBase }, variants: ['base'], baseAbility: "Regenerate health over time when low. While regenerating, gain Cloak and low gravity! Health regenerated to increases at each Level Up: 60 Health -> 70 Health -> 80 Health -> 90 Health -> 100 Health" },
-  { id: "john-wick", name: "John Wick", rarity: "Mythic", season: 'C7S3', images: { base: johnWickBase }, variants: ['base'], baseAbility: "Reveals nearby enemies after you knock or eliminate another player. Sprite level stays exactly as found. Only Sprite usable in Fortnite Reload (Simpsons Reload Mode). Claiming in Reload unlocks it for Battle Royale and other modes." },
-  { id: "peely", name: "Peely", rarity: "Legendary", season: 'C7S3', images: { base: peelyBase, gold: peelyGold, gummy: peelyGummy, galaxy: peelyGalaxy, holofoil: peelyHolofoil }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil'], baseAbility: "Emits a ping for players with rare sprites nearby, but marks you on the map. Ping radius increases at each Level Up: 40m -> 50m -> 60m -> 70m -> 80m" },
-  { id: "llama", name: "Llama", rarity: "Legendary", season: 'C7S3', images: { base: llamaBase, gold: llamaGold, gummy: llamaGummy, galaxy: llamaGalaxy, gem: llamaGem }, variants: ['base', 'gold', 'gummy', 'galaxy', 'gem'], baseAbility: "Opening ammo boxes has a chance to grant a weapon upgrade. Chance increases at each Level Up: 5% -> 10% -> 15% -> 17% -> 20%" },
-  { id: "zero-point", name: "Zero Point", rarity: "Mythic", season: 'C7S3', images: { base: zpBase, gold: zpGold, gummy: zpGummy, galaxy: zpGalaxy, holofoil: zpHolofoil, cube: zpCube, gem: gemZeroPoint, quack: quackZeroPoint }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil', 'cube', 'gem', 'quack'], baseAbility: "Spawn a Shield Bubble Jr. when you use a healing item on yourself (excluding splashes and grenades). Duration at each Level Up: 6s -> 7s -> 8s -> 9s -> 10s." },
-  { id: "burnt-peanut", name: "Burnt Peanut", rarity: "Mythic", season: 'C7S3', images: { base: peanutBase, gold: peanutBase, gummy: peanutBase, galaxy: peanutBase }, variants: ['base'], baseAbility: "Goop! When eliminating players, you may find more loot. Sometimes mythic! Chance at each Level Up: 20% -> 30% -> 40% -> 50% -> 60% chance (10% chance to find Mythic at Max Level!)." },
-  { id: "batman", name: "Batman", rarity: "Mythic", season: 'C7S3', images: { base: batmanBase, gold: batmanGold, gummy: batmanGummy, galaxy: batmanGalaxy, holofoil: batmanHolofoil, cube: cubeBatman }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil', 'cube'], baseAbility: "Grants the ability to launch in the air and deploy the Bat Cape!" },
-  { id: "vini-jr", name: "Vini Jr", rarity: "Mythic", season: 'C7S3', images: { base: viniBase, gold: viniBase, gummy: viniBase, galaxy: viniBase, holofoil: viniBase }, variants: ['base'], baseAbility: "Sprinting for a short time makes your slide destructive. Slidekicking enemies increases rate of fire and reload speed. Increases in power at each Level Up: 40 dmg / 10% fire rate -> 45 dmg / 20% fire rate -> 50 dmg / 30% fire rate -> 55 dmg / 40% fire rate -> 60 dmg / 50% fire rate" },
-  { id: "pollo", name: "Pollo", rarity: "Mythic", season: 'C7S3', images: { base: polloBase, gold: polloBase, gummy: polloBase, galaxy: polloBase, holofoil: polloBase }, variants: ['base'], baseAbility: "Upon earning an elimination, slowly replenish shield for you and nearby squad members for a duration. Duration increases at each Level Up: 6 Seconds -> 7 Seconds -> 8 Seconds -> 9 Seconds -> 10 Seconds" },
-  { id: "dream", name: "Dream", rarity: "Legendary", season: 'C7S3', images: { base: dreamBase, gold: dreamGold, gummy: dreamGummy, galaxy: dreamGalaxy, cube: cubeDream }, variants: ['base', 'gold', 'gummy', 'galaxy', 'cube'], baseAbility: "Grants a random item at each level, exploding with legendary loot at Max Level. Loot value increases at each Level Up!" },
-  { id: "punk", name: "Punk", rarity: "Legendary", season: 'C7S3', images: { base: punkBase, gold: punkGold, gummy: punkGummy, galaxy: punkGalaxy, cube: cubePunk, gem: gemPunk }, variants: ['base', 'gold', 'gummy', 'galaxy', 'cube'], baseAbility: "Does nothing until Level 5, in which it will always grant a buff for unlimited ammo." },
-  { id: "boss", name: "Boss", rarity: "Legendary", season: 'C7S3', images: { base: bossBase, gold: bossGold, gummy: bossGummy, galaxy: bossGalaxy, cube: cubeBoss }, variants: ['base', 'gold', 'gummy', 'galaxy', 'cube'], baseAbility: "Grants an increase to your max HP and Shield. Increases at each Level Up: 5 -> 10 -> 15 -> 20 -> 25 HP/Shield." },
-  { id: "grim", name: "Grim", rarity: "Mythic", season: 'C7S3', images: { base: grimBase, gold: grimGold, gummy: grimGummy, galaxy: grimGalaxy, holofoil: grimHolofoil, cube: cubeGrim, gem: grimGem }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil', 'cube', 'gem'], baseAbility: "Players who attack you are marked for a duration. Duration at each Level Up: 3s -> 3.5s -> 4s -> 4.5s -> 5s." },
-  { id: "seven", name: "Seven", rarity: "Legendary", season: 'C7S3', images: { base: sevenBase, gold: sevenGold, gummy: sevenGummy, galaxy: sevenGalaxy, holofoil: sevenHolofoil }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil'], baseAbility: "Enemy player foot trails are visible in the world for your Squad. Duration increases at each Level Up: 10 Seconds -> 15 Seconds -> 20 Seconds -> 25 Seconds -> 30 Second foot trails." },
-  { id: "duck", name: "Duck", rarity: "Epic", season: 'C7S3', images: { base: duckBase, gold: duckGold, gummy: duckGummy, galaxy: duckGalaxy, gem: gemDuck }, variants: ['base', 'gold', 'gummy', 'galaxy', 'gem'], baseAbility: "Emoting or Jamming replenishes shields. Increases in power at each Level Up: 2 -> 3 -> 4 -> 6 -> 8 Shield per tick." },
-  { id: "demon", name: "Demon", rarity: "Epic", season: 'C7S3', images: { base: demonBase, gold: demonGold, gummy: demonGummy, galaxy: demonGalaxy, gem: gemDemon }, variants: ['base', 'gold', 'gummy', 'galaxy', 'gem'], baseAbility: "Siphon some health and shields when you eliminate an opponent. Increases in power at each Level Up: 10 -> 15 -> 20 -> 25 -> 30 Healing per elimination." },
-  { id: "ghost", name: "Ghost", rarity: "Epic", season: 'C7S3', images: { base: ghostBase, gold: ghostGold, gummy: ghostGummy, galaxy: ghostGalaxy, holofoil: ghostHolofoil }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil'], baseAbility: "Grants cloak for a duration upon reloading. Increases in duration at each Level Up: 3s -> 3.5s -> 4s -> 4.5s -> 5s." },
-  { id: "king", name: "King", rarity: "Epic", season: 'C7S3', images: { base: kingBase, gold: kingGold, gummy: kingGummy, galaxy: kingGalaxy, holofoil: kingHolofoil }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil'], baseAbility: "Your Pickaxe deals more damage. Increases in damage at each Level Up: 30 -> 40 -> 60 -> 80 -> 120 bonus damage." },
-  { id: "aura", name: "Aura", rarity: "Epic", season: 'C7S3', images: { base: auraBase, gold: auraGold, gummy: auraGummy, galaxy: auraGalaxy, gem: gemAura }, variants: ['base', 'gold', 'gummy', 'galaxy', 'gem'], baseAbility: "Gain a Shock Rock charge when you deal enough damage to enemies! Required damage decreases at each Level Up: 175 -> 150 -> 125 -> 100 -> 75 Damage to trigger." },
-  { id: "striker", name: "Striker", rarity: "Epic", season: 'C7S3', images: { base: strikerBase, gold: strikerGold, gummy: strikerGummy, galaxy: strikerGalaxy, holofoil: strikerHolofoil }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil'], baseAbility: "Gain the Overdrive effect when you Mantle, Hurdle, or Wall Scramble. Duration increases at each Level Up: 6s -> 7s -> 8s -> 9s -> 10s of Overdrive." },
-  { id: "water", name: "Water", rarity: "Rare", season: 'C7S3', images: { base: waterBase, gold: waterGold, gummy: waterGummy, galaxy: waterGalaxy, holofoil: waterHolofoil, gem: gemWater, quack: waterQuack }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil', 'gem', 'quack'], baseAbility: "Replenish shields while standing in water! Increases in power at each Level Up: 2 -> 3 -> 4 -> 5 -> 6 Shield per tick." },
-  { id: "earth", name: "Earth", rarity: "Rare", season: 'C7S3', images: { base: earthBase, gold: earthGold, gummy: earthGummy, galaxy: earthGalaxy, cube: cubeEarth, gem: gemEarth, quack: earthQuack }, variants: ['base', 'gold', 'gummy', 'galaxy', 'cube', 'gem', 'quack'], baseAbility: "You have a chance to find additional rare items when opening chests. Chance increases at each Level Up: 10% -> 12.5% -> 15% -> 17.5% -> 20% chance." },
-  { id: "fire", name: "Fire", rarity: "Rare", season: 'C7S3', images: { base: fireBase, gold: fireGold, gummy: fireGummy, galaxy: fireGalaxy, holofoil: fireHolofoil, cube: cubeFire, quack: fireQuack }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil', 'cube', 'quack'], baseAbility: "Creates a fiery burst when you deal enough damage to an enemy! Required damage decreases at each Level Up: 150 -> 125 -> 100 -> 75 -> 50 Damage to trigger." },
-  { id: "fishy", name: "Fishy", rarity: "Rare", season: 'C7S3', images: { base: fishyBase, gold: fishyGold, gummy: fishyGummy, galaxy: fishyGalaxy, cube: cubeFishy }, variants: ['base', 'gold', 'gummy', 'galaxy', 'cube'], baseAbility: "Swim speed greatly increased. Taking damage also briefly increases movement speed. Tiers: 25%/10% -> 50%/20% -> 100%/30% -> 150%/40% -> 200%/50% bonuses." },
-  { id: "air", name: "Air", rarity: "Rare", season: 'C7S3', images: { base: airBase, gold: airGold, gummy: airGummy, galaxy: airGalaxy, holofoil: airHolofoil }, variants: ['base', 'gold', 'gummy', 'galaxy', 'holofoil'], baseAbility: "Increases sprinting speed and jump height. Also nullifies fall damage. Jump height increased with each Level Up!" },
 
-  // --- NEW SEASON 4 SPRITES ---
-  { id: "jackrabbit", name: "Jackrabbit", rarity: "Legendary", season: 'C7S4', images: { base: jackrabbitBase, gold: jackrabbitGold, cheatmaster: jackrabbitCheatMaster, loothacker: jackrabbitLootHacker, bountyhunter: jackrabbitBountyHunter, trickortreat: trtJackrabbit }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Grants the ability to perform another jump while mid-air! Cooldown between jumps decreases with each Level Up!" },
-  { id: "shadow", name: "Shadow", rarity: "Epic", season: 'C7S4', images: { base: shadowBase, gold: shadowGold, cheatmaster: shadowCheatMaster, loothacker: shadowLootHacker, bountyhunter: shadowBountyHunter, trickortreat: trtShadow }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Automatically reload unequipped weapons over time. Reloads equipped weapon at max level. Automatic reload gets faster with each Level Up!" },
-  { id: "bush", name: "Bush", rarity: "Rare", season: 'C7S4', images: { base: bushBase, gold: bushGold, quack: quackBush, cheatmaster: bushCheatMaster, loothacker: bushLootHacker, bountyhunter: bushBountyHunter, trickortreat: trtBush }, variants: ['base', 'gold', 'quack', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Grants a bush on you after a duration, gain a bush on elimination at max level. Time between bush activating decreases with each Level Up!" },
-  { id: "tails", name: "Tails", rarity: "Epic", season: 'C7S4', images: { base: tailsBase, gold: tailsGold, cheatmaster: tailsCheatMaster, loothacker: tailsLootHacker, bountyhunter: tailsBountyHunter, trickortreat: trtTails }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Grants the ability to hover with the Help of Tails! Hover speed increased with each Level Up!" },
-  { id: "killswitch", name: "Killswitch", rarity: "Legendary", season: 'C7S4', images: { base: killswitchBase, gold: killswitchGold, cheatmaster: killswitchCheatMaster, loothacker: killswitchLootHacker, bountyhunter: killswitchBountyHunter, trickortreat: trtKillswitch }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Enter Hangtime with improved accuracy when aiming while jumping and falling. Accuracy increases with each Level Up!" },
-  { id: "adventure", name: "Adventure", rarity: "Rare", season: 'C7S4', images: { base: adventureBase, gold: adventureGold, quack: quackAdventure, cheatmaster: adventureCheatMaster, loothacker: adventureLootHacker, bountyhunter: adventureBountyHunter, trickortreat: trtAdventure }, variants: ['base', 'gold', 'quack', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Upgrades a random item in the player's inventory with each Level Up!" },
-  { id: "klombo", name: "Klombo", rarity: "Mythic", season: 'C7S4', images: { base: klomboBase, gold: klomboGold, quack: quackKlombo, cheatmaster: klomboCheatMaster, loothacker: klomboLootHacker, bountyhunter: klomboBountyHunter, trickortreat: trtKlombo }, variants: ['base', 'gold', 'quack', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Grants random items at each level, only levels up by consuming items. Item quality increases with each Level Up!" },
-  { id: "jonesy", name: "Jonesy", rarity: "Rare", season: 'C7S4', images: { base: jonesyBase, gold: jonesyGold, quack: quackJonesy, cheatmaster: jonesyCheatMaster, loothacker: jonesyLootHacker, bountyhunter: jonesyBountyHunter, trickortreat: trtJonesy }, variants: ['base', 'gold', 'quack', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Recover some health or shields after being damaged after a short duration. Increase amount healed with each Level Up!" },
-  { id: "sonic", name: "Sonic", rarity: "Epic", season: 'C7S4', images: { base: sonicBase, gold: sonicGold, cheatmaster: sonicCheatMaster, loothacker: sonicLootHacker, bountyhunter: sonicBountyHunter, trickortreat: trtSonic }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Gotta Go Fast! Sprint faster with each Level Up!" },
-  { id: "crown", name: "Crown", rarity: "Mythic", season: 'C7S4', images: { base: crownBase, gold: crownGold, cheatmaster: crownCheatMaster, loothacker: crownLootHacker, bountyhunter: crownBountyHunter, trickortreat: trtCrown }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Only levels up by winning matches. Level up faster with Crown Wins. New variants unlocked after mastering!" },
-  { id: "eight-bit", name: "8-Bit", rarity: "Rare", season: 'C7S4', images: { base: eightBitBase, gold: eightBitGold, cheatmaster: eightBitCheatMaster, loothacker: eightBitLootHacker, bountyhunter: eightBitBountyHunter, trickortreat: trtEightBit }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Find an 8-Bit Shotgun in your first chest and gain a score multiplier for it." },
-  { id: "storm-scout", name: "Storm Scout", rarity: "Rare", season: 'C7S4', images: { base: stormScoutBase, gold: stormScoutGold, cheatmaster: stormScoutCheatMaster, loothacker: stormScoutLootHacker, bountyhunter: stormScoutBountyHunter, trickortreat: trtStormScout }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Applies Overdrive after taking a certain amount of storm damage. Reveals future Storm Circles at max level. Reduces damage to trigger overdrive with each Level Up!" },
-  { id: "x-ray", name: "X-Ray", rarity: "Legendary", season: 'C7S4', images: { base: xrayBase, gold: xrayGold, cheatmaster: xrayCheatMaster, loothacker: xrayLootHacker, bountyhunter: xrayBountyHunter, trickortreat: trtXRay }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Periodically mark enemies in an area around you. Mark more often and in a larger radius with each Level Up!" },
-  { id: "overshield", name: "Overshield", rarity: "Epic", season: 'C7S4', images: { base: overshieldBase, gold: overshieldGold, cheatmaster: overshieldCheatMaster, loothacker: overshieldLootHacker, bountyhunter: overshieldBountyHunter, trickortreat: trtOvershield }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Grants overshield, scaling with level." },
-  { id: "mega-man", name: "Mega Man", rarity: "Rare", season: 'C7S4', images: { base: megaManBase }, variants: ['base'], baseAbility: "Slip and slide around with reduced friction while Sliding. Slide farther with each Level Up!" },
-  { id: "onigiri", name: "Onigiri", rarity: "Rare", season: 'C7S4', images: { base: onigiriBase, gold: onigiriGold, cheatmaster: onigiriCheatMaster, loothacker: onigiriLootHacker, bountyhunter: onigiriBountyHunter, trickortreat: trtOnigiri }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Applies Overdrive after eating or drinking a Consumable. Overdrive lasts longer with each Level Up!" },
 
-  // --- NEW WAVE 2 SPRITES ---
-  { id: "blinky", name: "Blinky", rarity: "Legendary", season: 'C7S4', images: { base: blinkyBase, gold: blinkyGold, cheatmaster: blinkyCheatMaster, loothacker: blinkyLootHacker, bountyhunter: blinkyBountyHunter, trickortreat: trtBlinky }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Grants cloak for a duration when you take damage. Cloak duration increases with each Level Up!" },
-  { id: "birthday", name: "Birthday", rarity: "Rare", season: 'C7S4', images: { base: birthdayBase, gold: birthdayGold, cheatmaster: birthdayCheatMaster, loothacker: birthdayLootHacker, bountyhunter: birthdayBountyHunter, trickortreat: trtBirthday }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Opening chests has a chance to spawn a piece of cake. Eliminations can spawn cake at max level. Chance to spawn cake increases with each Level Up!" },
-  { id: "crash-bandicoot", name: "Crash Bandicoot", rarity: "Legendary", season: 'C7S4', images: { base: crashBandicootBase, gold: crashBandicootGold, cheatmaster: crashBandicootCheatMaster, loothacker: crashBandicootLootHacker, bountyhunter: crashBandicootBountyHunter, trickortreat: trtCrashBandicoot }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "(Active - Jump In Air) Triggers a whirlwind attack, damaging and knocking back nearby enemies. Damage increases and cooldown decreases with each Level Up!" },
-  { id: "pond", name: "Pond", rarity: "Epic", season: 'C7S4', images: { base: pondBase, gold: pondGold, cheatmaster: pondCheatMaster, loothacker: pondLootHacker, bountyhunter: pondBountyHunter, trickortreat: trtPond }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "(Active) - Jump shortly after landing to trigger a Super Jump, if charges are present. Gain charges over time. Super jump strength increases and cooldown decreases with each Level Up!" },
-  { id: "morgana", name: "Morgana", rarity: "Epic", season: 'C7S4', images: { base: morganaBase, gold: morganaGold, cheatmaster: morganaCheatMaster, loothacker: morganaLootHacker, bountyhunter: morganaBountyHunter, trickortreat: trtMorgana }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Increases the effectiveness of healing items. Healing effectiveness increases with each Level Up!" },
 
-  // --- NEW WAVE 3 SPRITES ---
-  { id: "spooky-dash", name: "Spooky Dash", rarity: "Mythic", season: 'C7S4', images: { base: spookyBase, gold: spookyGold, quack: quackSpooky, cheatmaster: spookyCheatMaster, loothacker: spookyLootHacker, bountyhunter: spookyBountyHunter, trickortreat: trtSpookyDash }, variants: ['base', 'gold', 'quack', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "(Active - Jump in Air) Spooky Dash lets you phase through some objects. Gains charge over time. Charge cooldown decreases with each Level Up!" },
-  { id: "vampire", name: "Vampire", rarity: "Legendary", season: 'C7S4', images: { base: vampireBase, gold: vampireGold, cheatmaster: vampireCheatMaster, loothacker: vampireLootHacker, bountyhunter: vampireBountyHunter, trickortreat: trtVampire }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Recover health when damaging an enemy. Health recovered percent increases with each Level Up!" },
-  { id: "the-deer", name: "The Deer", rarity: "Legendary", season: 'C7S4', images: { base: deerBase, gold: deerGold, cheatmaster: deerCheatMaster, loothacker: deerLootHacker, bountyhunter: deerBountyHunter, trickortreat: trtTheDeer }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Melee attacks deal more damage. Melee attack damage increases with each Level Up!" },
-  { id: "dumpster-dive", name: "Dumpster Dive", rarity: "Epic", season: 'C7S4', images: { base: dumpsterBase, gold: dumpsterGold, cheatmaster: dumpsterCheatMaster, loothacker: dumpsterLootHacker, bountyhunter: dumpsterBountyHunter, trickortreat: trtDumpster }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Food provides bonus healing. Find food when jumping out of hiding props, and a small chance when opening containers. Find better food with each Level Up!" },
-
-  // --- NEW WAVE 4 SPRITES ---
-  { id: "honey", name: "Honey", rarity: "Epic", season: 'C7S4', images: { base: honeyBase, gold: honeyGold, cheatmaster: honeyCheatMaster, loothacker: honeyLootHacker, bountyhunter: honeyBountyHunter, trickortreat: trtHoney }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Chance to spawn bees at the hit location upon dealing damage with a ranged weapon." },
-  { id: "one-wish-willow", name: "One Wish Willow", rarity: "Mythic", season: 'C7S4', images: { base: oneWishWillowBase, gold: oneWishWillowGold, cheatmaster: oneWishWillowCheatMaster, loothacker: oneWishWillowLootHacker, bountyhunter: oneWishWillowBountyHunter, trickortreat: trtOneWishWillow }, variants: ['base', 'gold', 'cheatmaster', 'loothacker', 'bountyhunter', 'trickortreat'], baseAbility: "Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map." },
-
-  // --- CHAPTER 7 : MS SPRITES (a whole new season) ---
-  { id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare", season: 'C7MS', images: { base: halfpeeldBase, gold: halfpeeldGold, fortune: halfpeeldFortune, cursed: halfpeeldCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Marks eliminations on the map. Effect radius increases with each level up!" },
-  { id: "re-pete", name: "Re-Pete", rarity: "Rare", season: 'C7MS', images: { base: rePeteBase, gold: rePeteGold, fortune: rePeteFortune, cursed: rePeteCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Increases reload speed, with a chance that reloading refunds ammo. Reload faster and higher chance of ammo refunds with each Level Up!" },
-  { id: "barry-ofish", name: "Barry O'Fish", rarity: "Rare", season: 'C7MS', images: { base: barryOFishBase, gold: barryOFishGold, fortune: barryOFishFortune, cursed: barryOFishCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Reduces tactical sprint stamina drain when in water. Gain Slap at max level!" },
-  { id: "chester", name: "Chester", rarity: "Epic", season: 'C7MS', images: { base: chesterBase, gold: chesterGold, fortune: chesterFortune, cursed: chesterCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!" },
-  { id: "exmarks", name: "Exmarks", rarity: "Epic", season: 'C7MS', images: { base: exmarksBase, gold: exmarksGold, fortune: exmarksFortune, cursed: exmarksCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at Max Level!" },
-  { id: "wayfinder", name: "Wayfinder", rarity: "Rare", season: 'C7MS', images: { base: wayfinderBase, gold: wayfinderGold, fortune: wayfinderFortune, cursed: wayfinderCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Reveals Sprites nearby and grants more items when opening Buried Chests. Sprite detection radius increases with each Level Up!" },
-  { id: "kelper", name: "Kelper", rarity: "Epic", season: 'C7MS', images: { base: kelperBase, gold: kelperGold, fortune: kelperFortune, cursed: kelperCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Restores health over time when in water. Increased amount of health with each Level Up!" },
-  { id: "sweet-dreams", name: "Sweet Dreams", rarity: "Mythic", season: 'C7MS', images: { base: sweetDreamsBase }, variants: ['base'], baseAbility: "Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!" },
-  { id: "lil-squibbly", name: "Lil' Squibbly", rarity: "Epic", season: 'C7MS', images: { base: lilSquibblyBase, gold: lilSquibblyGold, fortune: lilSquibblyFortune, cursed: lilSquibblyCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up." },
-  { id: "lil-flacko", name: "Lil' Flacko", rarity: "Legendary", season: 'C7MS', images: { base: lilFlackoBase, gold: lilFlackoGold, fortune: lilFlackoFortune, cursed: lilFlackoCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Creates a small shockwave on landing, knocking back enemies. Increased knockback strength with each Level Up!" },
-  { id: "lil-uzi-vert-jr", name: "Lil' Uzi Vert Jr.", rarity: "Legendary", season: 'C7MS', images: { base: lilUziVertJrBase, gold: lilUziVertJrGold, fortune: lilUziVertJrFortune, cursed: lilUziVertJrCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Generates a Chug Splash effect when restoring shields. Decreased cooldown with each Level Up!" },
-  { id: "plundarrgh", name: "Plundarrgh", rarity: "Mythic", season: 'C7MS', images: { base: plundarrghBase, gold: plundarrghGold, fortune: plundarrghFortune, cursed: plundarrghCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Opening Chest grants increased pickaxe speed and movement speed." },
-  { id: "transponder-snail", name: "Transponder Snail", rarity: "Mythic", season: 'C7MS', images: { base: transponderSnailBase }, variants: ['base'], baseAbility: "Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well! Increased amount of resources received at each Level Up!" },
-
-  // --- CHAPTER 7 : MS SPRITES (wave 2) ---
-  { id: "squiplash", name: "Squiplash", rarity: "Epic", season: 'C7MS', images: { base: squiplashBase, gold: squiplashGold, fortune: squiplashFortune, cursed: squiplashCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Deploys a Healing Smoke Bomb at low health. Decreased cooldown and increased duration and healing with each Level Up!" },
-  { id: "sir-oscar-the-second", name: "Sir Oscar the Second", rarity: "Legendary", season: 'C7MS', images: { base: sirOscarBase, gold: sirOscarGold, fortune: sirOscarFortune, cursed: sirOscarCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!" },
-  { id: "mini-miku", name: "Mini Miku", rarity: "Mythic", season: 'C7MS', images: { base: miniMikuBase, gold: miniMikuGold, fortune: miniMikuFortune, cursed: miniMikuCursed }, variants: ['base', 'gold', 'fortune', 'cursed'], baseAbility: "Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!" },
-  { id: "zee", name: "Zee", rarity: "Mythic", season: 'C7MS', images: { base: zeeBase }, variants: ['base'], baseAbility: "Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!" },
-
-  // --- CHAPTER 8 : SEASON 1 SPRITES ---
-  { id: "nox", name: "Nox", rarity: "Legendary", season: 'C8S1', images: { base: noxBase, infinite: noxInfinite, outoftime: noxOutOfTime }, variants: ['base', 'infinite', 'outoftime'], baseAbility: "All cooldown and recharge times are reduced! Reduction increases with each Level Up!" },
-  { id: "specks", name: "Specks", rarity: "Rare", season: 'C8S1', images: { base: specksBase, infinite: specksInfinite }, variants: ['base', 'infinite'], baseAbility: "Sprites in your inventory gain a percentage of the Sprite XP you gain. Percentage increases with each Level Up!" },
-  { id: "stitchup", name: "Stitchup", rarity: "Rare", season: 'C8S1', images: { base: stitchupBase, infinite: stitchupInfinite }, variants: ['base', 'infinite'], baseAbility: "All healing effects now heal for more! Bonus increases with each Level Up!" },
-  { id: "fixem", name: "Fixem", rarity: "Rare", season: 'C8S1', images: { base: fixemBase, infinite: fixemInfinite }, variants: ['base', 'infinite'], baseAbility: "Vehicles you ride have extra health and consume fuel more slowly. Extra health increases with each Level Up!" },
-  { id: "burdie", name: "Burdie", rarity: "Epic", season: 'C8S1', images: { base: burdieBase, infinite: burdieInfinite }, variants: ['base', 'infinite'], baseAbility: "Allies near you get a portion of any healing consumable you use. Shared amount increases with each Level Up!" },
-  { id: "durrry", name: "Durrry", rarity: "Epic", season: 'C8S1', images: { base: durrryBase, infinite: durrryInfinite }, variants: ['base', 'infinite'], baseAbility: "Chance to find food when looting containers and food grants bonus healing! Chance increases with each Level Up!" },
-  { id: "maddival", name: "Maddival", rarity: "Epic", season: 'C8S1', images: { base: maddivalBase, infinite: maddivalInfinite }, variants: ['base', 'infinite'], baseAbility: "When your shield breaks, a shield bubble jr. spawns on top of you! Bubble duration increases with each Level Up!" },
-  { id: "cammo", name: "Cammo", rarity: "Legendary", season: 'C8S1', images: { base: cammoBase, infinite: cammoInfinite }, variants: ['base', 'infinite'], baseAbility: "Gain ammo with each Level Up! At max level, each elimination grants ammo!" },
-  { id: "dirk", name: "Dirk", rarity: "Legendary", season: 'C8S1', images: { base: dirkBase, infinite: dirkInfinite }, variants: ['base', 'infinite'], baseAbility: "Remaining crouched for a few seconds grants cloak for a duration. Duration increases with each Level Up!" },
-  { id: "fin", name: "Fin", rarity: "Mythic", season: 'C8S1', images: { base: finBase, infinite: finInfinite }, variants: ['base', 'infinite'], baseAbility: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max." }
-];
-
-const PATCH_NOTES = [
-  {
-    version: "v4.0.0",
-    date: "12/06/2026",
-    title: "Chapter 8: Season 1 and a Fresh New Look",
-    changes: [
-      "10 NEW SPRITES! Nox, Specks, Stitchup, Fixem, Burdie, Durrry, Maddival, Cammo, Dirk and Fin kick off Ch 8: S1.",
-      "New Infinite Variant: Every new Sprite has one. While in Infinite POIs, you passively gain Sprite Dust every few seconds.",
-      "Nox also comes in a bonus Out of Time variant.",
-      "Ch 8: S1 Everywhere: Filter by the new season and see it on your Collector Card. Ch 7: MS Sprites can still be traded and marked as extraction targets.",
-      "A fresh new look: cleaner screens, easier-to-read text and a simpler top bar. News, Support and Settings are now under the ··· button, and Reset collection moved into Settings.",
-      "Titles: Buy one in the Black Market to show under your name and next to your Comms posts.",
-      "🛡️ Streak Shield: Miss a Daily Radar day and keep your streak. Hold up to 2.",
-      "Squad Pet Leaderboard: See whose pet has lived longest, on your Squad tab and on every profile.",
-      "Comms has a new Squad tab with just your friends' posts.",
-      "❄️ Frostfall: A new limited aura in the Black Market for December only. 2,500 Fragments.",
-      "Fixed a bug with profile editing and Black Market auras."
-    ]
-  },
-  {
-    version: "v3.1.0",
-    date: "11/12/2026",
-    title: "Gold Is Back in Ch 7: MS!",
-    changes: [
-      "4 NEW SPRITES! Squiplash, Sir Oscar the Second, Mini Miku and Zee join the Ch 7: MS pool.",
-      "Gold Variants Return: Gold is now available for Halfpeel'd, Re-Pete, Barry O'Fish, Chester, Exmarks, Wayfinder, Kelper, Lil' Squibbly, Lil' Flacko, Lil' Uzi Vert Jr., Plundarrgh, Squiplash, Sir Oscar the Second and Mini Miku. Zee only comes in Base."
-    ]
-  },
-  {
-    version: "v3.0.0",
-    date: "11/01/2026",
-    title: "Chapter 7: MS Has Arrived!",
-    changes: [
-      "13 NEW SPRITES! Halfpeel'd, Re-Pete, Barry O'Fish, Wayfinder, Chester, Exmarks, Kelper, Lil' Squibbly, Lil' Flacko, Lil' Uzi Vert Jr., Plundarrgh, Sweet Dreams and Transponder Snail join the pool.",
-      "New Variants: Fortune reveals nearby Chests and Cursed gives you a special bonus. Sweet Dreams and Transponder Snail only come in Base.",
-      "Ch 7: MS Everywhere: Filter by the new season in your Sprites list, friend views and profile cards, and see it on your Collector Card.",
-      "Vaulted Seasons: Season 3 and Season 4 Sprites are now vaulted. Trades and extraction targets only list Ch 7: MS Sprites, but vaulted Sprites still count in your collection and can be raised as pets.",
-      "New Limited Aura: Harvest Feast is in the Black Market through November 30. Spectral Haunt has left the shop for good, but everyone who got it keeps it.",
-      "Sprite Pet Closet: the Black Market now sells 7 accessories (hats, a halo, orbiting stars) and 6 room themes for your Sprite Pet. Buy them once, then pick them from the new Wardrobe button on your pet."
-    ]
-  },
-  {
-    version: "v2.9.0",
-    date: "10/15/2026",
-    title: "Wave 4 Sprites & More Quack Variants!",
-    changes: [
-      "New Sprites: Honey (Epic) and One Wish Willow (Mythic) have joined the pool, each with Base, Gold, Cheat Master, Loot Hacker, Bounty Hunter and Trick or Treat variants.",
-      "More Quack Variants: Adventure, Bush, Jonesy, Klombo and Spooky Dash now have a Quack variant to collect."
-    ]
-  },
-  {
-    version: "v2.8.0",
-    date: "10/05/2026",
-    title: "Meet the Sprite Pet & More!",
-    changes: [
-      "🐾 NEW: SPRITE PET! Adopt any Sprite you've collected, then feed it, play with it, bathe it and tuck it in. Neglect it and it won't make it! Your longest-lived Sprite shows on your profile card.",
-      "Make It Yours: Name your pet when you adopt it (permanent, and only you can see it). It reacts when you tap it, and its room follows your phone's clock.",
-      "Mini-Games & Reminders: Play Which Chest?, Left or Right and Memory Match, and turn on optional reminders in the iOS and Android apps.",
-      "Filter Fixes: Mastered and Unmastered chips now show only the matching dots, a status picked on one tab no longer lingers on the other, and empty lists explain why.",
-      "More Fixes: Overshield is now Epic and blocking a player hides their Comms posts right away."
-    ]
-  },
-  {
-    version: "v2.7.0",
-    date: "10/02/2026",
-    title: "Halloween Event, Profile Overhaul & Wave 3 Sprites!",
-    changes: [
-      "🎃 LIMITED TIME AURA: The animated 'Spectral Haunt' Profile Aura has arrived in the Black Market! Attainable for 1,250 Fragments, it will vanish from the store at the end of October—buy it now and keep it forever!",
-      "Modernized Profile Cards: Completely overhauled the profile UI with a sleek glassmorphic design, dynamic avatar headshots from your #1 Trophy slot, and cleanly labeled social link pills.",
-      "Real-Time Season Filters: You can now toggle between All Seasons, C7S3, and C7S4 directly on profile cards to update collection and mastery percentages in real-time.",
-      "Wave 3 Sprites & 'Trick or Treat' Variant: Spooky Dash, Vampire, The Deer, and Dumpster Dive have entered the pool, alongside the new orange-themed Trick or Treat variant (chance to find candy when opening containers).",
-      "Black Market Price Cuts: Permanently slashed fragment prices on Tiers 1–3 Auras (1,000 / 2,500 / 5,000) to make styling your profile more accessible.",
-      "Slot Bug Fixes: Resolved the visual free-unlock bug for the 5th Trophy and 4th Extraction Target slots so they correctly tie to database purchase flags."
-    ]
-  },
-  {
-    version: "v2.6.0",
-    date: "10/01/2026",
-    title: "Wave 3 Sprites & Export Fixes!",
-    changes: [
-      "New Sprites Dropped: Spooky Dash, Vampire, The Deer, and Dumpster Dive have officially entered the tracking pool for Chapter 7 Season 4!",
-      "Collector Card Export Fix: Resolved a critical iOS engine bug where exported Collector Cards would occasionally save with blank images. Your full high-res collection should now export perfectly to your camera roll on all devices.",
-      "Accidental Tap Prevention: Increased the long-press timer on tracking dots to 1.2 seconds to prevent accidental checkmarks while scrolling through your list.",
-      "Restored Intel: Restored the missing variant ability descriptions for Cube, Gem, and Quack inside the Inspection Modal."
-    ]
-  },
-  {
-    version: "v2.5.0",
-    date: "09/26/2026",
-    title: "The Collector Card Update!",
-    changes: [
-      "Collector Card Export: Flex your full inventory! You can now generate and download a high-res poster of your entire collection directly from your Profile to share with your Squad.",
-      "Enhanced Mobile UI: We've scaled up the Sprite thumbnails and variant dots across the app to make viewing, tapping, and tracking much easier on mobile devices.",
-      "Visual Polish: Squashed a rendering bug with our CSS engine to ensure your variant borders and Mastery rings glow with the correct colors.",
-      "Backend Fortification: Deployed massive database security upgrades to protect the Black Market economy and ensure robust data integrity for all players."
-    ]
-  },
-  {
-    version: "v2.4.1",
-    date: "09/21/2026",
-    title: "The @Mention Update & Hotfixes!",
-    changes: [
-      "Targeted Comms Alerts: The @mention system is live! Tag other hunters by their Sprite ID in your replies to instantly ping them.",
-      "Smart Thread Tracking: The 'My Posts' tab and individual threads will now pulse with a red badge so you know exactly which transmission received a reply.",
-      "UI Optimization: Resolved a critical issue where corrupted profile data was causing broken avatar images to appear in the Comms feed.",
-      "Filter Patch: Fixed a strict-spacing bug that was preventing the Loot Hacker and Bounty Hunter variants from filtering correctly."
-    ]
-  },
-  {
-    version: "v2.4.0",
-    date: "09/17/2026",
-    title: "New Sprites & The Bounty Hunter Variant!",
-    changes: [
-      "New Sprites Dropped: Blinky, Birthday, Crash Bandicoot, Pond, and Morgana have officially entered the tracking pool for Chapter 7 Season 4!",
-      "New Variant Discovered: The 'Bounty Hunter' variant is now live! These aggressive variants gain XP strictly through eliminations and offer a chance to extract Sprites directly from defeated opponents.",
-      "Database Sync: All existing Chapter 7 Season 4 Sprites have been updated to include the new Bounty Hunter tracking dots."
-    ]
-  },
-  {
-    version: "v2.3.1",
-    date: "09/10/2026",
-    title: "Comms Optimization & Bug Fixes!",
-    changes: [
-      "Touch Controls Fixed: Resolved a touch-interference bug where long-pressing a Sprite occasionally reversed its collection status.",
-      "Tracker Accuracy: Corrected Killswitch's rarity to Legendary and successfully decrypted the missing Storm Scout Loot Hacker variant.",
-      "Comms Network Upgrades: Added duplicate-transmission protection to prevent Trade Board spam, improved network scrolling, and implemented an auto-cleaning cycle to keep the feed lightning fast."
-    ]
-  },
-  {
-    version: "v2.3.0",
-    date: "09/03/2026",
-    title: "The Loot Hacker Update!",
-    changes: [
-      "New Sprites: X-Ray, Overshield, Mega Man, and Onigiri have been added to the tracking pool!",
-      "New Variant Discovered: Track down the elusive 'Loot Hacker' variant across majority of C7S4 Sprites.",
-      "Restored Intel: Variant ability descriptions have been restored inside the Inspection Modal."
-    ]
-  },
-  {
-    version: "v2.2.2",
-    date: "08/27/2026",
-    title: "Official iOS Release & App Store Launch!",
-    changes: [
-      "🍏 Official iOS Launch: The Spritedex is officially live on the Apple App Store! Head over to the Support tab for the direct download link.",
-      "The Perfect Trade Algorithm: Instantly spot 1-for-1 matches on the Trade Board with glowing emerald borders and dedicated badges.",
-      "Custom Trade Filters: Filter out the noise with the 'Perfect Matches Only' toggle switch in the Trades tab.",
-      "Community Safety Suite: Implemented user blocking and report moderation tools."
-    ]
-  },
-  {
-    version: "v2.2.1",
-    date: "08/26/2026",
-    title: "Perfect Trades & Push Notifications!",
-    changes: [
-      "The Perfect Trade Algorithm: The Trade Board now actively cross-references your personal collection against global offers. If a 1-for-1 match is possible, the transmission pops with a glowing emerald border and a 'Perfect Trade' badge!",
-      "Custom Trade Filters: Added a frictionless 'Perfect Matches Only' toggle switch to the Trades tab, allowing you to instantly clear the clutter and only see actionable trades.",
-      "Reply Push Notifications: Get instantly notified on your lock screen the moment another hunter replies to your Comms transmission!",
-      "Live In-App Alerts: Added a glowing red indicator to the navigation bar and a live banner inside the Comms feed so you never miss a conversation.",
-      "Community Safety: Implemented stricter reporting tools, direct user blocking, a 'Manage Blocked Users' settings menu, and an official EULA to keep the network safe.",
-      "Streamlined UI: Cleaned up the inspection modals by completely removing the legacy Summon Cost and Sprite Dust requirements."
-    ]
-  },
-  {
-    version: "v2.1.0",
-    date: "08/21/2026",
-    title: "The Black Market & Comms Upgrades!",
-    changes: [
-      "The Black Market: Spend your vaulted fragments! Unlock animated Profile Auras, a 5th Trophy Slot, and a 4th Extraction Target slot.",
-      "Comms Avatars: Your #1 Trophy Case Sprite now dynamically appears as your official avatar headshot in the global Comms feed.",
-      "Flex Your Aura: Equipped Auras now actively glow and animate around your posts in the Comms feed.",
-      "Radar Payout Buff: Increased the Daily Radar sweep payouts! Standard sweeps now grant 125 fragments, with anomalies paying out up to 600.",
-      "Trade Board Integrity: The Trade Board now actively filters out vaulted Sprites to keep offers focused strictly on the current season."
-    ]
-  },
-  {
-    version: "v2.0.0",
-    date: "08/20/2026",
-    title: "The Social Update & Chapter 7 Season 4!",
-    changes: [
-      "Global Comms Network: A brand new live social feed! Broadcast messages, coordinate with your squad, and negotiate drops on the dedicated Trade Board.",
-      "Community Hub: Join the official SpriteDex Discord directly from the Support tab to connect with other hunters and get live leak bot updates.",
-      "New Season Drop: 12 brand new Sprites added to the collection pool for Chapter 7 Season 4.",
-      "New Variant: The 'Cheat Master' variant has been discovered! Button mash your way to victory.",
-      "Dynamic Tracking: Collection and Mastery vault percentages now dynamically adjust based on which Season you filter by."
-    ]
-  },
-  {
-    version: "v1.10.0",
-    date: "08/16/2026",
-    title: "Official Live News & UI Upgrades!",
-    changes: [
-      "Live News & Intel: Added a dedicated, standalone news terminal that pulls official Fortnite MOTD (Message of the Day) updates directly from Epic Games in real-time.",
-      "Dynamic Intel Cards: Overhauled the newsfeed UI with dynamic scaling, full-length transmission text, and high-res background banners.",
-      "UI Optimization: Added a dedicated quick-access button to the top navigation bar to open the news terminal from anywhere."
-    ]
-  },
-  {
-    version: "v1.9.0",
-    date: "08/12/2026",
-    title: "Streaks, Live Timers & Long-Press Controls!",
-    changes: [
-      "Daily Streaks & Timers: The Daily Radar now tracks your consecutive sweeps with a glowing streak badge. Plus, a live 24-hour countdown tells you exactly when your next sweep is ready.",
-      "Permanent AI Intel: Decrypted transmissions about the app now permanently pin to your radar screen until your next sweep instead of resetting.",
-      "Long-Press Quick Action: Speed up your tracking! Long-press any variant dot from the main menu to instantly collect or master it",
-      "Fractional Progress: Vault and Completion progress bars now display your exact fractional counts alongside your percentages."
-    ]
-  },
-  {
-    version: "v1.8.0",
-    date: "08/09/2026",
-    title: "Daily Radar, AI Intel & Squad Alerts!",
-    changes: [
-      "Squad Alerts: Get instant push notifications when a friend extracts a Sprite you've targeted.",
-      "Daily Radar Sweep: Initiate a daily scan to recover Fragments for the upcoming Profile Shop.",
-      "Decrypted AI Intel: The Radar now intercepts secure, AI-generated transmissions about live global stats.",
-      "Leaderboard Tweaks: Squad names now light up to match your unlocked Profile Milestones! Unranked players are dimmed so your true ranks stand out."
-    ]
-  },
-  {
-    version: "v1.7.0",
-    date: "08/05/2026",
-    title: "Gems Officially Unlocked!",
-    changes: [
-      "Gems Unlocked: The vault doors are open! All Gem variants are now officially live and available to check off in your collection.",
-      "Backend Integration: Live analytics and database syncing are now running fully in the cloud.",
-      "Stats Integrity: All Vault stats and progression trackers have been refreshed to accommodate the official drop!"
-    ]
-  },
-  {
-    version: "v1.6.1",
-    date: "08/03/2026",
-    title: "Friend Comparisons & Navigation Tweaks!",
-    changes: [
-      "Squad Comparisons: We added 'I Need' and 'They Need' filters when viewing a friend's profile to easily see which Sprites you can trade or hunt together.",
-      "Smooth Navigation: Full support for the native Android hardware back button and swipe-to-go-back gestures has been added for seamless app browsing.",
-      "Iron Mouse Unlocked: The Mythic Iron Mouse Sprite is now officially live and available to check off in your collection!"
-    ]
-  },
-  {
-    version: "v1.6.0",
-    date: "08/02/2026",
-    title: "Player Profiles & Squad Upgrades!",
-    changes: [
-      "Custom Player Profiles: Edit your bio, show off your Epic ID, and link your Twitch, Kick, YouTube, and TikTok channels!",
-      "Trophy Case: Feature up to 4 of your favorite or rarest Sprites on your profile for everyone to see.",
-      "Glowing Milestone Themes: Unlock vibrant, glowing profile cards as you master Sprites and complete your collection.",
-      "Pulsing Extraction Matches: Target matches now glow with bright cyan across entire friend cards for instant clarity.",
-      "Vault Balancing: Iron Mouse and Gem variants are locked until their official drop on 8/6/26 so completion stats stay 100% accurate!"
-    ]
-  },
-  {
-    version: "v1.5.1",
-    date: "07/31/2026",
-    title: "New Sprites!",
-    changes: [
-      "New Sprites Dropped: Added the Mythic John Wick Sprite, alongside newly discovered Llama, Iron Mouse, and Peely Sprites.",
-      "Gem & Quack Sprites Unlocked: All variants are now live in-game and ready to be checked off in your collection!",
-      "Cloud Accounts: Spritedex securely syncs your collection to the cloud so you never lose your progress.",
-      "Clean UI Update: Re-proportioned Sprite cards and radio dots for a sleek, uncrowded viewing experience.",
-      "Sorting Options: You can now sort alphabetically or by Rarity from the filters tab."
-    ]
-  },
-  {
-    version: "v1.4.0",
-    date: "07/23/2026",
-    title: "Cube Variants & Interface Separation",
-    changes: [
-      "New Variants: The elusive Cube variant has been discovered for 8 Sprites! Track them in your collection today.",
-      "Interface Separation: The Sprites tab is now exclusively for tracking collection. The Mastery Vault securely handles all Level 5 crown progression independently.",
-      "Mastery Overlays: Crowns now brilliantly overlay onto their respective variant radio dots within the Mastery Vault.",
-      "Support Feature: Added a way to support the app directly through the Support tab."
-    ]
-  },
-  {
-    version: "v1.5.0",
-    date: "07/16/2026",
-    title: "UI & High-Res Overhaul",
-    changes: [
-      "Massive UI Overhaul: The streamlined list format is now the standard for maximum clarity. All mastery functions are strictly moved to the Mastery Vault.",
-      "Inspection Modal: Tapping any Sprite now opens a crisp, high-resolution modal to view stats, inspect variants, and log your collection!",
-      "New Sprites: Welcome the Air (Rare), Seven (Legendary), Batman (Mythic), Vini Jr (Mythic), and Pollo (Mythic) Sprites to the tracking pool!",
-      "Filter Dropdown: We've added a clean new filter menu so you can easily sort by Rarity, Variant, and Collection Status."
-    ]
-  }
-];
-
-// Absolute total for profile milestone unlocks
-const totalPossibleStatic = SPRITES_DATABASE.reduce((acc, sprite) => acc + sprite.variants.filter(v => !isVariantLocked(sprite.id, v)).length, 0);
+// (totalPossibleStatic, the absolute total for profile milestone unlocks, now comes from src/gameData.js.)
 
 // --- MILESTONES FOR COLLECTOR CARD UNLOCKS ---
 const MILESTONES = [
@@ -967,28 +217,7 @@ const getUnlockedMilestone = (collectedCount, masteredCount, unlockedArray = [])
 
 const PROFANITY_LIST = ['fuck', 'shit', 'bitch', 'asshole', 'cunt', 'dick', 'pussy', 'whore', 'slut', 'fag', 'nigger', 'nigga', 'cock', 'bastard', 'crap'];
 
-const VARIANT_INFO = {
-  base: { name: "Base", color: "text-blue-400", bgColor: "bg-blue-400", borderColor: "border-blue-500/70" },
-  gold: { name: "Gold", color: "text-amber-400", bgColor: "bg-amber-400", borderColor: "border-amber-500/70" },
-  gummy: { name: "Gummy", color: "text-pink-500", bgColor: "bg-pink-500", borderColor: "border-pink-500/70" },
-  galaxy: { name: "Galaxy", color: "text-purple-400", bgColor: "bg-purple-400", borderColor: "border-purple-500/70" },
-  holofoil: { name: "Holofoil", color: "text-sky-400", bgColor: "bg-sky-400", borderColor: "border-sky-500/70" },
-  cube: { name: "Cube", color: "text-violet-500", bgColor: "bg-violet-500", borderColor: "border-violet-500/70" },
-  gem: { name: "Gem", color: "text-emerald-400", bgColor: "bg-emerald-400", borderColor: "border-emerald-500/70" },
-  quack: { name: "Quack", color: "text-yellow-300", bgColor: "bg-yellow-300", borderColor: "border-yellow-500/70" },
-  cheatmaster: { name: "Cheat Master", color: "text-green-500", bgColor: "bg-green-500", borderColor: "border-green-500/70" },
-  loothacker: { name: "Loot Hacker", color: "text-purple-300", bgColor: "bg-purple-300", borderColor: "border-purple-500/70" },
-  bountyhunter: { name: "Bounty Hunter", color: "text-red-500", bgColor: "bg-red-500", borderColor: "border-red-500/70" },
-  trickortreat: { name: "Trick or Treat", color: "text-orange-500", bgColor: "bg-orange-500", borderColor: "border-orange-500/70" },
-  fortune: { name: "Fortune", color: "text-rose-500", bgColor: "bg-rose-600", borderColor: "border-rose-500/70" },
-  cursed: { name: "Cursed", color: "text-yellow-400", bgColor: "bg-yellow-400", borderColor: "border-yellow-500/70" },
-  infinite: { name: "Infinite", color: "text-white", bgColor: "bg-white", borderColor: "border-white/70" },
-  outoftime: { name: "Out of Time", color: "text-teal-400", bgColor: "bg-teal-400", borderColor: "border-teal-500/70" }
-};
 
-const SEASON_LABELS = { C7S3: 'Ch 7: S3', C7S4: 'Ch 7: S4', C7MS: 'Ch 7: MS', C8S1: 'Ch 8: S1' };
-// Seasons whose Sprites can still be traded and marked as extraction targets. Any other season shows as Vaulted.
-const ACTIVE_SEASONS = ['C7MS', 'C8S1'];
 
 // Display names for the filter chips and badges that are looked up by key. Anything not listed shows as the key itself.
 const LABELS = {
@@ -998,7 +227,7 @@ const LABELS = {
   "loot hacker": "Loot Hacker", "bounty hunter": "Bounty Hunter", "trick or treat": "Trick or Treat", "out of time": "Out of Time",
   collected: "Collected", missing: "Missing", i_need: "I Need", they_need: "They Need", mastered: "Mastered", unmastered: "Unmastered"
 };
-const label = (key) => LABELS[key] || key;
+const label = (key) => LABELS[key] || VARIANT_INFO[key]?.name || key;
 
 const RARITY_COLORS = { Mythic: "bg-yellow-400 text-black border-yellow-300 font-extrabold", Legendary: "bg-orange-500 text-white border-orange-400", Epic: "bg-purple-600 text-white border-purple-400", Rare: "bg-blue-600 text-white border-blue-400", Unknown: "bg-slate-500 text-white border-slate-400" };
 const RARITY_BG_GRADIENTS = { Mythic: "from-yellow-400 via-yellow-600 to-amber-950", Legendary: "from-orange-500 via-orange-700 to-amber-950", Epic: "from-purple-600 via-purple-800 to-slate-950", Rare: "from-blue-500 via-blue-700 to-slate-950", Unknown: "from-slate-600 via-slate-800 to-slate-950" };
@@ -1093,6 +322,8 @@ function MainApp() {
   const [isInitializing, setIsInitializing] = useState(true);
   const [isAuthLoading, setIsAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
+  // Changes when new Sprite data arrives from the website (see src/gameData.js), so lists and counts are worked out again.
+  const [dataRev, setDataRev] = useState(dataVersion);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [showBlockedUsersModal, setShowBlockedUsersModal] = useState(false);
@@ -1134,6 +365,7 @@ function MainApp() {
   const [showPatchNotes, setShowPatchNotes] = useState(false);
   const [showTransmission, setShowTransmission] = useState(false);
   const [hasCheckedVersion, setHasCheckedVersion] = useState(false);
+  const lastSeenVersionRef = useRef(null); // the What's New version this player last acknowledged
 
   const [collection, setCollection] = useState({});
   const [mastery, setMastery] = useState({});
@@ -1277,6 +509,19 @@ function MainApp() {
   };
 
   useEffect(() => { document.title = "Spritedex"; }, []);
+
+  // Ask the website for the latest Sprite list when the app opens, and each time it comes back to the front.
+  useEffect(() => {
+    const stop = subscribe(() => {
+      setDataRev(dataVersion());
+      // A newer What's New arrived while the app was open: show it.
+      if (lastSeenVersionRef.current && lastSeenVersionRef.current !== PATCH_NOTES[0].version) setShowTransmission(true);
+    });
+    refreshData();
+    const onVisible = () => { if (document.visibilityState === 'visible') refreshData(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => { stop(); document.removeEventListener('visibilitychange', onVisible); };
+  }, []);
 
   useEffect(() => {
     if (!user || currentView !== 'comms') return;
@@ -1424,6 +669,7 @@ function MainApp() {
         if (data.spriteId) setSpriteId(data.spriteId); else setIsSettingSpriteId(true);
         if (!hasCheckedVersion && !isSettingSpriteId) {
           const userVersion = data.lastSeenVersion || "v1.0.0";
+          lastSeenVersionRef.current = userVersion;
           if (userVersion !== PATCH_NOTES[0].version) setShowTransmission(true);
           setHasCheckedVersion(true);
         }
@@ -1469,13 +715,13 @@ function MainApp() {
       setRichFriends(results.filter(Boolean).sort((a, b) => b.completionRate - a.completionRate));
     };
     fetchRichFriends();
-  }, [friendsList, collection]);
+  }, [friendsList, collection, dataRev]);
 
   // --- DYNAMIC PROGRESS CALCULATION (SEASON AWARE) ---
   const { totalCollected, totalMastered, completionRate, masteryRate, currentPossibleStatic } = useMemo(() => {
     const activeSprites = seasonFilter === 'All'
       ? SPRITES_DATABASE
-      : SPRITES_DATABASE.filter(s => s.season === seasonFilter);
+      : SPRITES_DATABASE.filter(s => isInSeason(s, seasonFilter));
 
     const possible = activeSprites.reduce((acc, sprite) => acc + sprite.variants.filter(v => !isVariantLocked(sprite.id, v)).length, 0);
 
@@ -1486,7 +732,8 @@ function MainApp() {
     const mRate = possible > 0 ? Math.round((tMast / possible) * 100) : 0;
 
     return { totalCollected: tCol, totalMastered: tMast, completionRate: cRate, masteryRate: mRate, currentPossibleStatic: possible };
-  }, [collection, mastery, seasonFilter]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- dataRev makes this run again when new Sprite data arrives
+  }, [collection, mastery, seasonFilter, dataRev]);
 
   // --- PERMANENT MILESTONE UNLOCK CHECKER ---
   useEffect(() => {
@@ -1604,6 +851,8 @@ function MainApp() {
 
   const handleDotPressStart = (e, spriteId, variant) => {
     e.stopPropagation();
+    // A Sprite that has not returned to this season yet is locked in this season's list.
+    if (isComingIn(SPRITES_DATABASE.find(s => s.id === spriteId), seasonFilter)) return;
     // Prevent duplicate timers from mobile touch + mouse events firing simultaneously
     if (dotHoldTimer.current) return;
 
@@ -2179,7 +1428,7 @@ function MainApp() {
     );
   };
 
-  const handleAcknowledgeTransmission = async () => { setShowTransmission(false); if (user) { try { await setDoc(doc(db, "users", user.uid), { lastSeenVersion: PATCH_NOTES[0].version }, { merge: true }); } catch (err) { } } };
+  const handleAcknowledgeTransmission = async () => { setShowTransmission(false); lastSeenVersionRef.current = PATCH_NOTES[0].version; if (user) { try { await setDoc(doc(db, "users", user.uid), { lastSeenVersion: PATCH_NOTES[0].version }, { merge: true }); } catch (err) { } } };
 
   const isMasteryView = currentView === 'mastery';
   // The Sprites and Mastery tabs have different status chips, so a status saved on the other tab counts as "All".
@@ -2191,7 +1440,7 @@ function MainApp() {
       const matchesSearch = sprite.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
       const matchesRarity = rarityFilter === 'All' || sprite.rarity === rarityFilter;
       const matchesVariant = variantFilter === 'All' || sprite.variants.includes(displayVariantKey);
-      const matchesSeason = seasonFilter === 'All' || sprite.season === seasonFilter;
+      const matchesSeason = seasonFilter === 'All' || isListedIn(sprite, seasonFilter);
       let matchesStatus = true;
       if (statusFilter !== 'All') {
         if (isMasteryView) matchesStatus = statusFilter === 'Mastered' ? (variantFilter === 'All' ? sprite.variants.some(v => mastery[sprite.id]?.[v] === true) : mastery[sprite.id]?.[displayVariantKey] === true) : (variantFilter === 'All' ? sprite.variants.some(v => collection[sprite.id]?.[v] === true && !mastery[sprite.id]?.[v]) : (collection[sprite.id]?.[displayVariantKey] === true && !mastery[sprite.id]?.[displayVariantKey]));
@@ -2206,7 +1455,8 @@ function MainApp() {
       if (sortBy === 'Rarity (Low to High)') return RARITY_WEIGHT[a.rarity] - RARITY_WEIGHT[b.rarity] || a.name.localeCompare(b.name);
       return a.name.localeCompare(b.name);
     });
-  }, [searchQuery, rarityFilter, variantFilter, statusFilter, seasonFilter, sortBy, isMasteryView, displayVariantKey, collection, mastery]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- dataRev makes this run again when new Sprite data arrives
+  }, [searchQuery, rarityFilter, variantFilter, statusFilter, seasonFilter, sortBy, isMasteryView, displayVariantKey, collection, mastery, dataRev]);
 
   const filteredFriendSprites = useMemo(() => {
     return [...SPRITES_DATABASE].filter(sprite => {
@@ -2214,7 +1464,7 @@ function MainApp() {
       const matchesSearch = sprite.name.toLowerCase().includes(fSearchQuery.trim().toLowerCase());
       const matchesRarity = fRarityFilter === 'All' || sprite.rarity === fRarityFilter;
       const matchesVariant = fVariantFilter === 'All' || sprite.variants.includes(fVariantFilter === 'All' ? 'base' : fVariantFilter.replace(/\s+/g, '').toLowerCase());
-      const matchesSeason = fSeasonFilter === 'All' || sprite.season === fSeasonFilter;
+      const matchesSeason = fSeasonFilter === 'All' || isListedIn(sprite, fSeasonFilter);
 
       let matchesStatus = true;
       if (fStatusFilter !== 'All') {
@@ -2242,7 +1492,8 @@ function MainApp() {
       if (fSortBy === 'Rarity (Low to High)') return RARITY_WEIGHT[a.rarity] - RARITY_WEIGHT[b.rarity] || a.name.localeCompare(b.name);
       return a.name.localeCompare(b.name);
     });
-  }, [activeViewingFriend, fSearchQuery, fRarityFilter, fVariantFilter, fStatusFilter, fSeasonFilter, fSortBy, collection]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- dataRev makes this run again when new Sprite data arrives
+  }, [activeViewingFriend, fSearchQuery, fRarityFilter, fVariantFilter, fStatusFilter, fSeasonFilter, fSortBy, collection, dataRev]);
 
   const filteredSquad = useMemo(() => {
     return richFriends.filter(f =>
@@ -2278,26 +1529,7 @@ function MainApp() {
     return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   };
 
-  const getVariantModifierText = (variant) => {
-    switch (variant) {
-      case 'cheatmaster': return "Button mash! All inputs are correct when entering cheat codes found in the world.";
-      case 'gold': return "Gain 3x bonus XP from eliminations.";
-      case 'gummy': return "Gain 20% more Sprite Dust upon extraction.";
-      case 'galaxy': return "Gain 30% more Ammo whenever picked up in the world.";
-      case 'holofoil': return "5% chance for your squad to find rare Sprite Variants from looting chests.";
-      case 'loothacker': return "Increases chances of spawning items from your Loot Hacks.";
-      case 'bountyhunter': return "Chance to find sprites when eliminating opponents. Only gains sprite XP from eliminations, unless sprite has special XP rules.";
-      case 'cube': return "• Triggers Overdrive while you are caught in the Storm.";
-      case 'gem': return "Take 30% less Fall damage";
-      case 'quack': return "Gives 50% Sprite XP earned to all other Sprites in your inventory";
-      case 'trickortreat': return "Chance to find candy when opening containers.";
-      case 'fortune': return "Reveals nearby Chests.";
-      case 'cursed': return "Gives you a special bonus!";
-      case 'infinite':
-      case 'outoftime': return "While in Infinite POIs, passively gain Sprite Dust every few seconds.";
-      default: return null;
-    }
-  };
+  const getVariantModifierText = (variant) => VARIANT_INFO[variant]?.ability || null;
 
   const renderProfileCard = (id, profData, userCollection, userMastery, joinTime, isSelf, repVouches, uid, unlockedArray = []) => {
     // 1. Determine active filter state (Self vs Friend)
@@ -2309,7 +1541,7 @@ function MainApp() {
     const isEditing = isSelf && isEditingProfile;
 
     // 2. Dynamically calculate stats based on the selected Profile Filter
-    const activeSprites = currentFilter === 'All' ? SPRITES_DATABASE : SPRITES_DATABASE.filter(s => s.season === currentFilter);
+    const activeSprites = currentFilter === 'All' ? SPRITES_DATABASE : SPRITES_DATABASE.filter(s => isInSeason(s, currentFilter));
     const possible = activeSprites.reduce((acc, sprite) => acc + sprite.variants.filter(v => !isVariantLocked(sprite.id, v)).length, 0);
     const tCol = activeSprites.reduce((acc, sprite) => acc + sprite.variants.filter(v => !isVariantLocked(sprite.id, v) && (userCollection[sprite.id] || {})[v]).length, 0);
     const tMast = activeSprites.reduce((acc, sprite) => acc + sprite.variants.filter(v => !isVariantLocked(sprite.id, v) && (userMastery[sprite.id] || {})[v]).length, 0);
@@ -2375,7 +1607,7 @@ function MainApp() {
             {!isEditing && (
               <>
                 <div className="bg-black/40 p-1 rounded-xl mb-4 flex border border-white/5 shadow-inner" data-html2canvas-ignore="true">
-                  {['All', 'C7S3', 'C7S4', 'C7MS', 'C8S1'].map(s => (
+                  {['All', ...SEASONS.map(x => x.id)].map(s => (
                     <button key={s} onClick={() => setCurrentFilter(s)} className={`flex-1 py-1.5 text-[11px] font-semibold rounded-lg transition-all duration-300 ${currentFilter === s ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-300 hover:bg-white/5'}`}>
                       {s === 'All' ? 'All Seasons' : s}
                     </button>
@@ -3049,7 +2281,7 @@ function MainApp() {
             <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
               {SPRITES_DATABASE.map(sprite => {
                 // RESTRICT TRADE BOARD AND EXTRACTIONS TO ACTIVE SEASONS ONLY (earlier seasons are vaulted in game)
-                if ((selectorContext === 'commsLooking' || selectorContext === 'commsOffering' || selectorContext === 'extraction') && !ACTIVE_SEASONS.includes(sprite.season)) {
+                if ((selectorContext === 'commsLooking' || selectorContext === 'commsOffering' || selectorContext === 'extraction') && isVaulted(sprite)) {
                   return null;
                 }
 
@@ -3070,7 +2302,7 @@ function MainApp() {
                         <button key={v} onClick={() => handleSpriteSelect(sprite.id, v)} className="flex flex-col items-center p-2 rounded-lg border border-slate-700 bg-black/40 hover:bg-slate-800 transition-colors overflow-hidden">
                           <img src={sprite.images[v]} className="w-8 h-8 object-contain mb-1" alt="" />
                           <span className={`text-[10px] sm:text-[10px] font-semibold truncate w-full text-center ${VARIANT_INFO[v]?.color}`}>
-                            {v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : v === 'outoftime' ? 'Time' : label(v)}
+                            {variantShort(v)}
                           </span>
                         </button>
                       ))}
@@ -3132,7 +2364,7 @@ function MainApp() {
                     <div className="flex items-center gap-2 mt-1 flex-wrap">
                       <span className={`text-[11px] sm:text-[11px] font-semibold px-2 py-0.5 rounded border ${RARITY_COLORS[sprite.rarity]}`}>{label(sprite.rarity.toLowerCase())}</span>
                       <span className={`text-[11px] sm:text-[11px] font-semibold px-2 py-0.5 rounded border border-slate-700 bg-slate-800 ${VARIANT_INFO[v]?.color}`}>{label(v)}</span>
-                      {!ACTIVE_SEASONS.includes(sprite.season) && <span className="text-[11px] sm:text-[11px] font-semibold px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-slate-400">Vaulted</span>}
+                      {isVaulted(sprite) && <span className="text-[11px] sm:text-[11px] font-semibold px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-slate-400">{seasonNote(sprite)}</span>}
                       {isLocked && <span className="text-[11px] sm:text-[11px] font-semibold px-2 py-0.5 rounded border border-amber-500/50 bg-amber-950/60 text-amber-400 flex items-center gap-1"><Lock className="w-3 h-3" /> Locked</span>}
                     </div>
                   </div>
@@ -3274,7 +2506,7 @@ function MainApp() {
                   <div>
                     <span className="text-xs text-slate-500 font-medium mb-2 block">Season Filter</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['All', 'C7S3', 'C7S4', 'C7MS', 'C8S1'].map(season => (
+                      {['All', ...SEASONS.map(x => x.id)].map(season => (
                         <button key={season} onClick={() => setFSeasonFilter(season)} className={chipClass(fSeasonFilter === season)}>
                           {season === 'All' ? 'All Seasons' : SEASON_LABELS[season]}
                         </button>
@@ -3294,9 +2526,9 @@ function MainApp() {
                   <div>
                     <span className="text-xs text-slate-500 font-medium mb-2 block">Variant Type</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['All', 'Base', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Cube', 'Gem', 'Quack', 'Cheatmaster', 'Loot Hacker', 'Bounty Hunter', 'Trick or Treat', 'Fortune', 'Cursed', 'Infinite', 'Out of Time'].map(variant => (
+                      {['All', ...variantsList.map(k => VARIANT_INFO[k].name)].map(variant => (
                         <button key={variant} onClick={() => setFVariantFilter(variant)} className={chipClass(fVariantFilter === variant)}>
-                          {label(variant.toLowerCase())}
+                          {variant}
                         </button>
                       ))}
                     </div>
@@ -3347,7 +2579,7 @@ function MainApp() {
                       <span className="text-xs text-slate-500">
                         <span className={`font-semibold ${RARITY_TEXT[sprite.rarity]}`}>{sprite.rarity}</span>
                         {validInitialVariant !== 'base' && <> · <span className={VARIANT_INFO[validInitialVariant]?.color}>{label(validInitialVariant)}</span></>}
-                        {!ACTIVE_SEASONS.includes(sprite.season) && ' · Vaulted'}
+                        {isVaulted(sprite) && ` · ${seasonNote(sprite)}`}
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-x-3 gap-y-2">
@@ -3370,7 +2602,7 @@ function MainApp() {
                                 </>
                               )}
                             </div>
-                            <span className="text-[10px] text-slate-500 whitespace-nowrap">{v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : v === 'outoftime' ? 'Time' : label(v)}</span>
+                            <span className="text-[10px] text-slate-500 whitespace-nowrap">{variantShort(v)}</span>
                           </div>
                         );
                       })}
@@ -3521,7 +2753,7 @@ function MainApp() {
                   <div>
                     <span className="text-xs text-slate-500 font-medium mb-2 block">Season Filter</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['All', 'C7S3', 'C7S4', 'C7MS', 'C8S1'].map(season => (
+                      {['All', ...SEASONS.map(x => x.id)].map(season => (
                         <button key={season} onClick={() => handleSeasonFilterChange(season)} className={chipClass(seasonFilter === season)}>
                           {season === 'All' ? 'All Seasons' : SEASON_LABELS[season]}
                         </button>
@@ -3541,9 +2773,9 @@ function MainApp() {
                   <div>
                     <span className="text-xs text-slate-500 font-medium mb-2 block">Variant Type</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['All', 'Base', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Cube', 'Gem', 'Quack', 'Cheatmaster', 'Loot Hacker', 'Bounty Hunter', 'Trick or Treat', 'Fortune', 'Cursed', 'Infinite', 'Out of Time'].map(variant => (
+                      {['All', ...variantsList.map(k => VARIANT_INFO[k].name)].map(variant => (
                         <button key={variant} onClick={() => setVariantFilter(variant)} className={chipClass(variantFilter === variant)}>
-                          {label(variant.toLowerCase())}
+                          {variant}
                         </button>
                       ))}
                     </div>
@@ -3588,20 +2820,20 @@ function MainApp() {
                           <span className="text-xs text-slate-500">
                             <span className={`font-semibold ${RARITY_TEXT[sprite.rarity]}`}>{sprite.rarity}</span>
                             {validInitialVariant !== 'base' && <> · <span className={VARIANT_INFO[validInitialVariant]?.color}>{label(validInitialVariant)}</span></>}
-                            {!ACTIVE_SEASONS.includes(sprite.season) && ' · Vaulted'}
+                            {isVaulted(sprite) && ` · ${seasonNote(sprite)}`}
                           </span>
                         </div>
                         <div className="flex flex-wrap gap-x-3 gap-y-2">
                           {variantsList.map(v => {
                             if (!sprite.variants.includes(v)) return null;
-                            const isLocked = isVariantLocked(sprite.id, v); const isCollected = collection[sprite.id]?.[v]; const isMastered = mastery[sprite.id]?.[v];
+                            const isLocked = isVariantLocked(sprite.id, v) || isComingIn(sprite, seasonFilter); const isCollected = collection[sprite.id]?.[v]; const isMastered = mastery[sprite.id]?.[v];
                             if (!showDot({ isMasteryView, status: statusFilter, collected: isCollected, mastered: isMastered })) return null;
                             return (
                               <div key={v} className="flex flex-col items-center gap-1">
                                 <div onContextMenu={(e) => e.preventDefault()} onMouseDown={(e) => handleDotPressStart(e, sprite.id, v)} onMouseUp={handleDotPressEnd} onMouseLeave={handleDotPressEnd} onTouchStart={(e) => handleDotPressStart(e, sprite.id, v)} onTouchEnd={handleDotPressEnd} onClick={(e) => e.stopPropagation()} className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 relative select-none cursor-pointer ${activeHoldId === `${sprite.id}_${v}` ? 'scale-[1.3] ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.8)]' : ''} ${dotClass({ variant: v, locked: isLocked, mastered: isMasteryView && isMastered, collected: isCollected, held: activeHoldId === `${sprite.id}_${v}` })}`}>
                                   {isLocked ? <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" /> : (<>{isCollected && <div className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full ${VARIANT_INFO[v]?.bgColor} ${(isMasteryView && isMastered) ? 'opacity-30' : 'opacity-100'}`} />}{isMasteryView && isMastered && <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400 absolute z-10" />}</>)}
                                 </div>
-                                <span className="text-[10px] text-slate-500 whitespace-nowrap">{v === 'holofoil' ? 'Holo' : v === 'cheatmaster' ? 'Cheat' : v === 'loothacker' ? 'Hacker' : v === 'bountyhunter' ? 'Bounty' : v === 'trickortreat' ? 'TrT' : v === 'outoftime' ? 'Time' : label(v)}</span>
+                                <span className="text-[10px] text-slate-500 whitespace-nowrap">{variantShort(v)}</span>
                               </div>
                             )
                           })}
@@ -3988,36 +3220,23 @@ function MainApp() {
 
       {/* --- HIDDEN COLLECTOR CARD POSTER FOR EXPORT --- */}
       {user && (() => {
-        // Separate sprites by season
-        const c8Sprites = SPRITES_DATABASE.filter(s => s.season === 'C8S1');
-        const msSprites = SPRITES_DATABASE.filter(s => s.season === 'C7MS');
-        const s4Sprites = SPRITES_DATABASE.filter(s => s.season === 'C7S4');
-        const s3Sprites = SPRITES_DATABASE.filter(s => s.season === 'C7S3');
-
-        // Helper to calculate accurate variants math for a specific season
-        const getStats = (sprites) => {
+        // One section per season, newest first. A Sprite appears once, under the newest season it is in.
+        const placed = new Set();
+        const sections = [...SEASONS].reverse().map((season) => {
+          const sprites = SPRITES_DATABASE.filter(sp => !placed.has(sp.id) && isInSeason(sp, season.id));
+          sprites.forEach(sp => placed.add(sp.id));
           let possible = 0, collected = 0;
-          sprites.forEach(s => {
-            possible += s.variants.length;
-            collected += s.variants.filter(v => collection[s.id]?.[v]).length;
+          sprites.forEach(sp => {
+            possible += sp.variants.length;
+            collected += sp.variants.filter(v => collection[sp.id]?.[v]).length;
           });
           return {
-            possible,
-            collected,
-            percentage: possible === 0 ? 0 : Math.round((collected / possible) * 100)
+            season, sprites, possible, collected,
+            percentage: possible === 0 ? 0 : Math.round((collected / possible) * 100),
+            // Only seasons where the player owns something are drawn.
+            owned: sprites.some(sp => variantsList.some(v => collection[sp.id]?.[v])),
           };
-        };
-
-        const c8Stats = getStats(c8Sprites);
-        const msStats = getStats(msSprites);
-        const s4Stats = getStats(s4Sprites);
-        const s3Stats = getStats(s3Sprites);
-
-        // Check if the user actually owns anything in these seasons to prevent empty sections
-        const hasC8 = c8Sprites.some(s => variantsList.some(v => collection[s.id]?.[v]));
-        const hasMS = msSprites.some(s => variantsList.some(v => collection[s.id]?.[v]));
-        const hasS4 = s4Sprites.some(s => variantsList.some(v => collection[s.id]?.[v]));
-        const hasS3 = s3Sprites.some(s => variantsList.some(v => collection[s.id]?.[v]));
+        }).filter(section => section.owned);
 
         const renderGrid = (sprites) => (
           <div className="grid grid-cols-6 gap-5">
@@ -4057,61 +3276,24 @@ function MainApp() {
                 </div>
               </div>
 
-              {/* Chapter 8 : Season 1 Section (current season) */}
-              {hasC8 && (
-                <div className={hasMS || hasS4 || hasS3 ? "mb-10" : "mb-4"}>
-                  <div className="flex justify-between items-end border-b border-slate-700/50 pb-2 mb-6">
-                    <h3 className="text-2xl font-black text-emerald-400 italic">CHAPTER 8 : SEASON 1</h3>
-                    <div className="text-right">
-                      <span className="text-2xl font-black text-white font-mono block mb-0.5">{c8Stats.percentage}% COMPLETE</span>
-                      <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{c8Stats.collected} / {c8Stats.possible} SECURED</span>
+              {sections.map((section, i) => {
+                const vaulted = section.sprites.every(sp => isVaulted(sp));
+                return (
+                  <div key={section.season.id} className={i < sections.length - 1 ? "mb-10" : "mb-4"}>
+                    <div className="flex justify-between items-end border-b border-slate-700/50 pb-2 mb-6">
+                      <h3 className={`text-2xl font-black italic ${vaulted ? 'text-slate-400' : 'text-emerald-400'}`}>
+                        {section.season.card}
+                        {vaulted && <span className="text-sm bg-slate-800 px-2 py-1 rounded ml-2 not-italic text-slate-300 tracking-wider">VAULTED</span>}
+                      </h3>
+                      <div className="text-right">
+                        <span className="text-2xl font-black text-white font-mono block mb-0.5">{section.percentage}% COMPLETE</span>
+                        <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{section.collected} / {section.possible} SECURED</span>
+                      </div>
                     </div>
+                    {renderGrid(section.sprites)}
                   </div>
-                  {renderGrid(c8Sprites)}
-                </div>
-              )}
-
-              {/* Chapter 7 : MS Section */}
-              {hasMS && (
-                <div className={hasS4 || hasS3 ? "mb-10" : "mb-4"}>
-                  <div className="flex justify-between items-end border-b border-slate-700/50 pb-2 mb-6">
-                    <h3 className="text-2xl font-black text-cyan-400 italic">CHAPTER 7 : MS</h3>
-                    <div className="text-right">
-                      <span className="text-2xl font-black text-white font-mono block mb-0.5">{msStats.percentage}% COMPLETE</span>
-                      <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{msStats.collected} / {msStats.possible} SECURED</span>
-                    </div>
-                  </div>
-                  {renderGrid(msSprites)}
-                </div>
-              )}
-
-              {/* Season 4 Section */}
-              {hasS4 && (
-                <div className={hasS3 ? "mb-10" : "mb-4"}>
-                  <div className="flex justify-between items-end border-b border-slate-700/50 pb-2 mb-6">
-                    <h3 className="text-2xl font-black text-slate-400 italic">CHAPTER 7 : SEASON 4 <span className="text-sm bg-slate-800 px-2 py-1 rounded ml-2 not-italic text-slate-300 tracking-wider">VAULTED</span></h3>
-                    <div className="text-right">
-                      <span className="text-2xl font-black text-white font-mono block mb-0.5">{s4Stats.percentage}% COMPLETE</span>
-                      <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{s4Stats.collected} / {s4Stats.possible} SECURED</span>
-                    </div>
-                  </div>
-                  {renderGrid(s4Sprites)}
-                </div>
-              )}
-
-              {/* Season 3 Section */}
-              {hasS3 && (
-                <div className="mb-4">
-                  <div className="flex justify-between items-end border-b border-slate-700/50 pb-2 mb-6">
-                    <h3 className="text-2xl font-black text-slate-400 italic">CHAPTER 7 : SEASON 3 <span className="text-sm bg-slate-800 px-2 py-1 rounded ml-2 not-italic text-slate-300 tracking-wider">VAULTED</span></h3>
-                    <div className="text-right">
-                      <span className="text-2xl font-black text-white font-mono block mb-0.5">{s3Stats.percentage}% COMPLETE</span>
-                      <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{s3Stats.collected} / {s3Stats.possible} SECURED</span>
-                    </div>
-                  </div>
-                  {renderGrid(s3Sprites)}
-                </div>
-              )}
+                );
+              })}
 
               <div className="mt-6 pt-6 border-t border-slate-800 text-center flex items-center justify-between">
                 <span className="text-slate-600 text-sm font-bold uppercase tracking-widest">Generated by Spritedex</span>

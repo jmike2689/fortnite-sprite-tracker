@@ -17,6 +17,7 @@ import { petName, cleanNickname } from './petName';
 import { PET_STYLES, MOOD_META } from './petMoods';
 import { PIPS, pipsFilled, needWord, healthTier, HEALTH_WORD, careHint, TAP_BEEP } from './petLife';
 import { usePet, adoptPet, savePetFields } from './petData';
+import { VARIANT_INFO } from '../gameData';
 import { syncPetReminders, getReminderStatus, requestReminderPermission, setRemindersEnabled, scheduleTestReminder } from './petReminders';
 import {
   NEEDS, PET_CONFIG, evaluatePet, planAction, planRelease, planDeathRecord, planSkipAhead, historyEntryFor,
@@ -46,7 +47,8 @@ const VARIANT_LABELS = {
   base: 'Base', gold: 'Gold', gummy: 'Gummy', galaxy: 'Galaxy', holofoil: 'Holo', cube: 'Cube', gem: 'Gem',
   quack: 'Quack', cheatmaster: 'Cheat', loothacker: 'Hacker', bountyhunter: 'Bounty', trickortreat: 'Treat', outoftime: 'Out of Time',
 };
-const variantLabel = (v) => VARIANT_LABELS[v] || (v ? v.charAt(0).toUpperCase() + v.slice(1) : '');
+// A variant added from the website has no entry above, so fall back to its own short name.
+const variantLabel = (v) => VARIANT_LABELS[v] || VARIANT_INFO[v]?.short || (v ? v.charAt(0).toUpperCase() + v.slice(1) : '');
 
 const hoursLabel = (ms) => `${Math.round(ms / 3600000)}h`;
 // What the Sprite is called to its owner: the nickname it was adopted with, otherwise its own name.
