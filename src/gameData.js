@@ -17,7 +17,7 @@ const BUNDLED_IMAGES = Object.fromEntries(
 );
 
 // The apps are not served from the website, so they need its full address. The website itself uses its own.
-const SITE = Capacitor.isNativePlatform() ? 'https://www.spritedex.app' : '';
+const SITE = Capacitor.isNativePlatform() ? 'https://spritedex.app' : '';
 const CACHE_KEY = 'spritedex-data-v1';
 const REFRESH_EVERY_MS = 5 * 60 * 1000;
 

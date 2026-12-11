@@ -1,7 +1,7 @@
 # Adding Sprites, variants and seasons (no store release needed)
 
 Everything about the Sprite list lives in **`public/data/sprites.json`**. The website serves it at
-`https://www.spritedex.app/data/sprites.json`, and every app (4.1.0 and newer) downloads it when it opens or comes back to the front.
+`https://spritedex.app/data/sprites.json`, and every app (4.1.0 and newer) downloads it when it opens or comes back to the front.
 Each app also carries a copy of the file, so it still works offline or if the website is down.
 
 This works for **content**: Sprites, variants, seasons, which seasons are active, returning dates, and "What's New".
