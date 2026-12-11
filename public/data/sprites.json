@@ -1,139 +1,2079 @@
 {
   "schema": 1,
-  "revision": 2,
-  "activeSeasons": ["C8S1"],
+  "revision": 3,
+  "activeSeasons": [
+    "C8S1"
+  ],
   "lockedVariants": {},
   "seasons": [
-    {"id":"C7S3","label":"Ch 7: S3","card":"CHAPTER 7 : SEASON 3"},
-    {"id":"C7S4","label":"Ch 7: S4","card":"CHAPTER 7 : SEASON 4"},
-    {"id":"C7MS","label":"Ch 7: MS","card":"CHAPTER 7 : MS"},
-    {"id":"C8S1","label":"Ch 8: S1","card":"CHAPTER 8 : SEASON 1"}
+    {
+      "id": "C7S3",
+      "label": "Ch 7: S3",
+      "card": "CHAPTER 7 : SEASON 3"
+    },
+    {
+      "id": "C7S4",
+      "label": "Ch 7: S4",
+      "card": "CHAPTER 7 : SEASON 4"
+    },
+    {
+      "id": "C7MS",
+      "label": "Ch 7: MS",
+      "card": "CHAPTER 7 : MS"
+    },
+    {
+      "id": "C8S1",
+      "label": "Ch 8: S1",
+      "card": "CHAPTER 8 : SEASON 1"
+    }
   ],
   "variants": [
-    {"key":"base","name":"Base","short":"Base","color":"blue"},
-    {"key":"gold","name":"Gold","short":"Gold","color":"amber","ability":"Gain 3x bonus XP from eliminations."},
-    {"key":"gummy","name":"Gummy","short":"Gummy","color":"pink","ability":"Gain 20% more Sprite Dust upon extraction."},
-    {"key":"galaxy","name":"Galaxy","short":"Galaxy","color":"purple","ability":"Gain 30% more Ammo whenever picked up in the world."},
-    {"key":"holofoil","name":"Holofoil","short":"Holo","color":"sky","ability":"5% chance for your squad to find rare Sprite Variants from looting chests."},
-    {"key":"cube","name":"Cube","short":"Cube","color":"violet","ability":"• Triggers Overdrive while you are caught in the Storm."},
-    {"key":"gem","name":"Gem","short":"Gem","color":"emerald","ability":"Take 30% less Fall damage"},
-    {"key":"quack","name":"Quack","short":"Quack","color":"yellow-light","ability":"Gives 50% Sprite XP earned to all other Sprites in your inventory"},
-    {"key":"cheatmaster","name":"Cheat Master","short":"Cheat","color":"green","ability":"Button mash! All inputs are correct when entering cheat codes found in the world."},
-    {"key":"loothacker","name":"Loot Hacker","short":"Hacker","color":"purple-light","ability":"Increases chances of spawning items from your Loot Hacks."},
-    {"key":"bountyhunter","name":"Bounty Hunter","short":"Bounty","color":"red","ability":"Chance to find sprites when eliminating opponents. Only gains sprite XP from eliminations, unless sprite has special XP rules."},
-    {"key":"trickortreat","name":"Trick or Treat","short":"TrT","color":"orange","ability":"Chance to find candy when opening containers."},
-    {"key":"fortune","name":"Fortune","short":"Fortune","color":"rose","ability":"Reveals nearby Chests."},
-    {"key":"cursed","name":"Cursed","short":"Cursed","color":"yellow","ability":"Gives you a special bonus!"},
-    {"key":"infinite","name":"Infinite","short":"Infinite","color":"white","ability":"While in Infinite POIs, passively gain Sprite Dust every few seconds."},
-    {"key":"outoftime","name":"Out of Time","short":"Time","color":"teal","ability":"While in Infinite POIs, passively gain Sprite Dust every few seconds."}
+    {
+      "key": "base",
+      "name": "Base",
+      "short": "Base",
+      "color": "blue"
+    },
+    {
+      "key": "gold",
+      "name": "Gold",
+      "short": "Gold",
+      "color": "amber",
+      "ability": "Gain 3x bonus XP from eliminations."
+    },
+    {
+      "key": "gummy",
+      "name": "Gummy",
+      "short": "Gummy",
+      "color": "pink",
+      "ability": "Gain 20% more Sprite Dust upon extraction."
+    },
+    {
+      "key": "galaxy",
+      "name": "Galaxy",
+      "short": "Galaxy",
+      "color": "purple",
+      "ability": "Gain 30% more Ammo whenever picked up in the world."
+    },
+    {
+      "key": "holofoil",
+      "name": "Holofoil",
+      "short": "Holo",
+      "color": "sky",
+      "ability": "5% chance for your squad to find rare Sprite Variants from looting chests."
+    },
+    {
+      "key": "cube",
+      "name": "Cube",
+      "short": "Cube",
+      "color": "violet",
+      "ability": "• Triggers Overdrive while you are caught in the Storm."
+    },
+    {
+      "key": "gem",
+      "name": "Gem",
+      "short": "Gem",
+      "color": "emerald",
+      "ability": "Take 30% less Fall damage"
+    },
+    {
+      "key": "quack",
+      "name": "Quack",
+      "short": "Quack",
+      "color": "yellow-light",
+      "ability": "Gives 50% Sprite XP earned to all other Sprites in your inventory"
+    },
+    {
+      "key": "cheatmaster",
+      "name": "Cheat Master",
+      "short": "Cheat",
+      "color": "green",
+      "ability": "Button mash! All inputs are correct when entering cheat codes found in the world."
+    },
+    {
+      "key": "loothacker",
+      "name": "Loot Hacker",
+      "short": "Hacker",
+      "color": "purple-light",
+      "ability": "Increases chances of spawning items from your Loot Hacks."
+    },
+    {
+      "key": "bountyhunter",
+      "name": "Bounty Hunter",
+      "short": "Bounty",
+      "color": "red",
+      "ability": "Chance to find sprites when eliminating opponents. Only gains sprite XP from eliminations, unless sprite has special XP rules."
+    },
+    {
+      "key": "trickortreat",
+      "name": "Trick or Treat",
+      "short": "TrT",
+      "color": "orange",
+      "ability": "Chance to find candy when opening containers."
+    },
+    {
+      "key": "fortune",
+      "name": "Fortune",
+      "short": "Fortune",
+      "color": "rose",
+      "ability": "Reveals nearby Chests."
+    },
+    {
+      "key": "cursed",
+      "name": "Cursed",
+      "short": "Cursed",
+      "color": "yellow",
+      "ability": "Gives you a special bonus!"
+    },
+    {
+      "key": "infinite",
+      "name": "Infinite",
+      "short": "Infinite",
+      "color": "white",
+      "ability": "While in Infinite POIs, passively gain Sprite Dust every few seconds."
+    },
+    {
+      "key": "outoftime",
+      "name": "Out of Time",
+      "short": "Time",
+      "color": "teal",
+      "ability": "While in Infinite POIs, passively gain Sprite Dust every few seconds."
+    }
   ],
   "patchNotes": [
-    {"version":"v4.1.0","date":"12/11/2026","title":"Returning Sprites and Faster Updates","changes":["Faster updates: new Sprites, seasons and What's New can now reach you when you open the app, with no store update needed.","Water, Ghost and Peely are back in Ch 8: S1 with all their variants. They show under the Ch 8: S1 filter and can be traded again.","Zero Point, Aura, Air and Seven return on Dec 12. They show \"Returns Dec 12\" and stay locked in Ch 8: S1 until then.","Ch 7: MS is now vaulted."]},
-    {"version":"v4.0.0","date":"12/06/2026","title":"Chapter 8: Season 1 and a Fresh New Look","changes":["10 NEW SPRITES! Nox, Specks, Stitchup, Fixem, Burdie, Durrry, Maddival, Cammo, Dirk and Fin kick off Ch 8: S1.","New Infinite Variant: Every new Sprite has one. While in Infinite POIs, you passively gain Sprite Dust every few seconds.","Nox also comes in a bonus Out of Time variant.","Ch 8: S1 Everywhere: Filter by the new season and see it on your Collector Card. Ch 7: MS Sprites can still be traded and marked as extraction targets.","A fresh new look: cleaner screens, easier-to-read text and a simpler top bar. News, Support and Settings are now under the ··· button, and Reset collection moved into Settings.","Titles: Buy one in the Black Market to show under your name and next to your Comms posts.","🛡️ Streak Shield: Miss a Daily Radar day and keep your streak. Hold up to 2.","Squad Pet Leaderboard: See whose pet has lived longest, on your Squad tab and on every profile.","Comms has a new Squad tab with just your friends' posts.","❄️ Frostfall: A new limited aura in the Black Market for December only. 2,500 Fragments.","Fixed a bug with profile editing and Black Market auras."]},
-    {"version":"v3.1.0","date":"11/12/2026","title":"Gold Is Back in Ch 7: MS!","changes":["4 NEW SPRITES! Squiplash, Sir Oscar the Second, Mini Miku and Zee join the Ch 7: MS pool.","Gold Variants Return: Gold is now available for Halfpeel'd, Re-Pete, Barry O'Fish, Chester, Exmarks, Wayfinder, Kelper, Lil' Squibbly, Lil' Flacko, Lil' Uzi Vert Jr., Plundarrgh, Squiplash, Sir Oscar the Second and Mini Miku. Zee only comes in Base."]},
-    {"version":"v3.0.0","date":"11/01/2026","title":"Chapter 7: MS Has Arrived!","changes":["13 NEW SPRITES! Halfpeel'd, Re-Pete, Barry O'Fish, Wayfinder, Chester, Exmarks, Kelper, Lil' Squibbly, Lil' Flacko, Lil' Uzi Vert Jr., Plundarrgh, Sweet Dreams and Transponder Snail join the pool.","New Variants: Fortune reveals nearby Chests and Cursed gives you a special bonus. Sweet Dreams and Transponder Snail only come in Base.","Ch 7: MS Everywhere: Filter by the new season in your Sprites list, friend views and profile cards, and see it on your Collector Card.","Vaulted Seasons: Season 3 and Season 4 Sprites are now vaulted. Trades and extraction targets only list Ch 7: MS Sprites, but vaulted Sprites still count in your collection and can be raised as pets.","New Limited Aura: Harvest Feast is in the Black Market through November 30. Spectral Haunt has left the shop for good, but everyone who got it keeps it.","Sprite Pet Closet: the Black Market now sells 7 accessories (hats, a halo, orbiting stars) and 6 room themes for your Sprite Pet. Buy them once, then pick them from the new Wardrobe button on your pet."]},
-    {"version":"v2.9.0","date":"10/15/2026","title":"Wave 4 Sprites & More Quack Variants!","changes":["New Sprites: Honey (Epic) and One Wish Willow (Mythic) have joined the pool, each with Base, Gold, Cheat Master, Loot Hacker, Bounty Hunter and Trick or Treat variants.","More Quack Variants: Adventure, Bush, Jonesy, Klombo and Spooky Dash now have a Quack variant to collect."]},
-    {"version":"v2.8.0","date":"10/05/2026","title":"Meet the Sprite Pet & More!","changes":["🐾 NEW: SPRITE PET! Adopt any Sprite you've collected, then feed it, play with it, bathe it and tuck it in. Neglect it and it won't make it! Your longest-lived Sprite shows on your profile card.","Make It Yours: Name your pet when you adopt it (permanent, and only you can see it). It reacts when you tap it, and its room follows your phone's clock.","Mini-Games & Reminders: Play Which Chest?, Left or Right and Memory Match, and turn on optional reminders in the iOS and Android apps.","Filter Fixes: Mastered and Unmastered chips now show only the matching dots, a status picked on one tab no longer lingers on the other, and empty lists explain why.","More Fixes: Overshield is now Epic and blocking a player hides their Comms posts right away."]},
-    {"version":"v2.7.0","date":"10/02/2026","title":"Halloween Event, Profile Overhaul & Wave 3 Sprites!","changes":["🎃 LIMITED TIME AURA: The animated 'Spectral Haunt' Profile Aura has arrived in the Black Market! Attainable for 1,250 Fragments, it will vanish from the store at the end of October—buy it now and keep it forever!","Modernized Profile Cards: Completely overhauled the profile UI with a sleek glassmorphic design, dynamic avatar headshots from your #1 Trophy slot, and cleanly labeled social link pills.","Real-Time Season Filters: You can now toggle between All Seasons, C7S3, and C7S4 directly on profile cards to update collection and mastery percentages in real-time.","Wave 3 Sprites & 'Trick or Treat' Variant: Spooky Dash, Vampire, The Deer, and Dumpster Dive have entered the pool, alongside the new orange-themed Trick or Treat variant (chance to find candy when opening containers).","Black Market Price Cuts: Permanently slashed fragment prices on Tiers 1–3 Auras (1,000 / 2,500 / 5,000) to make styling your profile more accessible.","Slot Bug Fixes: Resolved the visual free-unlock bug for the 5th Trophy and 4th Extraction Target slots so they correctly tie to database purchase flags."]},
-    {"version":"v2.6.0","date":"10/01/2026","title":"Wave 3 Sprites & Export Fixes!","changes":["New Sprites Dropped: Spooky Dash, Vampire, The Deer, and Dumpster Dive have officially entered the tracking pool for Chapter 7 Season 4!","Collector Card Export Fix: Resolved a critical iOS engine bug where exported Collector Cards would occasionally save with blank images. Your full high-res collection should now export perfectly to your camera roll on all devices.","Accidental Tap Prevention: Increased the long-press timer on tracking dots to 1.2 seconds to prevent accidental checkmarks while scrolling through your list.","Restored Intel: Restored the missing variant ability descriptions for Cube, Gem, and Quack inside the Inspection Modal."]},
-    {"version":"v2.5.0","date":"09/26/2026","title":"The Collector Card Update!","changes":["Collector Card Export: Flex your full inventory! You can now generate and download a high-res poster of your entire collection directly from your Profile to share with your Squad.","Enhanced Mobile UI: We've scaled up the Sprite thumbnails and variant dots across the app to make viewing, tapping, and tracking much easier on mobile devices.","Visual Polish: Squashed a rendering bug with our CSS engine to ensure your variant borders and Mastery rings glow with the correct colors.","Backend Fortification: Deployed massive database security upgrades to protect the Black Market economy and ensure robust data integrity for all players."]},
-    {"version":"v2.4.1","date":"09/21/2026","title":"The @Mention Update & Hotfixes!","changes":["Targeted Comms Alerts: The @mention system is live! Tag other hunters by their Sprite ID in your replies to instantly ping them.","Smart Thread Tracking: The 'My Posts' tab and individual threads will now pulse with a red badge so you know exactly which transmission received a reply.","UI Optimization: Resolved a critical issue where corrupted profile data was causing broken avatar images to appear in the Comms feed.","Filter Patch: Fixed a strict-spacing bug that was preventing the Loot Hacker and Bounty Hunter variants from filtering correctly."]},
-    {"version":"v2.4.0","date":"09/17/2026","title":"New Sprites & The Bounty Hunter Variant!","changes":["New Sprites Dropped: Blinky, Birthday, Crash Bandicoot, Pond, and Morgana have officially entered the tracking pool for Chapter 7 Season 4!","New Variant Discovered: The 'Bounty Hunter' variant is now live! These aggressive variants gain XP strictly through eliminations and offer a chance to extract Sprites directly from defeated opponents.","Database Sync: All existing Chapter 7 Season 4 Sprites have been updated to include the new Bounty Hunter tracking dots."]},
-    {"version":"v2.3.1","date":"09/10/2026","title":"Comms Optimization & Bug Fixes!","changes":["Touch Controls Fixed: Resolved a touch-interference bug where long-pressing a Sprite occasionally reversed its collection status.","Tracker Accuracy: Corrected Killswitch's rarity to Legendary and successfully decrypted the missing Storm Scout Loot Hacker variant.","Comms Network Upgrades: Added duplicate-transmission protection to prevent Trade Board spam, improved network scrolling, and implemented an auto-cleaning cycle to keep the feed lightning fast."]},
-    {"version":"v2.3.0","date":"09/03/2026","title":"The Loot Hacker Update!","changes":["New Sprites: X-Ray, Overshield, Mega Man, and Onigiri have been added to the tracking pool!","New Variant Discovered: Track down the elusive 'Loot Hacker' variant across majority of C7S4 Sprites.","Restored Intel: Variant ability descriptions have been restored inside the Inspection Modal."]},
-    {"version":"v2.2.2","date":"08/27/2026","title":"Official iOS Release & App Store Launch!","changes":["🍏 Official iOS Launch: The Spritedex is officially live on the Apple App Store! Head over to the Support tab for the direct download link.","The Perfect Trade Algorithm: Instantly spot 1-for-1 matches on the Trade Board with glowing emerald borders and dedicated badges.","Custom Trade Filters: Filter out the noise with the 'Perfect Matches Only' toggle switch in the Trades tab.","Community Safety Suite: Implemented user blocking and report moderation tools."]},
-    {"version":"v2.2.1","date":"08/26/2026","title":"Perfect Trades & Push Notifications!","changes":["The Perfect Trade Algorithm: The Trade Board now actively cross-references your personal collection against global offers. If a 1-for-1 match is possible, the transmission pops with a glowing emerald border and a 'Perfect Trade' badge!","Custom Trade Filters: Added a frictionless 'Perfect Matches Only' toggle switch to the Trades tab, allowing you to instantly clear the clutter and only see actionable trades.","Reply Push Notifications: Get instantly notified on your lock screen the moment another hunter replies to your Comms transmission!","Live In-App Alerts: Added a glowing red indicator to the navigation bar and a live banner inside the Comms feed so you never miss a conversation.","Community Safety: Implemented stricter reporting tools, direct user blocking, a 'Manage Blocked Users' settings menu, and an official EULA to keep the network safe.","Streamlined UI: Cleaned up the inspection modals by completely removing the legacy Summon Cost and Sprite Dust requirements."]},
-    {"version":"v2.1.0","date":"08/21/2026","title":"The Black Market & Comms Upgrades!","changes":["The Black Market: Spend your vaulted fragments! Unlock animated Profile Auras, a 5th Trophy Slot, and a 4th Extraction Target slot.","Comms Avatars: Your #1 Trophy Case Sprite now dynamically appears as your official avatar headshot in the global Comms feed.","Flex Your Aura: Equipped Auras now actively glow and animate around your posts in the Comms feed.","Radar Payout Buff: Increased the Daily Radar sweep payouts! Standard sweeps now grant 125 fragments, with anomalies paying out up to 600.","Trade Board Integrity: The Trade Board now actively filters out vaulted Sprites to keep offers focused strictly on the current season."]},
-    {"version":"v2.0.0","date":"08/20/2026","title":"The Social Update & Chapter 7 Season 4!","changes":["Global Comms Network: A brand new live social feed! Broadcast messages, coordinate with your squad, and negotiate drops on the dedicated Trade Board.","Community Hub: Join the official SpriteDex Discord directly from the Support tab to connect with other hunters and get live leak bot updates.","New Season Drop: 12 brand new Sprites added to the collection pool for Chapter 7 Season 4.","New Variant: The 'Cheat Master' variant has been discovered! Button mash your way to victory.","Dynamic Tracking: Collection and Mastery vault percentages now dynamically adjust based on which Season you filter by."]},
-    {"version":"v1.10.0","date":"08/16/2026","title":"Official Live News & UI Upgrades!","changes":["Live News & Intel: Added a dedicated, standalone news terminal that pulls official Fortnite MOTD (Message of the Day) updates directly from Epic Games in real-time.","Dynamic Intel Cards: Overhauled the newsfeed UI with dynamic scaling, full-length transmission text, and high-res background banners.","UI Optimization: Added a dedicated quick-access button to the top navigation bar to open the news terminal from anywhere."]},
-    {"version":"v1.9.0","date":"08/12/2026","title":"Streaks, Live Timers & Long-Press Controls!","changes":["Daily Streaks & Timers: The Daily Radar now tracks your consecutive sweeps with a glowing streak badge. Plus, a live 24-hour countdown tells you exactly when your next sweep is ready.","Permanent AI Intel: Decrypted transmissions about the app now permanently pin to your radar screen until your next sweep instead of resetting.","Long-Press Quick Action: Speed up your tracking! Long-press any variant dot from the main menu to instantly collect or master it","Fractional Progress: Vault and Completion progress bars now display your exact fractional counts alongside your percentages."]},
-    {"version":"v1.8.0","date":"08/09/2026","title":"Daily Radar, AI Intel & Squad Alerts!","changes":["Squad Alerts: Get instant push notifications when a friend extracts a Sprite you've targeted.","Daily Radar Sweep: Initiate a daily scan to recover Fragments for the upcoming Profile Shop.","Decrypted AI Intel: The Radar now intercepts secure, AI-generated transmissions about live global stats.","Leaderboard Tweaks: Squad names now light up to match your unlocked Profile Milestones! Unranked players are dimmed so your true ranks stand out."]},
-    {"version":"v1.7.0","date":"08/05/2026","title":"Gems Officially Unlocked!","changes":["Gems Unlocked: The vault doors are open! All Gem variants are now officially live and available to check off in your collection.","Backend Integration: Live analytics and database syncing are now running fully in the cloud.","Stats Integrity: All Vault stats and progression trackers have been refreshed to accommodate the official drop!"]},
-    {"version":"v1.6.1","date":"08/03/2026","title":"Friend Comparisons & Navigation Tweaks!","changes":["Squad Comparisons: We added 'I Need' and 'They Need' filters when viewing a friend's profile to easily see which Sprites you can trade or hunt together.","Smooth Navigation: Full support for the native Android hardware back button and swipe-to-go-back gestures has been added for seamless app browsing.","Iron Mouse Unlocked: The Mythic Iron Mouse Sprite is now officially live and available to check off in your collection!"]},
-    {"version":"v1.6.0","date":"08/02/2026","title":"Player Profiles & Squad Upgrades!","changes":["Custom Player Profiles: Edit your bio, show off your Epic ID, and link your Twitch, Kick, YouTube, and TikTok channels!","Trophy Case: Feature up to 4 of your favorite or rarest Sprites on your profile for everyone to see.","Glowing Milestone Themes: Unlock vibrant, glowing profile cards as you master Sprites and complete your collection.","Pulsing Extraction Matches: Target matches now glow with bright cyan across entire friend cards for instant clarity.","Vault Balancing: Iron Mouse and Gem variants are locked until their official drop on 8/6/26 so completion stats stay 100% accurate!"]},
-    {"version":"v1.5.1","date":"07/31/2026","title":"New Sprites!","changes":["New Sprites Dropped: Added the Mythic John Wick Sprite, alongside newly discovered Llama, Iron Mouse, and Peely Sprites.","Gem & Quack Sprites Unlocked: All variants are now live in-game and ready to be checked off in your collection!","Cloud Accounts: Spritedex securely syncs your collection to the cloud so you never lose your progress.","Clean UI Update: Re-proportioned Sprite cards and radio dots for a sleek, uncrowded viewing experience.","Sorting Options: You can now sort alphabetically or by Rarity from the filters tab."]},
-    {"version":"v1.4.0","date":"07/23/2026","title":"Cube Variants & Interface Separation","changes":["New Variants: The elusive Cube variant has been discovered for 8 Sprites! Track them in your collection today.","Interface Separation: The Sprites tab is now exclusively for tracking collection. The Mastery Vault securely handles all Level 5 crown progression independently.","Mastery Overlays: Crowns now brilliantly overlay onto their respective variant radio dots within the Mastery Vault.","Support Feature: Added a way to support the app directly through the Support tab."]},
-    {"version":"v1.5.0","date":"07/16/2026","title":"UI & High-Res Overhaul","changes":["Massive UI Overhaul: The streamlined list format is now the standard for maximum clarity. All mastery functions are strictly moved to the Mastery Vault.","Inspection Modal: Tapping any Sprite now opens a crisp, high-resolution modal to view stats, inspect variants, and log your collection!","New Sprites: Welcome the Air (Rare), Seven (Legendary), Batman (Mythic), Vini Jr (Mythic), and Pollo (Mythic) Sprites to the tracking pool!","Filter Dropdown: We've added a clean new filter menu so you can easily sort by Rarity, Variant, and Collection Status."]}
+    {
+      "version": "v4.1.0",
+      "date": "12/11/2026",
+      "title": "Returning Sprites and Faster Updates!",
+      "changes": [
+        "Faster updates: new Sprites, seasons and What's New can now reach you when you open the app, with no store update needed.",
+        "Water, Ghost and Peely are back in Ch 8: S1 with all their variants. They show under the Ch 8: S1 filter and can be traded again.",
+        "Zero Point, Aura, Air and Seven return on Dec 12. They show \"Returns Dec 12\" and stay locked in Ch 8: S1 until then.",
+        "Ch 7: MS is now vaulted."
+      ]
+    },
+    {
+      "version": "v4.0.0",
+      "date": "12/06/2026",
+      "title": "Chapter 8: Season 1 and a Fresh New Look",
+      "changes": [
+        "10 NEW SPRITES! Nox, Specks, Stitchup, Fixem, Burdie, Durrry, Maddival, Cammo, Dirk and Fin kick off Ch 8: S1.",
+        "New Infinite Variant: Every new Sprite has one. While in Infinite POIs, you passively gain Sprite Dust every few seconds.",
+        "Nox also comes in a bonus Out of Time variant.",
+        "Ch 8: S1 Everywhere: Filter by the new season and see it on your Collector Card. Ch 7: MS Sprites can still be traded and marked as extraction targets.",
+        "A fresh new look: cleaner screens, easier-to-read text and a simpler top bar. News, Support and Settings are now under the ··· button, and Reset collection moved into Settings.",
+        "Titles: Buy one in the Black Market to show under your name and next to your Comms posts.",
+        "🛡️ Streak Shield: Miss a Daily Radar day and keep your streak. Hold up to 2.",
+        "Squad Pet Leaderboard: See whose pet has lived longest, on your Squad tab and on every profile.",
+        "Comms has a new Squad tab with just your friends' posts.",
+        "❄️ Frostfall: A new limited aura in the Black Market for December only. 2,500 Fragments.",
+        "Fixed a bug with profile editing and Black Market auras."
+      ]
+    },
+    {
+      "version": "v3.1.0",
+      "date": "11/12/2026",
+      "title": "Gold Is Back in Ch 7: MS!",
+      "changes": [
+        "4 NEW SPRITES! Squiplash, Sir Oscar the Second, Mini Miku and Zee join the Ch 7: MS pool.",
+        "Gold Variants Return: Gold is now available for Halfpeel'd, Re-Pete, Barry O'Fish, Chester, Exmarks, Wayfinder, Kelper, Lil' Squibbly, Lil' Flacko, Lil' Uzi Vert Jr., Plundarrgh, Squiplash, Sir Oscar the Second and Mini Miku. Zee only comes in Base."
+      ]
+    },
+    {
+      "version": "v3.0.0",
+      "date": "11/01/2026",
+      "title": "Chapter 7: MS Has Arrived!",
+      "changes": [
+        "13 NEW SPRITES! Halfpeel'd, Re-Pete, Barry O'Fish, Wayfinder, Chester, Exmarks, Kelper, Lil' Squibbly, Lil' Flacko, Lil' Uzi Vert Jr., Plundarrgh, Sweet Dreams and Transponder Snail join the pool.",
+        "New Variants: Fortune reveals nearby Chests and Cursed gives you a special bonus. Sweet Dreams and Transponder Snail only come in Base.",
+        "Ch 7: MS Everywhere: Filter by the new season in your Sprites list, friend views and profile cards, and see it on your Collector Card.",
+        "Vaulted Seasons: Season 3 and Season 4 Sprites are now vaulted. Trades and extraction targets only list Ch 7: MS Sprites, but vaulted Sprites still count in your collection and can be raised as pets.",
+        "New Limited Aura: Harvest Feast is in the Black Market through November 30. Spectral Haunt has left the shop for good, but everyone who got it keeps it.",
+        "Sprite Pet Closet: the Black Market now sells 7 accessories (hats, a halo, orbiting stars) and 6 room themes for your Sprite Pet. Buy them once, then pick them from the new Wardrobe button on your pet."
+      ]
+    },
+    {
+      "version": "v2.9.0",
+      "date": "10/15/2026",
+      "title": "Wave 4 Sprites & More Quack Variants!",
+      "changes": [
+        "New Sprites: Honey (Epic) and One Wish Willow (Mythic) have joined the pool, each with Base, Gold, Cheat Master, Loot Hacker, Bounty Hunter and Trick or Treat variants.",
+        "More Quack Variants: Adventure, Bush, Jonesy, Klombo and Spooky Dash now have a Quack variant to collect."
+      ]
+    },
+    {
+      "version": "v2.8.0",
+      "date": "10/05/2026",
+      "title": "Meet the Sprite Pet & More!",
+      "changes": [
+        "🐾 NEW: SPRITE PET! Adopt any Sprite you've collected, then feed it, play with it, bathe it and tuck it in. Neglect it and it won't make it! Your longest-lived Sprite shows on your profile card.",
+        "Make It Yours: Name your pet when you adopt it (permanent, and only you can see it). It reacts when you tap it, and its room follows your phone's clock.",
+        "Mini-Games & Reminders: Play Which Chest?, Left or Right and Memory Match, and turn on optional reminders in the iOS and Android apps.",
+        "Filter Fixes: Mastered and Unmastered chips now show only the matching dots, a status picked on one tab no longer lingers on the other, and empty lists explain why.",
+        "More Fixes: Overshield is now Epic and blocking a player hides their Comms posts right away."
+      ]
+    },
+    {
+      "version": "v2.7.0",
+      "date": "10/02/2026",
+      "title": "Halloween Event, Profile Overhaul & Wave 3 Sprites!",
+      "changes": [
+        "🎃 LIMITED TIME AURA: The animated 'Spectral Haunt' Profile Aura has arrived in the Black Market! Attainable for 1,250 Fragments, it will vanish from the store at the end of October—buy it now and keep it forever!",
+        "Modernized Profile Cards: Completely overhauled the profile UI with a sleek glassmorphic design, dynamic avatar headshots from your #1 Trophy slot, and cleanly labeled social link pills.",
+        "Real-Time Season Filters: You can now toggle between All Seasons, C7S3, and C7S4 directly on profile cards to update collection and mastery percentages in real-time.",
+        "Wave 3 Sprites & 'Trick or Treat' Variant: Spooky Dash, Vampire, The Deer, and Dumpster Dive have entered the pool, alongside the new orange-themed Trick or Treat variant (chance to find candy when opening containers).",
+        "Black Market Price Cuts: Permanently slashed fragment prices on Tiers 1–3 Auras (1,000 / 2,500 / 5,000) to make styling your profile more accessible.",
+        "Slot Bug Fixes: Resolved the visual free-unlock bug for the 5th Trophy and 4th Extraction Target slots so they correctly tie to database purchase flags."
+      ]
+    },
+    {
+      "version": "v2.6.0",
+      "date": "10/01/2026",
+      "title": "Wave 3 Sprites & Export Fixes!",
+      "changes": [
+        "New Sprites Dropped: Spooky Dash, Vampire, The Deer, and Dumpster Dive have officially entered the tracking pool for Chapter 7 Season 4!",
+        "Collector Card Export Fix: Resolved a critical iOS engine bug where exported Collector Cards would occasionally save with blank images. Your full high-res collection should now export perfectly to your camera roll on all devices.",
+        "Accidental Tap Prevention: Increased the long-press timer on tracking dots to 1.2 seconds to prevent accidental checkmarks while scrolling through your list.",
+        "Restored Intel: Restored the missing variant ability descriptions for Cube, Gem, and Quack inside the Inspection Modal."
+      ]
+    },
+    {
+      "version": "v2.5.0",
+      "date": "09/26/2026",
+      "title": "The Collector Card Update!",
+      "changes": [
+        "Collector Card Export: Flex your full inventory! You can now generate and download a high-res poster of your entire collection directly from your Profile to share with your Squad.",
+        "Enhanced Mobile UI: We've scaled up the Sprite thumbnails and variant dots across the app to make viewing, tapping, and tracking much easier on mobile devices.",
+        "Visual Polish: Squashed a rendering bug with our CSS engine to ensure your variant borders and Mastery rings glow with the correct colors.",
+        "Backend Fortification: Deployed massive database security upgrades to protect the Black Market economy and ensure robust data integrity for all players."
+      ]
+    },
+    {
+      "version": "v2.4.1",
+      "date": "09/21/2026",
+      "title": "The @Mention Update & Hotfixes!",
+      "changes": [
+        "Targeted Comms Alerts: The @mention system is live! Tag other hunters by their Sprite ID in your replies to instantly ping them.",
+        "Smart Thread Tracking: The 'My Posts' tab and individual threads will now pulse with a red badge so you know exactly which transmission received a reply.",
+        "UI Optimization: Resolved a critical issue where corrupted profile data was causing broken avatar images to appear in the Comms feed.",
+        "Filter Patch: Fixed a strict-spacing bug that was preventing the Loot Hacker and Bounty Hunter variants from filtering correctly."
+      ]
+    },
+    {
+      "version": "v2.4.0",
+      "date": "09/17/2026",
+      "title": "New Sprites & The Bounty Hunter Variant!",
+      "changes": [
+        "New Sprites Dropped: Blinky, Birthday, Crash Bandicoot, Pond, and Morgana have officially entered the tracking pool for Chapter 7 Season 4!",
+        "New Variant Discovered: The 'Bounty Hunter' variant is now live! These aggressive variants gain XP strictly through eliminations and offer a chance to extract Sprites directly from defeated opponents.",
+        "Database Sync: All existing Chapter 7 Season 4 Sprites have been updated to include the new Bounty Hunter tracking dots."
+      ]
+    },
+    {
+      "version": "v2.3.1",
+      "date": "09/10/2026",
+      "title": "Comms Optimization & Bug Fixes!",
+      "changes": [
+        "Touch Controls Fixed: Resolved a touch-interference bug where long-pressing a Sprite occasionally reversed its collection status.",
+        "Tracker Accuracy: Corrected Killswitch's rarity to Legendary and successfully decrypted the missing Storm Scout Loot Hacker variant.",
+        "Comms Network Upgrades: Added duplicate-transmission protection to prevent Trade Board spam, improved network scrolling, and implemented an auto-cleaning cycle to keep the feed lightning fast."
+      ]
+    },
+    {
+      "version": "v2.3.0",
+      "date": "09/03/2026",
+      "title": "The Loot Hacker Update!",
+      "changes": [
+        "New Sprites: X-Ray, Overshield, Mega Man, and Onigiri have been added to the tracking pool!",
+        "New Variant Discovered: Track down the elusive 'Loot Hacker' variant across majority of C7S4 Sprites.",
+        "Restored Intel: Variant ability descriptions have been restored inside the Inspection Modal."
+      ]
+    },
+    {
+      "version": "v2.2.2",
+      "date": "08/27/2026",
+      "title": "Official iOS Release & App Store Launch!",
+      "changes": [
+        "🍏 Official iOS Launch: The Spritedex is officially live on the Apple App Store! Head over to the Support tab for the direct download link.",
+        "The Perfect Trade Algorithm: Instantly spot 1-for-1 matches on the Trade Board with glowing emerald borders and dedicated badges.",
+        "Custom Trade Filters: Filter out the noise with the 'Perfect Matches Only' toggle switch in the Trades tab.",
+        "Community Safety Suite: Implemented user blocking and report moderation tools."
+      ]
+    },
+    {
+      "version": "v2.2.1",
+      "date": "08/26/2026",
+      "title": "Perfect Trades & Push Notifications!",
+      "changes": [
+        "The Perfect Trade Algorithm: The Trade Board now actively cross-references your personal collection against global offers. If a 1-for-1 match is possible, the transmission pops with a glowing emerald border and a 'Perfect Trade' badge!",
+        "Custom Trade Filters: Added a frictionless 'Perfect Matches Only' toggle switch to the Trades tab, allowing you to instantly clear the clutter and only see actionable trades.",
+        "Reply Push Notifications: Get instantly notified on your lock screen the moment another hunter replies to your Comms transmission!",
+        "Live In-App Alerts: Added a glowing red indicator to the navigation bar and a live banner inside the Comms feed so you never miss a conversation.",
+        "Community Safety: Implemented stricter reporting tools, direct user blocking, a 'Manage Blocked Users' settings menu, and an official EULA to keep the network safe.",
+        "Streamlined UI: Cleaned up the inspection modals by completely removing the legacy Summon Cost and Sprite Dust requirements."
+      ]
+    },
+    {
+      "version": "v2.1.0",
+      "date": "08/21/2026",
+      "title": "The Black Market & Comms Upgrades!",
+      "changes": [
+        "The Black Market: Spend your vaulted fragments! Unlock animated Profile Auras, a 5th Trophy Slot, and a 4th Extraction Target slot.",
+        "Comms Avatars: Your #1 Trophy Case Sprite now dynamically appears as your official avatar headshot in the global Comms feed.",
+        "Flex Your Aura: Equipped Auras now actively glow and animate around your posts in the Comms feed.",
+        "Radar Payout Buff: Increased the Daily Radar sweep payouts! Standard sweeps now grant 125 fragments, with anomalies paying out up to 600.",
+        "Trade Board Integrity: The Trade Board now actively filters out vaulted Sprites to keep offers focused strictly on the current season."
+      ]
+    },
+    {
+      "version": "v2.0.0",
+      "date": "08/20/2026",
+      "title": "The Social Update & Chapter 7 Season 4!",
+      "changes": [
+        "Global Comms Network: A brand new live social feed! Broadcast messages, coordinate with your squad, and negotiate drops on the dedicated Trade Board.",
+        "Community Hub: Join the official SpriteDex Discord directly from the Support tab to connect with other hunters and get live leak bot updates.",
+        "New Season Drop: 12 brand new Sprites added to the collection pool for Chapter 7 Season 4.",
+        "New Variant: The 'Cheat Master' variant has been discovered! Button mash your way to victory.",
+        "Dynamic Tracking: Collection and Mastery vault percentages now dynamically adjust based on which Season you filter by."
+      ]
+    },
+    {
+      "version": "v1.10.0",
+      "date": "08/16/2026",
+      "title": "Official Live News & UI Upgrades!",
+      "changes": [
+        "Live News & Intel: Added a dedicated, standalone news terminal that pulls official Fortnite MOTD (Message of the Day) updates directly from Epic Games in real-time.",
+        "Dynamic Intel Cards: Overhauled the newsfeed UI with dynamic scaling, full-length transmission text, and high-res background banners.",
+        "UI Optimization: Added a dedicated quick-access button to the top navigation bar to open the news terminal from anywhere."
+      ]
+    },
+    {
+      "version": "v1.9.0",
+      "date": "08/12/2026",
+      "title": "Streaks, Live Timers & Long-Press Controls!",
+      "changes": [
+        "Daily Streaks & Timers: The Daily Radar now tracks your consecutive sweeps with a glowing streak badge. Plus, a live 24-hour countdown tells you exactly when your next sweep is ready.",
+        "Permanent AI Intel: Decrypted transmissions about the app now permanently pin to your radar screen until your next sweep instead of resetting.",
+        "Long-Press Quick Action: Speed up your tracking! Long-press any variant dot from the main menu to instantly collect or master it",
+        "Fractional Progress: Vault and Completion progress bars now display your exact fractional counts alongside your percentages."
+      ]
+    },
+    {
+      "version": "v1.8.0",
+      "date": "08/09/2026",
+      "title": "Daily Radar, AI Intel & Squad Alerts!",
+      "changes": [
+        "Squad Alerts: Get instant push notifications when a friend extracts a Sprite you've targeted.",
+        "Daily Radar Sweep: Initiate a daily scan to recover Fragments for the upcoming Profile Shop.",
+        "Decrypted AI Intel: The Radar now intercepts secure, AI-generated transmissions about live global stats.",
+        "Leaderboard Tweaks: Squad names now light up to match your unlocked Profile Milestones! Unranked players are dimmed so your true ranks stand out."
+      ]
+    },
+    {
+      "version": "v1.7.0",
+      "date": "08/05/2026",
+      "title": "Gems Officially Unlocked!",
+      "changes": [
+        "Gems Unlocked: The vault doors are open! All Gem variants are now officially live and available to check off in your collection.",
+        "Backend Integration: Live analytics and database syncing are now running fully in the cloud.",
+        "Stats Integrity: All Vault stats and progression trackers have been refreshed to accommodate the official drop!"
+      ]
+    },
+    {
+      "version": "v1.6.1",
+      "date": "08/03/2026",
+      "title": "Friend Comparisons & Navigation Tweaks!",
+      "changes": [
+        "Squad Comparisons: We added 'I Need' and 'They Need' filters when viewing a friend's profile to easily see which Sprites you can trade or hunt together.",
+        "Smooth Navigation: Full support for the native Android hardware back button and swipe-to-go-back gestures has been added for seamless app browsing.",
+        "Iron Mouse Unlocked: The Mythic Iron Mouse Sprite is now officially live and available to check off in your collection!"
+      ]
+    },
+    {
+      "version": "v1.6.0",
+      "date": "08/02/2026",
+      "title": "Player Profiles & Squad Upgrades!",
+      "changes": [
+        "Custom Player Profiles: Edit your bio, show off your Epic ID, and link your Twitch, Kick, YouTube, and TikTok channels!",
+        "Trophy Case: Feature up to 4 of your favorite or rarest Sprites on your profile for everyone to see.",
+        "Glowing Milestone Themes: Unlock vibrant, glowing profile cards as you master Sprites and complete your collection.",
+        "Pulsing Extraction Matches: Target matches now glow with bright cyan across entire friend cards for instant clarity.",
+        "Vault Balancing: Iron Mouse and Gem variants are locked until their official drop on 8/6/26 so completion stats stay 100% accurate!"
+      ]
+    },
+    {
+      "version": "v1.5.1",
+      "date": "07/31/2026",
+      "title": "New Sprites!",
+      "changes": [
+        "New Sprites Dropped: Added the Mythic John Wick Sprite, alongside newly discovered Llama, Iron Mouse, and Peely Sprites.",
+        "Gem & Quack Sprites Unlocked: All variants are now live in-game and ready to be checked off in your collection!",
+        "Cloud Accounts: Spritedex securely syncs your collection to the cloud so you never lose your progress.",
+        "Clean UI Update: Re-proportioned Sprite cards and radio dots for a sleek, uncrowded viewing experience.",
+        "Sorting Options: You can now sort alphabetically or by Rarity from the filters tab."
+      ]
+    },
+    {
+      "version": "v1.4.0",
+      "date": "07/23/2026",
+      "title": "Cube Variants & Interface Separation",
+      "changes": [
+        "New Variants: The elusive Cube variant has been discovered for 8 Sprites! Track them in your collection today.",
+        "Interface Separation: The Sprites tab is now exclusively for tracking collection. The Mastery Vault securely handles all Level 5 crown progression independently.",
+        "Mastery Overlays: Crowns now brilliantly overlay onto their respective variant radio dots within the Mastery Vault.",
+        "Support Feature: Added a way to support the app directly through the Support tab."
+      ]
+    },
+    {
+      "version": "v1.5.0",
+      "date": "07/16/2026",
+      "title": "UI & High-Res Overhaul",
+      "changes": [
+        "Massive UI Overhaul: The streamlined list format is now the standard for maximum clarity. All mastery functions are strictly moved to the Mastery Vault.",
+        "Inspection Modal: Tapping any Sprite now opens a crisp, high-resolution modal to view stats, inspect variants, and log your collection!",
+        "New Sprites: Welcome the Air (Rare), Seven (Legendary), Batman (Mythic), Vini Jr (Mythic), and Pollo (Mythic) Sprites to the tracking pool!",
+        "Filter Dropdown: We've added a clean new filter menu so you can easily sort by Rarity, Variant, and Collection Status."
+      ]
+    }
   ],
   "sprites": [
-    {"id":"iron-mouse","name":"Iron Mouse","rarity":"Mythic","season":"C7S3","variants":["base"],"images":{"base":"Iron Mouse Base.webp"},"baseAbility":"Regenerate health over time when low. While regenerating, gain Cloak and low gravity! Health regenerated to increases at each Level Up: 60 Health -> 70 Health -> 80 Health -> 90 Health -> 100 Health"},
-    {"id":"john-wick","name":"John Wick","rarity":"Mythic","season":"C7S3","variants":["base"],"images":{"base":"John Wick Base.webp"},"baseAbility":"Reveals nearby enemies after you knock or eliminate another player. Sprite level stays exactly as found. Only Sprite usable in Fortnite Reload (Simpsons Reload Mode). Claiming in Reload unlocks it for Battle Royale and other modes."},
-    {"id":"peely","name":"Peely","rarity":"Legendary","season":"C7S3","alsoIn":[{"season":"C8S1"}],"variants":["base","gold","gummy","galaxy","holofoil"],"images":{"base":"Peely Base.webp","gold":"Gold Peely.webp","gummy":"Gummy Peely.webp","galaxy":"Galaxy Peely.webp","holofoil":"Holofoil Peely.webp"},"baseAbility":"Emits a ping for players with rare sprites nearby, but marks you on the map. Ping radius increases at each Level Up: 40m -> 50m -> 60m -> 70m -> 80m"},
-    {"id":"llama","name":"Llama","rarity":"Legendary","season":"C7S3","variants":["base","gold","gummy","galaxy","gem"],"images":{"base":"Llama Base.webp","gold":"Gold Llama.webp","gummy":"Gummy Llama.webp","galaxy":"Galaxy Llama.webp","gem":"Gem Llama.webp"},"baseAbility":"Opening ammo boxes has a chance to grant a weapon upgrade. Chance increases at each Level Up: 5% -> 10% -> 15% -> 17% -> 20%"},
-    {"id":"zero-point","name":"Zero Point","rarity":"Mythic","season":"C7S3","alsoIn":[{"season":"C8S1","from":"2026-12-12"}],"variants":["base","gold","gummy","galaxy","holofoil","cube","gem","quack"],"images":{"base":"Zero Point Base.webp","gold":"Zero Point Gold.webp","gummy":"Zero Point Gummy.webp","galaxy":"Zero Point Galaxy.webp","holofoil":"Holofoil Zero Point.webp","cube":"Cube Zero Point.webp","gem":"Gem Zero Point.webp","quack":"Quack Zero Point.webp"},"baseAbility":"Spawn a Shield Bubble Jr. when you use a healing item on yourself (excluding splashes and grenades). Duration at each Level Up: 6s -> 7s -> 8s -> 9s -> 10s."},
-    {"id":"burnt-peanut","name":"Burnt Peanut","rarity":"Mythic","season":"C7S3","variants":["base"],"images":{"base":"Burnt Peanut Base.webp","gold":"Burnt Peanut Base.webp","gummy":"Burnt Peanut Base.webp","galaxy":"Burnt Peanut Base.webp"},"baseAbility":"Goop! When eliminating players, you may find more loot. Sometimes mythic! Chance at each Level Up: 20% -> 30% -> 40% -> 50% -> 60% chance (10% chance to find Mythic at Max Level!)."},
-    {"id":"batman","name":"Batman","rarity":"Mythic","season":"C7S3","variants":["base","gold","gummy","galaxy","holofoil","cube"],"images":{"base":"Batman base.webp","gold":"Batman gold.webp","gummy":"Batman gummy.webp","galaxy":"Batman galaxy.webp","holofoil":"Batman holofoil.webp","cube":"Cube Batman.webp"},"baseAbility":"Grants the ability to launch in the air and deploy the Bat Cape!"},
-    {"id":"vini-jr","name":"Vini Jr","rarity":"Mythic","season":"C7S3","variants":["base"],"images":{"base":"Vini Jr Base.webp","gold":"Vini Jr Base.webp","gummy":"Vini Jr Base.webp","galaxy":"Vini Jr Base.webp","holofoil":"Vini Jr Base.webp"},"baseAbility":"Sprinting for a short time makes your slide destructive. Slidekicking enemies increases rate of fire and reload speed. Increases in power at each Level Up: 40 dmg / 10% fire rate -> 45 dmg / 20% fire rate -> 50 dmg / 30% fire rate -> 55 dmg / 40% fire rate -> 60 dmg / 50% fire rate"},
-    {"id":"pollo","name":"Pollo","rarity":"Mythic","season":"C7S3","variants":["base"],"images":{"base":"Pollo Base.webp","gold":"Pollo Base.webp","gummy":"Pollo Base.webp","galaxy":"Pollo Base.webp","holofoil":"Pollo Base.webp"},"baseAbility":"Upon earning an elimination, slowly replenish shield for you and nearby squad members for a duration. Duration increases at each Level Up: 6 Seconds -> 7 Seconds -> 8 Seconds -> 9 Seconds -> 10 Seconds"},
-    {"id":"dream","name":"Dream","rarity":"Legendary","season":"C7S3","variants":["base","gold","gummy","galaxy","cube"],"images":{"base":"Dream Base.webp","gold":"Dream Gold.webp","gummy":"Dream Gummy.webp","galaxy":"Dream Galaxy.webp","cube":"Cube Dream.webp"},"baseAbility":"Grants a random item at each level, exploding with legendary loot at Max Level. Loot value increases at each Level Up!"},
-    {"id":"punk","name":"Punk","rarity":"Legendary","season":"C7S3","variants":["base","gold","gummy","galaxy","cube"],"images":{"base":"Punk Base.webp","gold":"Punk Gold.webp","gummy":"Punk Gummy.webp","galaxy":"Punk Galaxy.webp","cube":"Cube Punk.webp","gem":"Gem Punk.webp"},"baseAbility":"Does nothing until Level 5, in which it will always grant a buff for unlimited ammo."},
-    {"id":"boss","name":"Boss","rarity":"Legendary","season":"C7S3","variants":["base","gold","gummy","galaxy","cube"],"images":{"base":"Boss Base.webp","gold":"Boss Gold.webp","gummy":"Boss Gummy.webp","galaxy":"Boss Galaxy.webp","cube":"Cube Boss.webp"},"baseAbility":"Grants an increase to your max HP and Shield. Increases at each Level Up: 5 -> 10 -> 15 -> 20 -> 25 HP/Shield."},
-    {"id":"grim","name":"Grim","rarity":"Mythic","season":"C7S3","variants":["base","gold","gummy","galaxy","holofoil","cube","gem"],"images":{"base":"Grim Base.webp","gold":"Grim Gold.webp","gummy":"Grim Gummy.webp","galaxy":"Grim Galaxy.webp","holofoil":"Holofoil Grim.webp","cube":"Cube Grim.webp","gem":"Gem Grim.webp"},"baseAbility":"Players who attack you are marked for a duration. Duration at each Level Up: 3s -> 3.5s -> 4s -> 4.5s -> 5s."},
-    {"id":"seven","name":"Seven","rarity":"Legendary","season":"C7S3","alsoIn":[{"season":"C8S1","from":"2026-12-12"}],"variants":["base","gold","gummy","galaxy","holofoil"],"images":{"base":"Seven base.webp","gold":"Seven gold.webp","gummy":"Seven gummy.webp","galaxy":"Seven galaxy.webp","holofoil":"Seven holofoil.webp"},"baseAbility":"Enemy player foot trails are visible in the world for your Squad. Duration increases at each Level Up: 10 Seconds -> 15 Seconds -> 20 Seconds -> 25 Seconds -> 30 Second foot trails."},
-    {"id":"duck","name":"Duck","rarity":"Epic","season":"C7S3","variants":["base","gold","gummy","galaxy","gem"],"images":{"base":"Duck Base.webp","gold":"Duck Gold.webp","gummy":"Duck Gummy.webp","galaxy":"Duck Galaxy.webp","gem":"Gem Duck.webp"},"baseAbility":"Emoting or Jamming replenishes shields. Increases in power at each Level Up: 2 -> 3 -> 4 -> 6 -> 8 Shield per tick."},
-    {"id":"demon","name":"Demon","rarity":"Epic","season":"C7S3","variants":["base","gold","gummy","galaxy","gem"],"images":{"base":"Demon Base.webp","gold":"Demon Gold.webp","gummy":"Demon Gummy.webp","galaxy":"Demon Galaxy.webp","gem":"Gem Demon.webp"},"baseAbility":"Siphon some health and shields when you eliminate an opponent. Increases in power at each Level Up: 10 -> 15 -> 20 -> 25 -> 30 Healing per elimination."},
-    {"id":"ghost","name":"Ghost","rarity":"Epic","season":"C7S3","alsoIn":[{"season":"C8S1"}],"variants":["base","gold","gummy","galaxy","holofoil"],"images":{"base":"Ghost Base.webp","gold":"Ghost Gold.webp","gummy":"Ghost Gummy.webp","galaxy":"Ghost Galaxy.webp","holofoil":"Ghost Holofoil.webp"},"baseAbility":"Grants cloak for a duration upon reloading. Increases in duration at each Level Up: 3s -> 3.5s -> 4s -> 4.5s -> 5s."},
-    {"id":"king","name":"King","rarity":"Epic","season":"C7S3","variants":["base","gold","gummy","galaxy","holofoil"],"images":{"base":"King Base.webp","gold":"King Gold.webp","gummy":"King Gummy.webp","galaxy":"King Galaxy.webp","holofoil":"King Holofoil.webp"},"baseAbility":"Your Pickaxe deals more damage. Increases in damage at each Level Up: 30 -> 40 -> 60 -> 80 -> 120 bonus damage."},
-    {"id":"aura","name":"Aura","rarity":"Epic","season":"C7S3","alsoIn":[{"season":"C8S1","from":"2026-12-12"}],"variants":["base","gold","gummy","galaxy","gem"],"images":{"base":"Aura Base.webp","gold":"Aura Gold.webp","gummy":"Aura Gummy.webp","galaxy":"Aura Galaxy.webp","gem":"Gem Aura.webp"},"baseAbility":"Gain a Shock Rock charge when you deal enough damage to enemies! Required damage decreases at each Level Up: 175 -> 150 -> 125 -> 100 -> 75 Damage to trigger."},
-    {"id":"striker","name":"Striker","rarity":"Epic","season":"C7S3","variants":["base","gold","gummy","galaxy","holofoil"],"images":{"base":"Striker Base.webp","gold":"Striker Gold.webp","gummy":"Striker Gummy.webp","galaxy":"Striker Galaxy.webp","holofoil":"Striker Holofoil.webp"},"baseAbility":"Gain the Overdrive effect when you Mantle, Hurdle, or Wall Scramble. Duration increases at each Level Up: 6s -> 7s -> 8s -> 9s -> 10s of Overdrive."},
-    {"id":"water","name":"Water","rarity":"Rare","season":"C7S3","alsoIn":[{"season":"C8S1"}],"variants":["base","gold","gummy","galaxy","holofoil","gem","quack"],"images":{"base":"Water Base.webp","gold":"Water Gold.webp","gummy":"Water Gummy.webp","galaxy":"Water Galaxy.webp","holofoil":"Water Holofoil.webp","gem":"Gem Water.webp","quack":"Quack Water.webp"},"baseAbility":"Replenish shields while standing in water! Increases in power at each Level Up: 2 -> 3 -> 4 -> 5 -> 6 Shield per tick."},
-    {"id":"earth","name":"Earth","rarity":"Rare","season":"C7S3","variants":["base","gold","gummy","galaxy","cube","gem","quack"],"images":{"base":"Earth Base.webp","gold":"Earth Gold.webp","gummy":"Earth Gummy.webp","galaxy":"Earth Galaxy.webp","cube":"Cube Earth.webp","gem":"Gem Earth.webp","quack":"Quack Earth.webp"},"baseAbility":"You have a chance to find additional rare items when opening chests. Chance increases at each Level Up: 10% -> 12.5% -> 15% -> 17.5% -> 20% chance."},
-    {"id":"fire","name":"Fire","rarity":"Rare","season":"C7S3","variants":["base","gold","gummy","galaxy","holofoil","cube","quack"],"images":{"base":"Fire Base.webp","gold":"Fire Gold.webp","gummy":"Fire Gummy.webp","galaxy":"Fire Galaxy.webp","holofoil":"Fire Holofoil.webp","cube":"Cube Fire.webp","quack":"Quack Fire.webp"},"baseAbility":"Creates a fiery burst when you deal enough damage to an enemy! Required damage decreases at each Level Up: 150 -> 125 -> 100 -> 75 -> 50 Damage to trigger."},
-    {"id":"fishy","name":"Fishy","rarity":"Rare","season":"C7S3","variants":["base","gold","gummy","galaxy","cube"],"images":{"base":"Fishy Base.webp","gold":"Fishy Gold.webp","gummy":"Fishy Gummy.webp","galaxy":"Fishy Galaxy.webp","cube":"Cube Fishy.webp"},"baseAbility":"Swim speed greatly increased. Taking damage also briefly increases movement speed. Tiers: 25%/10% -> 50%/20% -> 100%/30% -> 150%/40% -> 200%/50% bonuses."},
-    {"id":"air","name":"Air","rarity":"Rare","season":"C7S3","alsoIn":[{"season":"C8S1","from":"2026-12-12"}],"variants":["base","gold","gummy","galaxy","holofoil"],"images":{"base":"Air base.webp","gold":"Air gold.webp","gummy":"Air gummy.webp","galaxy":"Air galaxy.webp","holofoil":"Air holofoil.webp"},"baseAbility":"Increases sprinting speed and jump height. Also nullifies fall damage. Jump height increased with each Level Up!"},
-    {"id":"jackrabbit","name":"Jackrabbit","rarity":"Legendary","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Jackrabbit Base.webp","gold":"Jackrabbit Gold.webp","cheatmaster":"Jackrabbit Cheat Master.webp","loothacker":"Jackrabbit Hacker.webp","bountyhunter":"Jackrabbit Bounty Hunter.webp","trickortreat":"TrT Jackrabbit.webp"},"baseAbility":"Grants the ability to perform another jump while mid-air! Cooldown between jumps decreases with each Level Up!"},
-    {"id":"shadow","name":"Shadow","rarity":"Epic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Shadow Base.webp","gold":"Shadow Gold.webp","cheatmaster":"Shadow Cheat Master.webp","loothacker":"Shadow Loot Hacker.webp","bountyhunter":"Shadow Bounty Hunter.webp","trickortreat":"TrT Shadow.webp"},"baseAbility":"Automatically reload unequipped weapons over time. Reloads equipped weapon at max level. Automatic reload gets faster with each Level Up!"},
-    {"id":"bush","name":"Bush","rarity":"Rare","season":"C7S4","variants":["base","gold","quack","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Bush Base.webp","gold":"Bush Gold.webp","quack":"Quack Bush.webp","cheatmaster":"Bush Cheat Master.webp","loothacker":"Bush Loot Hacker.webp","bountyhunter":"Bush Bounty Hunter.webp","trickortreat":"TrT Bush.webp"},"baseAbility":"Grants a bush on you after a duration, gain a bush on elimination at max level. Time between bush activating decreases with each Level Up!"},
-    {"id":"tails","name":"Tails","rarity":"Epic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Tails Base.webp","gold":"Tails Gold.webp","cheatmaster":"Tails Cheat Master.webp","loothacker":"Tails Loot Hacker.webp","bountyhunter":"Tails Bounty Hunter.webp","trickortreat":"TrT Tails.webp"},"baseAbility":"Grants the ability to hover with the Help of Tails! Hover speed increased with each Level Up!"},
-    {"id":"killswitch","name":"Killswitch","rarity":"Legendary","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Killswitch Base.webp","gold":"Killswitch Gold.webp","cheatmaster":"Killswitch Cheat Master.webp","loothacker":"Killswitch Loot Hacker.webp","bountyhunter":"Killswitch Bounty Hunter.webp","trickortreat":"TrT Killswitch.webp"},"baseAbility":"Enter Hangtime with improved accuracy when aiming while jumping and falling. Accuracy increases with each Level Up!"},
-    {"id":"adventure","name":"Adventure","rarity":"Rare","season":"C7S4","variants":["base","gold","quack","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Adventure Base.webp","gold":"Adventure Gold.webp","quack":"Quack Adventure.webp","cheatmaster":"Adventure Cheat Master.webp","loothacker":"Adventure Loot Hacker.webp","bountyhunter":"Adventure Bounty Hunter.webp","trickortreat":"TrT Adventure.webp"},"baseAbility":"Upgrades a random item in the player's inventory with each Level Up!"},
-    {"id":"klombo","name":"Klombo","rarity":"Mythic","season":"C7S4","variants":["base","gold","quack","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Klombo Base.webp","gold":"Klombo Gold.webp","quack":"Quack Klombo.webp","cheatmaster":"Klombo Cheat Master.webp","loothacker":"Klombo Loot Hacker.webp","bountyhunter":"Klombo Bounty Hunter.webp","trickortreat":"TrT Klombo.webp"},"baseAbility":"Grants random items at each level, only levels up by consuming items. Item quality increases with each Level Up!"},
-    {"id":"jonesy","name":"Jonesy","rarity":"Rare","season":"C7S4","variants":["base","gold","quack","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Jonesy Base.webp","gold":"Jonesy Gold.webp","quack":"Quack Jonesy.webp","cheatmaster":"Jonesy Cheat Master.webp","loothacker":"Jonesy Loot Hacker.webp","bountyhunter":"Jonsey Bounty Hunter.webp","trickortreat":"TrT Jonesy.webp"},"baseAbility":"Recover some health or shields after being damaged after a short duration. Increase amount healed with each Level Up!"},
-    {"id":"sonic","name":"Sonic","rarity":"Epic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Sonic Base.webp","gold":"Sonic Gold.webp","cheatmaster":"Sonic Cheat Master.webp","loothacker":"Sonic Loot Hacker.webp","bountyhunter":"Sonic Bounty Hunter.webp","trickortreat":"TrT Sonic.webp"},"baseAbility":"Gotta Go Fast! Sprint faster with each Level Up!"},
-    {"id":"crown","name":"Crown","rarity":"Mythic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Crown Base.webp","gold":"Crown Gold.webp","cheatmaster":"Crown Cheat Master.webp","loothacker":"Crown Loot Hacker.webp","bountyhunter":"Crown Bounty Hunter.webp","trickortreat":"TrT Crown.webp"},"baseAbility":"Only levels up by winning matches. Level up faster with Crown Wins. New variants unlocked after mastering!"},
-    {"id":"eight-bit","name":"8-Bit","rarity":"Rare","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"8-Bit Base.webp","gold":"8-bit Gold.webp","cheatmaster":"8-Bit Cheat Master.webp","loothacker":"8-Bit Loot Hacker.webp","bountyhunter":"8-Bit Bounty Hunter.webp","trickortreat":"TrT 8-Bit.webp"},"baseAbility":"Find an 8-Bit Shotgun in your first chest and gain a score multiplier for it."},
-    {"id":"storm-scout","name":"Storm Scout","rarity":"Rare","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Storm Scount Base.webp","gold":"Storm Scout Gold.webp","cheatmaster":"Storm Scout Cheat Master.webp","loothacker":"Storm Scout Loot Hacker.webp","bountyhunter":"Storm Scout Bounty Hunter.webp","trickortreat":"TrT Storm Scout.webp"},"baseAbility":"Applies Overdrive after taking a certain amount of storm damage. Reveals future Storm Circles at max level. Reduces damage to trigger overdrive with each Level Up!"},
-    {"id":"x-ray","name":"X-Ray","rarity":"Legendary","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"X-Ray Base.webp","gold":"X-Ray Gold.webp","cheatmaster":"X-Ray Cheat Master.webp","loothacker":"X-Ray Loot Hacker.webp","bountyhunter":"X-Ray Bounty Hunter.webp","trickortreat":"TrT X-Ray.webp"},"baseAbility":"Periodically mark enemies in an area around you. Mark more often and in a larger radius with each Level Up!"},
-    {"id":"overshield","name":"Overshield","rarity":"Epic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Overshield Base.webp","gold":"Overshield Gold.webp","cheatmaster":"Overshield Cheat Master.webp","loothacker":"Overshield Loot Hacker.webp","bountyhunter":"Overshield Bounty Hunter.webp","trickortreat":"TrT Overshield.webp"},"baseAbility":"Grants overshield, scaling with level."},
-    {"id":"mega-man","name":"Mega Man","rarity":"Rare","season":"C7S4","variants":["base"],"images":{"base":"Mega Man Base.webp"},"baseAbility":"Slip and slide around with reduced friction while Sliding. Slide farther with each Level Up!"},
-    {"id":"onigiri","name":"Onigiri","rarity":"Rare","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Onigiri Base.webp","gold":"Onigiri Gold.webp","cheatmaster":"Onigiri Cheat Master.webp","loothacker":"Onigiri Loot Hacker.webp","bountyhunter":"Onigiri Bounty Hunter.webp","trickortreat":"TrT Onigiri.webp"},"baseAbility":"Applies Overdrive after eating or drinking a Consumable. Overdrive lasts longer with each Level Up!"},
-    {"id":"blinky","name":"Blinky","rarity":"Legendary","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Blinky Base.webp","gold":"Blinky Gold.webp","cheatmaster":"Blinky Cheat Master.webp","loothacker":"Blinky Loot Hacker.webp","bountyhunter":"Blinky Bounty Hunter.webp","trickortreat":"TrT Blinky.webp"},"baseAbility":"Grants cloak for a duration when you take damage. Cloak duration increases with each Level Up!"},
-    {"id":"birthday","name":"Birthday","rarity":"Rare","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Birthday Base.webp","gold":"Birthday Gold.webp","cheatmaster":"Birthday Cheat Master.webp","loothacker":"Birthday Loot Hacker.webp","bountyhunter":"Birthday Bounty Hunter.webp","trickortreat":"TrT Birthday.webp"},"baseAbility":"Opening chests has a chance to spawn a piece of cake. Eliminations can spawn cake at max level. Chance to spawn cake increases with each Level Up!"},
-    {"id":"crash-bandicoot","name":"Crash Bandicoot","rarity":"Legendary","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Crash Bandicoot Base.webp","gold":"Crash Bandicoot Gold.webp","cheatmaster":"Crash Bandicoot Cheat Master.webp","loothacker":"Crash Bandicoot Loot Hacker.webp","bountyhunter":"Crash Bandicoot Bounty Hunter.webp","trickortreat":"TrT Crash Bandicoot.webp"},"baseAbility":"(Active - Jump In Air) Triggers a whirlwind attack, damaging and knocking back nearby enemies. Damage increases and cooldown decreases with each Level Up!"},
-    {"id":"pond","name":"Pond","rarity":"Epic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Pond Base.webp","gold":"Pond Gold.webp","cheatmaster":"Pond Cheat Master.webp","loothacker":"Pond Loot Hacker.webp","bountyhunter":"Pond Bounty Hunter.webp","trickortreat":"TrT Pond.webp"},"baseAbility":"(Active) - Jump shortly after landing to trigger a Super Jump, if charges are present. Gain charges over time. Super jump strength increases and cooldown decreases with each Level Up!"},
-    {"id":"morgana","name":"Morgana","rarity":"Epic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Morgana Base.webp","gold":"Morgana Gold.webp","cheatmaster":"Morgana Cheat Master.webp","loothacker":"Morgana Loot Hacker.webp","bountyhunter":"Morgana Bounty Hunter.webp","trickortreat":"TrT Morgana.webp"},"baseAbility":"Increases the effectiveness of healing items. Healing effectiveness increases with each Level Up!"},
-    {"id":"spooky-dash","name":"Spooky Dash","rarity":"Mythic","season":"C7S4","variants":["base","gold","quack","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Spooky Base.webp","gold":"Spooky Gold.webp","quack":"Quack Spooky.webp","cheatmaster":"Spooky Cheat Master.webp","loothacker":"Spooky Loot Hacker.webp","bountyhunter":"Spooky Bounty Hunter.webp","trickortreat":"TrT Spooky Dash.webp"},"baseAbility":"(Active - Jump in Air) Spooky Dash lets you phase through some objects. Gains charge over time. Charge cooldown decreases with each Level Up!"},
-    {"id":"vampire","name":"Vampire","rarity":"Legendary","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Vampire Base.webp","gold":"Vampire Gold.webp","cheatmaster":"Vampire Cheat Master.webp","loothacker":"Vampire Loot Hacker.webp","bountyhunter":"Vampire Bounty Hunter.webp","trickortreat":"TrT Vampire.webp"},"baseAbility":"Recover health when damaging an enemy. Health recovered percent increases with each Level Up!"},
-    {"id":"the-deer","name":"The Deer","rarity":"Legendary","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Deer Base.webp","gold":"Deer Gold.webp","cheatmaster":"Deer Cheat Master.webp","loothacker":"Deer Loot Hacker.webp","bountyhunter":"Deer Bounty Hunter.webp","trickortreat":"TrT The Deer.webp"},"baseAbility":"Melee attacks deal more damage. Melee attack damage increases with each Level Up!"},
-    {"id":"dumpster-dive","name":"Dumpster Dive","rarity":"Epic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Dumpster Base.webp","gold":"Dumster Gold.webp","cheatmaster":"Dumster Cheat Master.webp","loothacker":"Dumster Loot Hacker.webp","bountyhunter":"Dumster Bounty Hunter.webp","trickortreat":"TrT Dumpster Diver.webp"},"baseAbility":"Food provides bonus healing. Find food when jumping out of hiding props, and a small chance when opening containers. Find better food with each Level Up!"},
-    {"id":"honey","name":"Honey","rarity":"Epic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Base Honey.webp","gold":"Gold Honey.webp","cheatmaster":"Cheatmaster Honey.webp","loothacker":"Loot Hacker Honey.webp","bountyhunter":"Bounty Hunter Honey.webp","trickortreat":"TrT Honey.webp"},"baseAbility":"Chance to spawn bees at the hit location upon dealing damage with a ranged weapon."},
-    {"id":"one-wish-willow","name":"One Wish Willow","rarity":"Mythic","season":"C7S4","variants":["base","gold","cheatmaster","loothacker","bountyhunter","trickortreat"],"images":{"base":"Base One Wish Willow.webp","gold":"Gold One Wish Willow.webp","cheatmaster":"Cheatmaster One Wish Willow.webp","loothacker":"Loot Hacker One Wish Willow.webp","bountyhunter":"Bounty Hunter One Wish Willow.webp","trickortreat":"TrT One Wish Willow.webp"},"baseAbility":"Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map."},
-    {"id":"halfpeeld","name":"Halfpeel'd","rarity":"Rare","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Halfpeel'd Base.webp","gold":"Halfpeel'd Gold.webp","fortune":"Halfpeel'd Fortune.webp","cursed":"Halfpeel'd Cursed.webp"},"baseAbility":"Marks eliminations on the map. Effect radius increases with each level up!"},
-    {"id":"re-pete","name":"Re-Pete","rarity":"Rare","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Re-Pete Base.webp","gold":"Re-Pete Gold.webp","fortune":"Re-Pete Fortune.webp","cursed":"Re-Pete Cursed.webp"},"baseAbility":"Increases reload speed, with a chance that reloading refunds ammo. Reload faster and higher chance of ammo refunds with each Level Up!"},
-    {"id":"barry-ofish","name":"Barry O'Fish","rarity":"Rare","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Barry O'Fish Base.webp","gold":"Barry O'Fish Gold.webp","fortune":"Barry O'Fish Fortune.webp","cursed":"Barry O'Fish Cursed.webp"},"baseAbility":"Reduces tactical sprint stamina drain when in water. Gain Slap at max level!"},
-    {"id":"chester","name":"Chester","rarity":"Epic","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Chester Base.webp","gold":"Chester Gold.webp","fortune":"Chester Fortune.webp","cursed":"Chester Cursed.webp"},"baseAbility":"Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!"},
-    {"id":"exmarks","name":"Exmarks","rarity":"Epic","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Exmarks Base.webp","gold":"Exmarks Gold.webp","fortune":"Exmarks Fortune.webp","cursed":"Exmarks Cursed.webp"},"baseAbility":"Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at Max Level!"},
-    {"id":"wayfinder","name":"Wayfinder","rarity":"Rare","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Wayfinder Base.webp","gold":"Wayfinder Gold.webp","fortune":"Wayfinder Fortune.webp","cursed":"Wayfinder Cursed.webp"},"baseAbility":"Reveals Sprites nearby and grants more items when opening Buried Chests. Sprite detection radius increases with each Level Up!"},
-    {"id":"kelper","name":"Kelper","rarity":"Epic","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Kelper Base.webp","gold":"Kelper Gold.webp","fortune":"Kelper Fortune.webp","cursed":"Kelper Cursed.webp"},"baseAbility":"Restores health over time when in water. Increased amount of health with each Level Up!"},
-    {"id":"sweet-dreams","name":"Sweet Dreams","rarity":"Mythic","season":"C7MS","variants":["base"],"images":{"base":"Sweet Dreams Base.webp"},"baseAbility":"Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!"},
-    {"id":"lil-squibbly","name":"Lil' Squibbly","rarity":"Epic","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Lil' Squibbly Base.webp","gold":"Lil' Squibbly Gold.webp","fortune":"Lil' Squibbly Fortune.webp","cursed":"Lil' Squibbly Cursed.webp"},"baseAbility":"Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up."},
-    {"id":"lil-flacko","name":"Lil' Flacko","rarity":"Legendary","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Lil' Flacko Base.webp","gold":"Lil' Flacko Gold.webp","fortune":"Lil' Flacko Fortune.webp","cursed":"Lil' Flacko Cursed.webp"},"baseAbility":"Creates a small shockwave on landing, knocking back enemies. Increased knockback strength with each Level Up!"},
-    {"id":"lil-uzi-vert-jr","name":"Lil' Uzi Vert Jr.","rarity":"Legendary","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Lil' Uzi Vert Jr Base.webp","gold":"Lil' Uzi Vert Jr Gold.webp","fortune":"Lil' Uzi Vert Jr Fortune.webp","cursed":"Lil' Uzi Vert Jr Cursed.webp"},"baseAbility":"Generates a Chug Splash effect when restoring shields. Decreased cooldown with each Level Up!"},
-    {"id":"plundarrgh","name":"Plundarrgh","rarity":"Mythic","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Plundarrgh Base.webp","gold":"Plundarrgh Gold.webp","fortune":"Plundarrgh Fortune.webp","cursed":"Plundarrgh Cursed.webp"},"baseAbility":"Opening Chest grants increased pickaxe speed and movement speed."},
-    {"id":"transponder-snail","name":"Transponder Snail","rarity":"Mythic","season":"C7MS","variants":["base"],"images":{"base":"Transponder Snail Base.webp"},"baseAbility":"Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well! Increased amount of resources received at each Level Up!"},
-    {"id":"squiplash","name":"Squiplash","rarity":"Epic","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Squiplash Base.webp","gold":"Squiplash Gold.webp","fortune":"Squiplash Fortune.webp","cursed":"Squiplash Cursed.webp"},"baseAbility":"Deploys a Healing Smoke Bomb at low health. Decreased cooldown and increased duration and healing with each Level Up!"},
-    {"id":"sir-oscar-the-second","name":"Sir Oscar the Second","rarity":"Legendary","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Sir Oscar The Second Base.webp","gold":"Sir Oscar The Second Gold.webp","fortune":"Sir Oscar The Second Fortune.webp","cursed":"Sir Oscar The Second Cursed.webp"},"baseAbility":"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!"},
-    {"id":"mini-miku","name":"Mini Miku","rarity":"Mythic","season":"C7MS","variants":["base","gold","fortune","cursed"],"images":{"base":"Mini Miku Base.webp","gold":"Mini Miku Gold.webp","fortune":"Mini Miku Fortune.webp","cursed":"Mini Miku Cursed.webp"},"baseAbility":"Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!"},
-    {"id":"zee","name":"Zee","rarity":"Mythic","season":"C7MS","variants":["base"],"images":{"base":"Zee Base.webp"},"baseAbility":"Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!"},
-    {"id":"nox","name":"Nox","rarity":"Legendary","season":"C8S1","variants":["base","infinite","outoftime"],"images":{"base":"Nox Base.webp","infinite":"Nox Infinite.webp","outoftime":"Nox Out of Time.webp"},"baseAbility":"All cooldown and recharge times are reduced! Reduction increases with each Level Up!"},
-    {"id":"specks","name":"Specks","rarity":"Rare","season":"C8S1","variants":["base","infinite"],"images":{"base":"Specks Base.webp","infinite":"Specks Infinite.webp"},"baseAbility":"Sprites in your inventory gain a percentage of the Sprite XP you gain. Percentage increases with each Level Up!"},
-    {"id":"stitchup","name":"Stitchup","rarity":"Rare","season":"C8S1","variants":["base","infinite"],"images":{"base":"Stitchhup Base.webp","infinite":"Stitchhup Infinite.webp"},"baseAbility":"All healing effects now heal for more! Bonus increases with each Level Up!"},
-    {"id":"fixem","name":"Fixem","rarity":"Rare","season":"C8S1","variants":["base","infinite"],"images":{"base":"Fixem Base.webp","infinite":"Fixem Infinite.webp"},"baseAbility":"Vehicles you ride have extra health and consume fuel more slowly. Extra health increases with each Level Up!"},
-    {"id":"burdie","name":"Burdie","rarity":"Epic","season":"C8S1","variants":["base","infinite"],"images":{"base":"Burdie Base.webp","infinite":"Burdee Infinite.webp"},"baseAbility":"Allies near you get a portion of any healing consumable you use. Shared amount increases with each Level Up!"},
-    {"id":"durrry","name":"Durrry","rarity":"Epic","season":"C8S1","variants":["base","infinite"],"images":{"base":"Durrry Base.webp","infinite":"Durrry Infinite.webp"},"baseAbility":"Chance to find food when looting containers and food grants bonus healing! Chance increases with each Level Up!"},
-    {"id":"maddival","name":"Maddival","rarity":"Epic","season":"C8S1","variants":["base","infinite"],"images":{"base":"Maddival Base.webp","infinite":"Maddival Infinite.webp"},"baseAbility":"When your shield breaks, a shield bubble jr. spawns on top of you! Bubble duration increases with each Level Up!"},
-    {"id":"cammo","name":"Cammo","rarity":"Legendary","season":"C8S1","variants":["base","infinite"],"images":{"base":"Cammo Base.webp","infinite":"Camo Infinite.webp"},"baseAbility":"Gain ammo with each Level Up! At max level, each elimination grants ammo!"},
-    {"id":"dirk","name":"Dirk","rarity":"Legendary","season":"C8S1","variants":["base","infinite"],"images":{"base":"Dirk Base.webp","infinite":"Dirk Infinite.webp"},"baseAbility":"Remaining crouched for a few seconds grants cloak for a duration. Duration increases with each Level Up!"},
-    {"id":"fin","name":"Fin","rarity":"Mythic","season":"C8S1","variants":["base","infinite"],"images":{"base":"Fin Base.webp","infinite":"Fin Infinite.webp"},"baseAbility":"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max."}
+    {
+      "id": "iron-mouse",
+      "name": "Iron Mouse",
+      "rarity": "Mythic",
+      "season": "C7S3",
+      "variants": [
+        "base"
+      ],
+      "images": {
+        "base": "Iron Mouse Base.webp"
+      },
+      "baseAbility": "Regenerate health over time when low. While regenerating, gain Cloak and low gravity! Health regenerated to increases at each Level Up: 60 Health -> 70 Health -> 80 Health -> 90 Health -> 100 Health"
+    },
+    {
+      "id": "john-wick",
+      "name": "John Wick",
+      "rarity": "Mythic",
+      "season": "C7S3",
+      "variants": [
+        "base"
+      ],
+      "images": {
+        "base": "John Wick Base.webp"
+      },
+      "baseAbility": "Reveals nearby enemies after you knock or eliminate another player. Sprite level stays exactly as found. Only Sprite usable in Fortnite Reload (Simpsons Reload Mode). Claiming in Reload unlocks it for Battle Royale and other modes."
+    },
+    {
+      "id": "peely",
+      "name": "Peely",
+      "rarity": "Legendary",
+      "season": "C7S3",
+      "alsoIn": [
+        {
+          "season": "C8S1"
+        }
+      ],
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "images": {
+        "base": "Peely Base.webp",
+        "gold": "Gold Peely.webp",
+        "gummy": "Gummy Peely.webp",
+        "galaxy": "Galaxy Peely.webp",
+        "holofoil": "Holofoil Peely.webp"
+      },
+      "baseAbility": "Emits a ping for players with rare sprites nearby, but marks you on the map. Ping radius increases at each Level Up: 40m -> 50m -> 60m -> 70m -> 80m"
+    },
+    {
+      "id": "llama",
+      "name": "Llama",
+      "rarity": "Legendary",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "gem"
+      ],
+      "images": {
+        "base": "Llama Base.webp",
+        "gold": "Gold Llama.webp",
+        "gummy": "Gummy Llama.webp",
+        "galaxy": "Galaxy Llama.webp",
+        "gem": "Gem Llama.webp"
+      },
+      "baseAbility": "Opening ammo boxes has a chance to grant a weapon upgrade. Chance increases at each Level Up: 5% -> 10% -> 15% -> 17% -> 20%"
+    },
+    {
+      "id": "zero-point",
+      "name": "Zero Point",
+      "rarity": "Mythic",
+      "season": "C7S3",
+      "alsoIn": [
+        {
+          "season": "C8S1",
+          "from": "2026-12-12"
+        }
+      ],
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil",
+        "cube",
+        "gem",
+        "quack"
+      ],
+      "images": {
+        "base": "Zero Point Base.webp",
+        "gold": "Zero Point Gold.webp",
+        "gummy": "Zero Point Gummy.webp",
+        "galaxy": "Zero Point Galaxy.webp",
+        "holofoil": "Holofoil Zero Point.webp",
+        "cube": "Cube Zero Point.webp",
+        "gem": "Gem Zero Point.webp",
+        "quack": "Quack Zero Point.webp"
+      },
+      "baseAbility": "Spawn a Shield Bubble Jr. when you use a healing item on yourself (excluding splashes and grenades). Duration at each Level Up: 6s -> 7s -> 8s -> 9s -> 10s."
+    },
+    {
+      "id": "burnt-peanut",
+      "name": "Burnt Peanut",
+      "rarity": "Mythic",
+      "season": "C7S3",
+      "variants": [
+        "base"
+      ],
+      "images": {
+        "base": "Burnt Peanut Base.webp",
+        "gold": "Burnt Peanut Base.webp",
+        "gummy": "Burnt Peanut Base.webp",
+        "galaxy": "Burnt Peanut Base.webp"
+      },
+      "baseAbility": "Goop! When eliminating players, you may find more loot. Sometimes mythic! Chance at each Level Up: 20% -> 30% -> 40% -> 50% -> 60% chance (10% chance to find Mythic at Max Level!)."
+    },
+    {
+      "id": "batman",
+      "name": "Batman",
+      "rarity": "Mythic",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil",
+        "cube"
+      ],
+      "images": {
+        "base": "Batman base.webp",
+        "gold": "Batman gold.webp",
+        "gummy": "Batman gummy.webp",
+        "galaxy": "Batman galaxy.webp",
+        "holofoil": "Batman holofoil.webp",
+        "cube": "Cube Batman.webp"
+      },
+      "baseAbility": "Grants the ability to launch in the air and deploy the Bat Cape!"
+    },
+    {
+      "id": "vini-jr",
+      "name": "Vini Jr",
+      "rarity": "Mythic",
+      "season": "C7S3",
+      "variants": [
+        "base"
+      ],
+      "images": {
+        "base": "Vini Jr Base.webp",
+        "gold": "Vini Jr Base.webp",
+        "gummy": "Vini Jr Base.webp",
+        "galaxy": "Vini Jr Base.webp",
+        "holofoil": "Vini Jr Base.webp"
+      },
+      "baseAbility": "Sprinting for a short time makes your slide destructive. Slidekicking enemies increases rate of fire and reload speed. Increases in power at each Level Up: 40 dmg / 10% fire rate -> 45 dmg / 20% fire rate -> 50 dmg / 30% fire rate -> 55 dmg / 40% fire rate -> 60 dmg / 50% fire rate"
+    },
+    {
+      "id": "pollo",
+      "name": "Pollo",
+      "rarity": "Mythic",
+      "season": "C7S3",
+      "variants": [
+        "base"
+      ],
+      "images": {
+        "base": "Pollo Base.webp",
+        "gold": "Pollo Base.webp",
+        "gummy": "Pollo Base.webp",
+        "galaxy": "Pollo Base.webp",
+        "holofoil": "Pollo Base.webp"
+      },
+      "baseAbility": "Upon earning an elimination, slowly replenish shield for you and nearby squad members for a duration. Duration increases at each Level Up: 6 Seconds -> 7 Seconds -> 8 Seconds -> 9 Seconds -> 10 Seconds"
+    },
+    {
+      "id": "dream",
+      "name": "Dream",
+      "rarity": "Legendary",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "cube"
+      ],
+      "images": {
+        "base": "Dream Base.webp",
+        "gold": "Dream Gold.webp",
+        "gummy": "Dream Gummy.webp",
+        "galaxy": "Dream Galaxy.webp",
+        "cube": "Cube Dream.webp"
+      },
+      "baseAbility": "Grants a random item at each level, exploding with legendary loot at Max Level. Loot value increases at each Level Up!"
+    },
+    {
+      "id": "punk",
+      "name": "Punk",
+      "rarity": "Legendary",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "cube"
+      ],
+      "images": {
+        "base": "Punk Base.webp",
+        "gold": "Punk Gold.webp",
+        "gummy": "Punk Gummy.webp",
+        "galaxy": "Punk Galaxy.webp",
+        "cube": "Cube Punk.webp",
+        "gem": "Gem Punk.webp"
+      },
+      "baseAbility": "Does nothing until Level 5, in which it will always grant a buff for unlimited ammo."
+    },
+    {
+      "id": "boss",
+      "name": "Boss",
+      "rarity": "Legendary",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "cube"
+      ],
+      "images": {
+        "base": "Boss Base.webp",
+        "gold": "Boss Gold.webp",
+        "gummy": "Boss Gummy.webp",
+        "galaxy": "Boss Galaxy.webp",
+        "cube": "Cube Boss.webp"
+      },
+      "baseAbility": "Grants an increase to your max HP and Shield. Increases at each Level Up: 5 -> 10 -> 15 -> 20 -> 25 HP/Shield."
+    },
+    {
+      "id": "grim",
+      "name": "Grim",
+      "rarity": "Mythic",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil",
+        "cube",
+        "gem"
+      ],
+      "images": {
+        "base": "Grim Base.webp",
+        "gold": "Grim Gold.webp",
+        "gummy": "Grim Gummy.webp",
+        "galaxy": "Grim Galaxy.webp",
+        "holofoil": "Holofoil Grim.webp",
+        "cube": "Cube Grim.webp",
+        "gem": "Gem Grim.webp"
+      },
+      "baseAbility": "Players who attack you are marked for a duration. Duration at each Level Up: 3s -> 3.5s -> 4s -> 4.5s -> 5s."
+    },
+    {
+      "id": "seven",
+      "name": "Seven",
+      "rarity": "Legendary",
+      "season": "C7S3",
+      "alsoIn": [
+        {
+          "season": "C8S1",
+          "from": "2026-12-12"
+        }
+      ],
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "images": {
+        "base": "Seven base.webp",
+        "gold": "Seven gold.webp",
+        "gummy": "Seven gummy.webp",
+        "galaxy": "Seven galaxy.webp",
+        "holofoil": "Seven holofoil.webp"
+      },
+      "baseAbility": "Enemy player foot trails are visible in the world for your Squad. Duration increases at each Level Up: 10 Seconds -> 15 Seconds -> 20 Seconds -> 25 Seconds -> 30 Second foot trails."
+    },
+    {
+      "id": "duck",
+      "name": "Duck",
+      "rarity": "Epic",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "gem"
+      ],
+      "images": {
+        "base": "Duck Base.webp",
+        "gold": "Duck Gold.webp",
+        "gummy": "Duck Gummy.webp",
+        "galaxy": "Duck Galaxy.webp",
+        "gem": "Gem Duck.webp"
+      },
+      "baseAbility": "Emoting or Jamming replenishes shields. Increases in power at each Level Up: 2 -> 3 -> 4 -> 6 -> 8 Shield per tick."
+    },
+    {
+      "id": "demon",
+      "name": "Demon",
+      "rarity": "Epic",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "gem"
+      ],
+      "images": {
+        "base": "Demon Base.webp",
+        "gold": "Demon Gold.webp",
+        "gummy": "Demon Gummy.webp",
+        "galaxy": "Demon Galaxy.webp",
+        "gem": "Gem Demon.webp"
+      },
+      "baseAbility": "Siphon some health and shields when you eliminate an opponent. Increases in power at each Level Up: 10 -> 15 -> 20 -> 25 -> 30 Healing per elimination."
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "rarity": "Epic",
+      "season": "C7S3",
+      "alsoIn": [
+        {
+          "season": "C8S1"
+        }
+      ],
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "images": {
+        "base": "Ghost Base.webp",
+        "gold": "Ghost Gold.webp",
+        "gummy": "Ghost Gummy.webp",
+        "galaxy": "Ghost Galaxy.webp",
+        "holofoil": "Ghost Holofoil.webp"
+      },
+      "baseAbility": "Grants cloak for a duration upon reloading. Increases in duration at each Level Up: 3s -> 3.5s -> 4s -> 4.5s -> 5s."
+    },
+    {
+      "id": "king",
+      "name": "King",
+      "rarity": "Epic",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "images": {
+        "base": "King Base.webp",
+        "gold": "King Gold.webp",
+        "gummy": "King Gummy.webp",
+        "galaxy": "King Galaxy.webp",
+        "holofoil": "King Holofoil.webp"
+      },
+      "baseAbility": "Your Pickaxe deals more damage. Increases in damage at each Level Up: 30 -> 40 -> 60 -> 80 -> 120 bonus damage."
+    },
+    {
+      "id": "aura",
+      "name": "Aura",
+      "rarity": "Epic",
+      "season": "C7S3",
+      "alsoIn": [
+        {
+          "season": "C8S1",
+          "from": "2026-12-12"
+        }
+      ],
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "gem"
+      ],
+      "images": {
+        "base": "Aura Base.webp",
+        "gold": "Aura Gold.webp",
+        "gummy": "Aura Gummy.webp",
+        "galaxy": "Aura Galaxy.webp",
+        "gem": "Gem Aura.webp"
+      },
+      "baseAbility": "Gain a Shock Rock charge when you deal enough damage to enemies! Required damage decreases at each Level Up: 175 -> 150 -> 125 -> 100 -> 75 Damage to trigger."
+    },
+    {
+      "id": "striker",
+      "name": "Striker",
+      "rarity": "Epic",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "images": {
+        "base": "Striker Base.webp",
+        "gold": "Striker Gold.webp",
+        "gummy": "Striker Gummy.webp",
+        "galaxy": "Striker Galaxy.webp",
+        "holofoil": "Striker Holofoil.webp"
+      },
+      "baseAbility": "Gain the Overdrive effect when you Mantle, Hurdle, or Wall Scramble. Duration increases at each Level Up: 6s -> 7s -> 8s -> 9s -> 10s of Overdrive."
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "rarity": "Rare",
+      "season": "C7S3",
+      "alsoIn": [
+        {
+          "season": "C8S1"
+        }
+      ],
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil",
+        "gem",
+        "quack"
+      ],
+      "images": {
+        "base": "Water Base.webp",
+        "gold": "Water Gold.webp",
+        "gummy": "Water Gummy.webp",
+        "galaxy": "Water Galaxy.webp",
+        "holofoil": "Water Holofoil.webp",
+        "gem": "Gem Water.webp",
+        "quack": "Quack Water.webp"
+      },
+      "baseAbility": "Replenish shields while standing in water! Increases in power at each Level Up: 2 -> 3 -> 4 -> 5 -> 6 Shield per tick."
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "rarity": "Rare",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "cube",
+        "gem",
+        "quack"
+      ],
+      "images": {
+        "base": "Earth Base.webp",
+        "gold": "Earth Gold.webp",
+        "gummy": "Earth Gummy.webp",
+        "galaxy": "Earth Galaxy.webp",
+        "cube": "Cube Earth.webp",
+        "gem": "Gem Earth.webp",
+        "quack": "Quack Earth.webp"
+      },
+      "baseAbility": "You have a chance to find additional rare items when opening chests. Chance increases at each Level Up: 10% -> 12.5% -> 15% -> 17.5% -> 20% chance."
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "rarity": "Rare",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil",
+        "cube",
+        "quack"
+      ],
+      "images": {
+        "base": "Fire Base.webp",
+        "gold": "Fire Gold.webp",
+        "gummy": "Fire Gummy.webp",
+        "galaxy": "Fire Galaxy.webp",
+        "holofoil": "Fire Holofoil.webp",
+        "cube": "Cube Fire.webp",
+        "quack": "Quack Fire.webp"
+      },
+      "baseAbility": "Creates a fiery burst when you deal enough damage to an enemy! Required damage decreases at each Level Up: 150 -> 125 -> 100 -> 75 -> 50 Damage to trigger."
+    },
+    {
+      "id": "fishy",
+      "name": "Fishy",
+      "rarity": "Rare",
+      "season": "C7S3",
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "cube"
+      ],
+      "images": {
+        "base": "Fishy Base.webp",
+        "gold": "Fishy Gold.webp",
+        "gummy": "Fishy Gummy.webp",
+        "galaxy": "Fishy Galaxy.webp",
+        "cube": "Cube Fishy.webp"
+      },
+      "baseAbility": "Swim speed greatly increased. Taking damage also briefly increases movement speed. Tiers: 25%/10% -> 50%/20% -> 100%/30% -> 150%/40% -> 200%/50% bonuses."
+    },
+    {
+      "id": "air",
+      "name": "Air",
+      "rarity": "Rare",
+      "season": "C7S3",
+      "alsoIn": [
+        {
+          "season": "C8S1",
+          "from": "2026-12-12"
+        }
+      ],
+      "variants": [
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "images": {
+        "base": "Air base.webp",
+        "gold": "Air gold.webp",
+        "gummy": "Air gummy.webp",
+        "galaxy": "Air galaxy.webp",
+        "holofoil": "Air holofoil.webp"
+      },
+      "baseAbility": "Increases sprinting speed and jump height. Also nullifies fall damage. Jump height increased with each Level Up!"
+    },
+    {
+      "id": "jackrabbit",
+      "name": "Jackrabbit",
+      "rarity": "Legendary",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Jackrabbit Base.webp",
+        "gold": "Jackrabbit Gold.webp",
+        "cheatmaster": "Jackrabbit Cheat Master.webp",
+        "loothacker": "Jackrabbit Hacker.webp",
+        "bountyhunter": "Jackrabbit Bounty Hunter.webp",
+        "trickortreat": "TrT Jackrabbit.webp"
+      },
+      "baseAbility": "Grants the ability to perform another jump while mid-air! Cooldown between jumps decreases with each Level Up!"
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow",
+      "rarity": "Epic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Shadow Base.webp",
+        "gold": "Shadow Gold.webp",
+        "cheatmaster": "Shadow Cheat Master.webp",
+        "loothacker": "Shadow Loot Hacker.webp",
+        "bountyhunter": "Shadow Bounty Hunter.webp",
+        "trickortreat": "TrT Shadow.webp"
+      },
+      "baseAbility": "Automatically reload unequipped weapons over time. Reloads equipped weapon at max level. Automatic reload gets faster with each Level Up!"
+    },
+    {
+      "id": "bush",
+      "name": "Bush",
+      "rarity": "Rare",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "quack",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Bush Base.webp",
+        "gold": "Bush Gold.webp",
+        "quack": "Quack Bush.webp",
+        "cheatmaster": "Bush Cheat Master.webp",
+        "loothacker": "Bush Loot Hacker.webp",
+        "bountyhunter": "Bush Bounty Hunter.webp",
+        "trickortreat": "TrT Bush.webp"
+      },
+      "baseAbility": "Grants a bush on you after a duration, gain a bush on elimination at max level. Time between bush activating decreases with each Level Up!"
+    },
+    {
+      "id": "tails",
+      "name": "Tails",
+      "rarity": "Epic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Tails Base.webp",
+        "gold": "Tails Gold.webp",
+        "cheatmaster": "Tails Cheat Master.webp",
+        "loothacker": "Tails Loot Hacker.webp",
+        "bountyhunter": "Tails Bounty Hunter.webp",
+        "trickortreat": "TrT Tails.webp"
+      },
+      "baseAbility": "Grants the ability to hover with the Help of Tails! Hover speed increased with each Level Up!"
+    },
+    {
+      "id": "killswitch",
+      "name": "Killswitch",
+      "rarity": "Legendary",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Killswitch Base.webp",
+        "gold": "Killswitch Gold.webp",
+        "cheatmaster": "Killswitch Cheat Master.webp",
+        "loothacker": "Killswitch Loot Hacker.webp",
+        "bountyhunter": "Killswitch Bounty Hunter.webp",
+        "trickortreat": "TrT Killswitch.webp"
+      },
+      "baseAbility": "Enter Hangtime with improved accuracy when aiming while jumping and falling. Accuracy increases with each Level Up!"
+    },
+    {
+      "id": "adventure",
+      "name": "Adventure",
+      "rarity": "Rare",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "quack",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Adventure Base.webp",
+        "gold": "Adventure Gold.webp",
+        "quack": "Quack Adventure.webp",
+        "cheatmaster": "Adventure Cheat Master.webp",
+        "loothacker": "Adventure Loot Hacker.webp",
+        "bountyhunter": "Adventure Bounty Hunter.webp",
+        "trickortreat": "TrT Adventure.webp"
+      },
+      "baseAbility": "Upgrades a random item in the player's inventory with each Level Up!"
+    },
+    {
+      "id": "klombo",
+      "name": "Klombo",
+      "rarity": "Mythic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "quack",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Klombo Base.webp",
+        "gold": "Klombo Gold.webp",
+        "quack": "Quack Klombo.webp",
+        "cheatmaster": "Klombo Cheat Master.webp",
+        "loothacker": "Klombo Loot Hacker.webp",
+        "bountyhunter": "Klombo Bounty Hunter.webp",
+        "trickortreat": "TrT Klombo.webp"
+      },
+      "baseAbility": "Grants random items at each level, only levels up by consuming items. Item quality increases with each Level Up!"
+    },
+    {
+      "id": "jonesy",
+      "name": "Jonesy",
+      "rarity": "Rare",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "quack",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Jonesy Base.webp",
+        "gold": "Jonesy Gold.webp",
+        "quack": "Quack Jonesy.webp",
+        "cheatmaster": "Jonesy Cheat Master.webp",
+        "loothacker": "Jonesy Loot Hacker.webp",
+        "bountyhunter": "Jonsey Bounty Hunter.webp",
+        "trickortreat": "TrT Jonesy.webp"
+      },
+      "baseAbility": "Recover some health or shields after being damaged after a short duration. Increase amount healed with each Level Up!"
+    },
+    {
+      "id": "sonic",
+      "name": "Sonic",
+      "rarity": "Epic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Sonic Base.webp",
+        "gold": "Sonic Gold.webp",
+        "cheatmaster": "Sonic Cheat Master.webp",
+        "loothacker": "Sonic Loot Hacker.webp",
+        "bountyhunter": "Sonic Bounty Hunter.webp",
+        "trickortreat": "TrT Sonic.webp"
+      },
+      "baseAbility": "Gotta Go Fast! Sprint faster with each Level Up!"
+    },
+    {
+      "id": "crown",
+      "name": "Crown",
+      "rarity": "Mythic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Crown Base.webp",
+        "gold": "Crown Gold.webp",
+        "cheatmaster": "Crown Cheat Master.webp",
+        "loothacker": "Crown Loot Hacker.webp",
+        "bountyhunter": "Crown Bounty Hunter.webp",
+        "trickortreat": "TrT Crown.webp"
+      },
+      "baseAbility": "Only levels up by winning matches. Level up faster with Crown Wins. New variants unlocked after mastering!"
+    },
+    {
+      "id": "eight-bit",
+      "name": "8-Bit",
+      "rarity": "Rare",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "8-Bit Base.webp",
+        "gold": "8-bit Gold.webp",
+        "cheatmaster": "8-Bit Cheat Master.webp",
+        "loothacker": "8-Bit Loot Hacker.webp",
+        "bountyhunter": "8-Bit Bounty Hunter.webp",
+        "trickortreat": "TrT 8-Bit.webp"
+      },
+      "baseAbility": "Find an 8-Bit Shotgun in your first chest and gain a score multiplier for it."
+    },
+    {
+      "id": "storm-scout",
+      "name": "Storm Scout",
+      "rarity": "Rare",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Storm Scount Base.webp",
+        "gold": "Storm Scout Gold.webp",
+        "cheatmaster": "Storm Scout Cheat Master.webp",
+        "loothacker": "Storm Scout Loot Hacker.webp",
+        "bountyhunter": "Storm Scout Bounty Hunter.webp",
+        "trickortreat": "TrT Storm Scout.webp"
+      },
+      "baseAbility": "Applies Overdrive after taking a certain amount of storm damage. Reveals future Storm Circles at max level. Reduces damage to trigger overdrive with each Level Up!"
+    },
+    {
+      "id": "x-ray",
+      "name": "X-Ray",
+      "rarity": "Legendary",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "X-Ray Base.webp",
+        "gold": "X-Ray Gold.webp",
+        "cheatmaster": "X-Ray Cheat Master.webp",
+        "loothacker": "X-Ray Loot Hacker.webp",
+        "bountyhunter": "X-Ray Bounty Hunter.webp",
+        "trickortreat": "TrT X-Ray.webp"
+      },
+      "baseAbility": "Periodically mark enemies in an area around you. Mark more often and in a larger radius with each Level Up!"
+    },
+    {
+      "id": "overshield",
+      "name": "Overshield",
+      "rarity": "Epic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Overshield Base.webp",
+        "gold": "Overshield Gold.webp",
+        "cheatmaster": "Overshield Cheat Master.webp",
+        "loothacker": "Overshield Loot Hacker.webp",
+        "bountyhunter": "Overshield Bounty Hunter.webp",
+        "trickortreat": "TrT Overshield.webp"
+      },
+      "baseAbility": "Grants overshield, scaling with level."
+    },
+    {
+      "id": "mega-man",
+      "name": "Mega Man",
+      "rarity": "Rare",
+      "season": "C7S4",
+      "variants": [
+        "base"
+      ],
+      "images": {
+        "base": "Mega Man Base.webp"
+      },
+      "baseAbility": "Slip and slide around with reduced friction while Sliding. Slide farther with each Level Up!"
+    },
+    {
+      "id": "onigiri",
+      "name": "Onigiri",
+      "rarity": "Rare",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Onigiri Base.webp",
+        "gold": "Onigiri Gold.webp",
+        "cheatmaster": "Onigiri Cheat Master.webp",
+        "loothacker": "Onigiri Loot Hacker.webp",
+        "bountyhunter": "Onigiri Bounty Hunter.webp",
+        "trickortreat": "TrT Onigiri.webp"
+      },
+      "baseAbility": "Applies Overdrive after eating or drinking a Consumable. Overdrive lasts longer with each Level Up!"
+    },
+    {
+      "id": "blinky",
+      "name": "Blinky",
+      "rarity": "Legendary",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Blinky Base.webp",
+        "gold": "Blinky Gold.webp",
+        "cheatmaster": "Blinky Cheat Master.webp",
+        "loothacker": "Blinky Loot Hacker.webp",
+        "bountyhunter": "Blinky Bounty Hunter.webp",
+        "trickortreat": "TrT Blinky.webp"
+      },
+      "baseAbility": "Grants cloak for a duration when you take damage. Cloak duration increases with each Level Up!"
+    },
+    {
+      "id": "birthday",
+      "name": "Birthday",
+      "rarity": "Rare",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Birthday Base.webp",
+        "gold": "Birthday Gold.webp",
+        "cheatmaster": "Birthday Cheat Master.webp",
+        "loothacker": "Birthday Loot Hacker.webp",
+        "bountyhunter": "Birthday Bounty Hunter.webp",
+        "trickortreat": "TrT Birthday.webp"
+      },
+      "baseAbility": "Opening chests has a chance to spawn a piece of cake. Eliminations can spawn cake at max level. Chance to spawn cake increases with each Level Up!"
+    },
+    {
+      "id": "crash-bandicoot",
+      "name": "Crash Bandicoot",
+      "rarity": "Legendary",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Crash Bandicoot Base.webp",
+        "gold": "Crash Bandicoot Gold.webp",
+        "cheatmaster": "Crash Bandicoot Cheat Master.webp",
+        "loothacker": "Crash Bandicoot Loot Hacker.webp",
+        "bountyhunter": "Crash Bandicoot Bounty Hunter.webp",
+        "trickortreat": "TrT Crash Bandicoot.webp"
+      },
+      "baseAbility": "(Active - Jump In Air) Triggers a whirlwind attack, damaging and knocking back nearby enemies. Damage increases and cooldown decreases with each Level Up!"
+    },
+    {
+      "id": "pond",
+      "name": "Pond",
+      "rarity": "Epic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Pond Base.webp",
+        "gold": "Pond Gold.webp",
+        "cheatmaster": "Pond Cheat Master.webp",
+        "loothacker": "Pond Loot Hacker.webp",
+        "bountyhunter": "Pond Bounty Hunter.webp",
+        "trickortreat": "TrT Pond.webp"
+      },
+      "baseAbility": "(Active) - Jump shortly after landing to trigger a Super Jump, if charges are present. Gain charges over time. Super jump strength increases and cooldown decreases with each Level Up!"
+    },
+    {
+      "id": "morgana",
+      "name": "Morgana",
+      "rarity": "Epic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Morgana Base.webp",
+        "gold": "Morgana Gold.webp",
+        "cheatmaster": "Morgana Cheat Master.webp",
+        "loothacker": "Morgana Loot Hacker.webp",
+        "bountyhunter": "Morgana Bounty Hunter.webp",
+        "trickortreat": "TrT Morgana.webp"
+      },
+      "baseAbility": "Increases the effectiveness of healing items. Healing effectiveness increases with each Level Up!"
+    },
+    {
+      "id": "spooky-dash",
+      "name": "Spooky Dash",
+      "rarity": "Mythic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "quack",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Spooky Base.webp",
+        "gold": "Spooky Gold.webp",
+        "quack": "Quack Spooky.webp",
+        "cheatmaster": "Spooky Cheat Master.webp",
+        "loothacker": "Spooky Loot Hacker.webp",
+        "bountyhunter": "Spooky Bounty Hunter.webp",
+        "trickortreat": "TrT Spooky Dash.webp"
+      },
+      "baseAbility": "(Active - Jump in Air) Spooky Dash lets you phase through some objects. Gains charge over time. Charge cooldown decreases with each Level Up!"
+    },
+    {
+      "id": "vampire",
+      "name": "Vampire",
+      "rarity": "Legendary",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Vampire Base.webp",
+        "gold": "Vampire Gold.webp",
+        "cheatmaster": "Vampire Cheat Master.webp",
+        "loothacker": "Vampire Loot Hacker.webp",
+        "bountyhunter": "Vampire Bounty Hunter.webp",
+        "trickortreat": "TrT Vampire.webp"
+      },
+      "baseAbility": "Recover health when damaging an enemy. Health recovered percent increases with each Level Up!"
+    },
+    {
+      "id": "the-deer",
+      "name": "The Deer",
+      "rarity": "Legendary",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Deer Base.webp",
+        "gold": "Deer Gold.webp",
+        "cheatmaster": "Deer Cheat Master.webp",
+        "loothacker": "Deer Loot Hacker.webp",
+        "bountyhunter": "Deer Bounty Hunter.webp",
+        "trickortreat": "TrT The Deer.webp"
+      },
+      "baseAbility": "Melee attacks deal more damage. Melee attack damage increases with each Level Up!"
+    },
+    {
+      "id": "dumpster-dive",
+      "name": "Dumpster Dive",
+      "rarity": "Epic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Dumpster Base.webp",
+        "gold": "Dumster Gold.webp",
+        "cheatmaster": "Dumster Cheat Master.webp",
+        "loothacker": "Dumster Loot Hacker.webp",
+        "bountyhunter": "Dumster Bounty Hunter.webp",
+        "trickortreat": "TrT Dumpster Diver.webp"
+      },
+      "baseAbility": "Food provides bonus healing. Find food when jumping out of hiding props, and a small chance when opening containers. Find better food with each Level Up!"
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "rarity": "Epic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Base Honey.webp",
+        "gold": "Gold Honey.webp",
+        "cheatmaster": "Cheatmaster Honey.webp",
+        "loothacker": "Loot Hacker Honey.webp",
+        "bountyhunter": "Bounty Hunter Honey.webp",
+        "trickortreat": "TrT Honey.webp"
+      },
+      "baseAbility": "Chance to spawn bees at the hit location upon dealing damage with a ranged weapon."
+    },
+    {
+      "id": "one-wish-willow",
+      "name": "One Wish Willow",
+      "rarity": "Mythic",
+      "season": "C7S4",
+      "variants": [
+        "base",
+        "gold",
+        "cheatmaster",
+        "loothacker",
+        "bountyhunter",
+        "trickortreat"
+      ],
+      "images": {
+        "base": "Base One Wish Willow.webp",
+        "gold": "Gold One Wish Willow.webp",
+        "cheatmaster": "Cheatmaster One Wish Willow.webp",
+        "loothacker": "Loot Hacker One Wish Willow.webp",
+        "bountyhunter": "Bounty Hunter One Wish Willow.webp",
+        "trickortreat": "TrT One Wish Willow.webp"
+      },
+      "baseAbility": "Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map."
+    },
+    {
+      "id": "halfpeeld",
+      "name": "Halfpeel'd",
+      "rarity": "Rare",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Halfpeel'd Base.webp",
+        "gold": "Halfpeel'd Gold.webp",
+        "fortune": "Halfpeel'd Fortune.webp",
+        "cursed": "Halfpeel'd Cursed.webp"
+      },
+      "baseAbility": "Marks eliminations on the map. Effect radius increases with each level up!"
+    },
+    {
+      "id": "re-pete",
+      "name": "Re-Pete",
+      "rarity": "Rare",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Re-Pete Base.webp",
+        "gold": "Re-Pete Gold.webp",
+        "fortune": "Re-Pete Fortune.webp",
+        "cursed": "Re-Pete Cursed.webp"
+      },
+      "baseAbility": "Increases reload speed, with a chance that reloading refunds ammo. Reload faster and higher chance of ammo refunds with each Level Up!"
+    },
+    {
+      "id": "barry-ofish",
+      "name": "Barry O'Fish",
+      "rarity": "Rare",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Barry O'Fish Base.webp",
+        "gold": "Barry O'Fish Gold.webp",
+        "fortune": "Barry O'Fish Fortune.webp",
+        "cursed": "Barry O'Fish Cursed.webp"
+      },
+      "baseAbility": "Reduces tactical sprint stamina drain when in water. Gain Slap at max level!"
+    },
+    {
+      "id": "chester",
+      "name": "Chester",
+      "rarity": "Epic",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Chester Base.webp",
+        "gold": "Chester Gold.webp",
+        "fortune": "Chester Fortune.webp",
+        "cursed": "Chester Cursed.webp"
+      },
+      "baseAbility": "Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!"
+    },
+    {
+      "id": "exmarks",
+      "name": "Exmarks",
+      "rarity": "Epic",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Exmarks Base.webp",
+        "gold": "Exmarks Gold.webp",
+        "fortune": "Exmarks Fortune.webp",
+        "cursed": "Exmarks Cursed.webp"
+      },
+      "baseAbility": "Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at Max Level!"
+    },
+    {
+      "id": "wayfinder",
+      "name": "Wayfinder",
+      "rarity": "Rare",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Wayfinder Base.webp",
+        "gold": "Wayfinder Gold.webp",
+        "fortune": "Wayfinder Fortune.webp",
+        "cursed": "Wayfinder Cursed.webp"
+      },
+      "baseAbility": "Reveals Sprites nearby and grants more items when opening Buried Chests. Sprite detection radius increases with each Level Up!"
+    },
+    {
+      "id": "kelper",
+      "name": "Kelper",
+      "rarity": "Epic",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Kelper Base.webp",
+        "gold": "Kelper Gold.webp",
+        "fortune": "Kelper Fortune.webp",
+        "cursed": "Kelper Cursed.webp"
+      },
+      "baseAbility": "Restores health over time when in water. Increased amount of health with each Level Up!"
+    },
+    {
+      "id": "sweet-dreams",
+      "name": "Sweet Dreams",
+      "rarity": "Mythic",
+      "season": "C7MS",
+      "variants": [
+        "base"
+      ],
+      "images": {
+        "base": "Sweet Dreams Base.webp"
+      },
+      "baseAbility": "Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!"
+    },
+    {
+      "id": "lil-squibbly",
+      "name": "Lil' Squibbly",
+      "rarity": "Epic",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Lil' Squibbly Base.webp",
+        "gold": "Lil' Squibbly Gold.webp",
+        "fortune": "Lil' Squibbly Fortune.webp",
+        "cursed": "Lil' Squibbly Cursed.webp"
+      },
+      "baseAbility": "Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up."
+    },
+    {
+      "id": "lil-flacko",
+      "name": "Lil' Flacko",
+      "rarity": "Legendary",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Lil' Flacko Base.webp",
+        "gold": "Lil' Flacko Gold.webp",
+        "fortune": "Lil' Flacko Fortune.webp",
+        "cursed": "Lil' Flacko Cursed.webp"
+      },
+      "baseAbility": "Creates a small shockwave on landing, knocking back enemies. Increased knockback strength with each Level Up!"
+    },
+    {
+      "id": "lil-uzi-vert-jr",
+      "name": "Lil' Uzi Vert Jr.",
+      "rarity": "Legendary",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Lil' Uzi Vert Jr Base.webp",
+        "gold": "Lil' Uzi Vert Jr Gold.webp",
+        "fortune": "Lil' Uzi Vert Jr Fortune.webp",
+        "cursed": "Lil' Uzi Vert Jr Cursed.webp"
+      },
+      "baseAbility": "Generates a Chug Splash effect when restoring shields. Decreased cooldown with each Level Up!"
+    },
+    {
+      "id": "plundarrgh",
+      "name": "Plundarrgh",
+      "rarity": "Mythic",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Plundarrgh Base.webp",
+        "gold": "Plundarrgh Gold.webp",
+        "fortune": "Plundarrgh Fortune.webp",
+        "cursed": "Plundarrgh Cursed.webp"
+      },
+      "baseAbility": "Opening Chest grants increased pickaxe speed and movement speed."
+    },
+    {
+      "id": "transponder-snail",
+      "name": "Transponder Snail",
+      "rarity": "Mythic",
+      "season": "C7MS",
+      "variants": [
+        "base"
+      ],
+      "images": {
+        "base": "Transponder Snail Base.webp"
+      },
+      "baseAbility": "Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well! Increased amount of resources received at each Level Up!"
+    },
+    {
+      "id": "squiplash",
+      "name": "Squiplash",
+      "rarity": "Epic",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Squiplash Base.webp",
+        "gold": "Squiplash Gold.webp",
+        "fortune": "Squiplash Fortune.webp",
+        "cursed": "Squiplash Cursed.webp"
+      },
+      "baseAbility": "Deploys a Healing Smoke Bomb at low health. Decreased cooldown and increased duration and healing with each Level Up!"
+    },
+    {
+      "id": "sir-oscar-the-second",
+      "name": "Sir Oscar the Second",
+      "rarity": "Legendary",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Sir Oscar The Second Base.webp",
+        "gold": "Sir Oscar The Second Gold.webp",
+        "fortune": "Sir Oscar The Second Fortune.webp",
+        "cursed": "Sir Oscar The Second Cursed.webp"
+      },
+      "baseAbility": "Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!"
+    },
+    {
+      "id": "mini-miku",
+      "name": "Mini Miku",
+      "rarity": "Mythic",
+      "season": "C7MS",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ],
+      "images": {
+        "base": "Mini Miku Base.webp",
+        "gold": "Mini Miku Gold.webp",
+        "fortune": "Mini Miku Fortune.webp",
+        "cursed": "Mini Miku Cursed.webp"
+      },
+      "baseAbility": "Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!"
+    },
+    {
+      "id": "zee",
+      "name": "Zee",
+      "rarity": "Mythic",
+      "season": "C7MS",
+      "variants": [
+        "base"
+      ],
+      "images": {
+        "base": "Zee Base.webp"
+      },
+      "baseAbility": "Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!"
+    },
+    {
+      "id": "nox",
+      "name": "Nox",
+      "rarity": "Legendary",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite",
+        "outoftime"
+      ],
+      "images": {
+        "base": "Nox Base.webp",
+        "infinite": "Nox Infinite.webp",
+        "outoftime": "Nox Out of Time.webp"
+      },
+      "baseAbility": "All cooldown and recharge times are reduced! Reduction increases with each Level Up!"
+    },
+    {
+      "id": "specks",
+      "name": "Specks",
+      "rarity": "Rare",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "images": {
+        "base": "Specks Base.webp",
+        "infinite": "Specks Infinite.webp"
+      },
+      "baseAbility": "Sprites in your inventory gain a percentage of the Sprite XP you gain. Percentage increases with each Level Up!"
+    },
+    {
+      "id": "stitchup",
+      "name": "Stitchup",
+      "rarity": "Rare",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "images": {
+        "base": "Stitchhup Base.webp",
+        "infinite": "Stitchhup Infinite.webp"
+      },
+      "baseAbility": "All healing effects now heal for more! Bonus increases with each Level Up!"
+    },
+    {
+      "id": "fixem",
+      "name": "Fixem",
+      "rarity": "Rare",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "images": {
+        "base": "Fixem Base.webp",
+        "infinite": "Fixem Infinite.webp"
+      },
+      "baseAbility": "Vehicles you ride have extra health and consume fuel more slowly. Extra health increases with each Level Up!"
+    },
+    {
+      "id": "burdie",
+      "name": "Burdie",
+      "rarity": "Epic",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "images": {
+        "base": "Burdie Base.webp",
+        "infinite": "Burdee Infinite.webp"
+      },
+      "baseAbility": "Allies near you get a portion of any healing consumable you use. Shared amount increases with each Level Up!"
+    },
+    {
+      "id": "durrry",
+      "name": "Durrry",
+      "rarity": "Epic",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "images": {
+        "base": "Durrry Base.webp",
+        "infinite": "Durrry Infinite.webp"
+      },
+      "baseAbility": "Chance to find food when looting containers and food grants bonus healing! Chance increases with each Level Up!"
+    },
+    {
+      "id": "maddival",
+      "name": "Maddival",
+      "rarity": "Epic",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "images": {
+        "base": "Maddival Base.webp",
+        "infinite": "Maddival Infinite.webp"
+      },
+      "baseAbility": "When your shield breaks, a shield bubble jr. spawns on top of you! Bubble duration increases with each Level Up!"
+    },
+    {
+      "id": "cammo",
+      "name": "Cammo",
+      "rarity": "Legendary",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "images": {
+        "base": "Cammo Base.webp",
+        "infinite": "Camo Infinite.webp"
+      },
+      "baseAbility": "Gain ammo with each Level Up! At max level, each elimination grants ammo!"
+    },
+    {
+      "id": "dirk",
+      "name": "Dirk",
+      "rarity": "Legendary",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "images": {
+        "base": "Dirk Base.webp",
+        "infinite": "Dirk Infinite.webp"
+      },
+      "baseAbility": "Remaining crouched for a few seconds grants cloak for a duration. Duration increases with each Level Up!"
+    },
+    {
+      "id": "fin",
+      "name": "Fin",
+      "rarity": "Mythic",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "images": {
+        "base": "Fin Base.webp",
+        "infinite": "Fin Infinite.webp"
+      },
+      "baseAbility": "While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max."
+    }
   ]
 }
