@@ -1,10 +1,53 @@
 {
   "schema": 1,
-  "revision": 3,
+  "revision": 4,
   "activeSeasons": [
     "C8S1"
   ],
-  "lockedVariants": {},
+  "lockedVariants": {
+    "nox": [
+      "frozen"
+    ],
+    "specks": [
+      "frozen"
+    ],
+    "stitchup": [
+      "frozen"
+    ],
+    "fixem": [
+      "frozen"
+    ],
+    "burdie": [
+      "frozen"
+    ],
+    "maddival": [
+      "frozen"
+    ],
+    "durrry": [
+      "frozen"
+    ],
+    "cammo": [
+      "frozen"
+    ],
+    "dirk": [
+      "frozen"
+    ],
+    "fin": [
+      "frozen"
+    ],
+    "pepp": [
+      "frozen"
+    ],
+    "chiri": [
+      "frozen"
+    ],
+    "snowbud": [
+      "frozen"
+    ],
+    "glitch": [
+      "frozen"
+    ]
+  },
   "seasons": [
     {
       "id": "C7S3",
@@ -126,6 +169,13 @@
       "ability": "Gives you a special bonus!"
     },
     {
+      "key": "frozen",
+      "name": "Frozen",
+      "short": "Frozen",
+      "color": "indigo",
+      "ability": "Gives a low chance of finding rare loot in each chest opened."
+    },
+    {
       "key": "infinite",
       "name": "Infinite",
       "short": "Infinite",
@@ -141,6 +191,16 @@
     }
   ],
   "patchNotes": [
+    {
+      "version": "v4.1.1",
+      "date": "12/17/2026",
+      "title": "New Sprites and Frozen Variants",
+      "changes": [
+        "New Sprites: Pepp (Rare), Chiri (Epic), Snowbud (Legendary) and Glitch (Mythic), each with Base, Frozen and Infinite variants.",
+        "Frozen is a new variant for Nox, Specks, Stitchup, Fixem, Burdie, Maddival, Durrry, Cammo, Dirk, Fin, Pepp, Chiri, Snowbud and Glitch.",
+        "Frozen variants cannot be found in game until Dec 24, so they stay locked here until then."
+      ]
+    },
     {
       "version": "v4.1.0",
       "date": "12/11/2026",
@@ -1930,11 +1990,13 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite",
         "outoftime"
       ],
       "images": {
         "base": "Nox Base.webp",
+        "frozen": "Nox Frozen.webp",
         "infinite": "Nox Infinite.webp",
         "outoftime": "Nox Out of Time.webp"
       },
@@ -1947,10 +2009,12 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite"
       ],
       "images": {
         "base": "Specks Base.webp",
+        "frozen": "Specks Frozen.webp",
         "infinite": "Specks Infinite.webp"
       },
       "baseAbility": "Sprites in your inventory gain a percentage of the Sprite XP you gain. Percentage increases with each Level Up!"
@@ -1962,10 +2026,12 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite"
       ],
       "images": {
         "base": "Stitchhup Base.webp",
+        "frozen": "Stitchhup Frozen.webp",
         "infinite": "Stitchhup Infinite.webp"
       },
       "baseAbility": "All healing effects now heal for more! Bonus increases with each Level Up!"
@@ -1977,10 +2043,12 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite"
       ],
       "images": {
         "base": "Fixem Base.webp",
+        "frozen": "Fixem Frozen.webp",
         "infinite": "Fixem Infinite.webp"
       },
       "baseAbility": "Vehicles you ride have extra health and consume fuel more slowly. Extra health increases with each Level Up!"
@@ -1992,10 +2060,12 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite"
       ],
       "images": {
         "base": "Burdie Base.webp",
+        "frozen": "Burdie Frozen.webp",
         "infinite": "Burdee Infinite.webp"
       },
       "baseAbility": "Allies near you get a portion of any healing consumable you use. Shared amount increases with each Level Up!"
@@ -2007,10 +2077,12 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite"
       ],
       "images": {
         "base": "Durrry Base.webp",
+        "frozen": "Durrry Frozen.webp",
         "infinite": "Durrry Infinite.webp"
       },
       "baseAbility": "Chance to find food when looting containers and food grants bonus healing! Chance increases with each Level Up!"
@@ -2022,10 +2094,12 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite"
       ],
       "images": {
         "base": "Maddival Base.webp",
+        "frozen": "Maddival Frozen.webp",
         "infinite": "Maddival Infinite.webp"
       },
       "baseAbility": "When your shield breaks, a shield bubble jr. spawns on top of you! Bubble duration increases with each Level Up!"
@@ -2037,10 +2111,12 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite"
       ],
       "images": {
         "base": "Cammo Base.webp",
+        "frozen": "Cammo Frozen.webp",
         "infinite": "Camo Infinite.webp"
       },
       "baseAbility": "Gain ammo with each Level Up! At max level, each elimination grants ammo!"
@@ -2052,10 +2128,12 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite"
       ],
       "images": {
         "base": "Dirk Base.webp",
+        "frozen": "Dirk Frozen.webp",
         "infinite": "Dirk Infinite.webp"
       },
       "baseAbility": "Remaining crouched for a few seconds grants cloak for a duration. Duration increases with each Level Up!"
@@ -2067,13 +2145,83 @@
       "season": "C8S1",
       "variants": [
         "base",
+        "frozen",
         "infinite"
       ],
       "images": {
         "base": "Fin Base.webp",
+        "frozen": "Fin Frozen.webp",
         "infinite": "Fin Infinite.webp"
       },
       "baseAbility": "While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max."
+    },
+    {
+      "id": "pepp",
+      "name": "Pepp",
+      "rarity": "Rare",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "frozen",
+        "infinite"
+      ],
+      "images": {
+        "base": "Pepp Base.webp",
+        "frozen": "Pepp Frozen.webp",
+        "infinite": "Pepp Infinite.webp"
+      },
+      "baseAbility": "When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!"
+    },
+    {
+      "id": "chiri",
+      "name": "Chiri",
+      "rarity": "Epic",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "frozen",
+        "infinite"
+      ],
+      "images": {
+        "base": "Chiri Base.webp",
+        "frozen": "Chiri Frozen.webp",
+        "infinite": "Chiri Infinite.webp"
+      },
+      "baseAbility": "You get revived and revive your allies faster. Revive speed increases with each Level Up!"
+    },
+    {
+      "id": "snowbud",
+      "name": "Snowbud",
+      "rarity": "Legendary",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "frozen",
+        "infinite"
+      ],
+      "images": {
+        "base": "Snowbud Base.webp",
+        "frozen": "Snowbud Frozen.webp",
+        "infinite": "Snowbud Infinite.webp"
+      },
+      "baseAbility": "Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!"
+    },
+    {
+      "id": "glitch",
+      "name": "Glitch",
+      "rarity": "Mythic",
+      "season": "C8S1",
+      "variants": [
+        "base",
+        "frozen",
+        "infinite"
+      ],
+      "images": {
+        "base": "Glitch Base.webp",
+        "frozen": "Glitch Frozen.webp",
+        "infinite": "Glitch Infinite.webp"
+      },
+      "baseAbility": "Upgrades a random item in the player's inventory with each Level Up!"
     }
   ]
 }
