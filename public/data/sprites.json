@@ -1,13 +1,10 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 5,
   "activeSeasons": [
     "C8S1"
   ],
   "lockedVariants": {
-    "nox": [
-      "frozen"
-    ],
     "specks": [
       "frozen"
     ],
