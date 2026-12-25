@@ -1,50 +1,10 @@
 {
   "schema": 1,
-  "revision": 5,
+  "revision": 6,
   "activeSeasons": [
     "C8S1"
   ],
-  "lockedVariants": {
-    "specks": [
-      "frozen"
-    ],
-    "stitchup": [
-      "frozen"
-    ],
-    "fixem": [
-      "frozen"
-    ],
-    "burdie": [
-      "frozen"
-    ],
-    "maddival": [
-      "frozen"
-    ],
-    "durrry": [
-      "frozen"
-    ],
-    "cammo": [
-      "frozen"
-    ],
-    "dirk": [
-      "frozen"
-    ],
-    "fin": [
-      "frozen"
-    ],
-    "pepp": [
-      "frozen"
-    ],
-    "chiri": [
-      "frozen"
-    ],
-    "snowbud": [
-      "frozen"
-    ],
-    "glitch": [
-      "frozen"
-    ]
-  },
+  "lockedVariants": {},
   "seasons": [
     {
       "id": "C7S3",
